@@ -16,7 +16,6 @@ import {
   factHeight,
   GAP,
   header,
-  isHost,
   joinBar,
   joinMain,
   layoutOf,
@@ -56,13 +55,13 @@ function when(ctx: TemplateContext): Block {
 
 /**
  * Who speaks and who hosts. Up to two speakers get a person line each, more are named in one
- * sentence; an open discussion says so instead of leaving a gap.
+ * sentence; an open discussion says so instead of leaving a gap. Hosts stand without a label.
  */
 function people(ctx: TemplateContext): Block {
   const { host, speakers } = ctx.session;
   const hosts = hostsOf(ctx.session);
   if (hosts.length > 1 && speakers.length === 0) {
-    // Several hosts need room: the HOST block spans the full width as a grid of two columns.
+    // Several hosts need room: they span the full width as a grid of two columns.
     const format = ctx.session.format ?? "Diskusi terbuka, tanpa tamu";
     const full = LEFT + RIGHT + 40;
     const column = (full - 28) / 2;
@@ -71,9 +70,9 @@ function people(ctx: TemplateContext): Block {
     const grid = rowHeights.reduce((sum, h) => sum + h, 16 * (rows - 1));
     return {
       html:
-        fact("Host", `<div class="hosts">${hosts.map((p) => person(ctx, p)).join("")}</div>`, true) +
+        fact("", `<div class="hosts">${hosts.map((p) => person(ctx, p)).join("")}</div>`, true) +
         fact("Format", e(format), true),
-      height: factHeight(grid) + 28 + factHeight(textHeight(format, 34, full, 1.18)),
+      height: factHeight(grid, false) + 28 + factHeight(textHeight(format, 34, full, 1.18)),
     };
   }
   const hostStack = hosts.map((p) => person(ctx, p)).join("");
@@ -81,21 +80,21 @@ function people(ctx: TemplateContext): Block {
   if (speakers.length === 0) {
     const format = ctx.session.format ?? "Diskusi terbuka, tanpa tamu";
     return {
-      html: fact("Host", person(ctx, host)) + fact("Format", format),
-      height: factHeight(Math.max(personHeight(host, LEFT), textHeight(format, 34, RIGHT, 1.18))),
+      html: fact("", person(ctx, host)) + fact("Format", format),
+      height: Math.max(factHeight(personHeight(host, LEFT), false), factHeight(textHeight(format, 34, RIGHT, 1.18))),
     };
   }
   if (speakers.length > 2) {
     const names = joinNames(speakers.map((p) => p.name));
     return {
-      html: fact("Pembicara", e(names)) + fact("Host", hostStack),
-      height: factHeight(Math.max(textHeight(names, 34, LEFT, 1.18), hostHeight)),
+      html: fact("Pembicara", e(names)) + fact("", hostStack),
+      height: Math.max(factHeight(textHeight(names, 34, LEFT, 1.18)), factHeight(hostHeight, false)),
     };
   }
   const stacked = speakers.reduce((sum, p) => sum + personHeight(p, LEFT), 16 * (speakers.length - 1));
   return {
-    html: fact("Pembicara", speakers.map((p) => person(ctx, p)).join("")) + fact("Host", hostStack),
-    height: factHeight(Math.max(stacked, hostHeight)),
+    html: fact("Pembicara", speakers.map((p) => person(ctx, p)).join("")) + fact("", hostStack),
+    height: Math.max(factHeight(stacked), factHeight(hostHeight, false)),
   };
 }
 
@@ -144,7 +143,7 @@ ${wave(session.id, 36)}`,
 /** Speakers and host as cards: large for up to three people, smaller up to six, then a sentence. */
 function cast(ctx: TemplateContext): string {
   const { speakers } = ctx.session;
-  const labelled = everyone(ctx).map((p) => (isHost(ctx, p) ? { ...p, role: ["Host", p.role].filter(Boolean).join(" · ") } : p));
+  const labelled = everyone(ctx);
   const count = labelled.length;
   const heading =
     speakers.length > 0 ? "Yang cerita duluan." : "Bawa cerita dan pertanyaanmu.";

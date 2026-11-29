@@ -40,7 +40,7 @@ export interface Person {
   /**
    * Optional display name for tight spots: the "ngobrol bareng …" line, wide formats and X
    * captions ("Dika" for "Dika (Azzam Muhammadi Rizqun Karima)"). Person cards and the announce
-   * HOST block keep using `name`.
+   * people block keep using `name`.
    */
   short?: string;
   role?: string;
@@ -48,7 +48,7 @@ export interface Person {
   handle?: string;
   /**
    * Repo-relative path of a portrait (JPEG or PNG, square, at least 512 px). Without it,
-   * templates show the neutral silhouette from brand/people/.
+   * templates show one of the pixel cats from brand/people/.
    */
   photo?: string;
   /**
@@ -99,8 +99,8 @@ export interface Session {
   voiceChannel: string;
   host: Person;
   /**
-   * Optional, people hosting together with `host`, shown under the same "Host" label in the
-   * order given (e.g. a launch run by four organisers). Not speakers.
+   * Optional, people hosting together with `host`, shown beside the host in the order given
+   * (e.g. a launch run by four organisers). Not speakers.
    */
   coHosts?: Person[];
   /** May be empty: an open discussion led by the host. */
