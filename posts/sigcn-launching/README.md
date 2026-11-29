@@ -132,7 +132,7 @@ Link Discord ada di bio (discord.gg/rSepJu7Wb). Masuk ke voice channel general. 
 
 **Carousel**
 
-<img src="ig-carousel/speakers-01.png" width="180"> <img src="ig-carousel/speakers-02.png" width="180"> <img src="ig-carousel/speakers-03.png" width="180">
+<img src="ig-carousel/speakers-01.png" width="180"> <img src="ig-carousel/speakers-02.png" width="180"> <img src="ig-carousel/speakers-03.png" width="180"> <img src="ig-carousel/speakers-04.png" width="180"> <img src="ig-carousel/speakers-05.png" width="180"> <img src="ig-carousel/speakers-06.png" width="180">
 
 **Story**
 
@@ -434,7 +434,7 @@ Gabung lewat https://discord.gg/rSepJu7Wb, lalu masuk ke voice channel general. 
 
 **Document (upload the PDF)** · [PDF](li-doc/speakers.pdf)
 
-<img src="li-doc/speakers-01.png" width="180"> <img src="li-doc/speakers-02.png" width="180"> <img src="li-doc/speakers-03.png" width="180">
+<img src="li-doc/speakers-01.png" width="180"> <img src="li-doc/speakers-02.png" width="180"> <img src="li-doc/speakers-03.png" width="180"> <img src="li-doc/speakers-04.png" width="180"> <img src="li-doc/speakers-05.png" width="180"> <img src="li-doc/speakers-06.png" width="180">
 
 <details><summary>Caption</summary>
 

@@ -2,13 +2,11 @@
 
 ## Instagram
 
-Study Club buat belajar Cloud Native bareng! FORA (Forum Rangkai) membuka SIG CN (Special Interest Group: Cloud Native) di Discord.
+Study Club untuk belajar Cloud Native! FORA (Forum Rangkai) membuka Special Interest Group: Cloud Native (SIG CN), mulai launching Senin, 30 November 2026 jam 19.00 WIB di Discord.
 
-Topik yang kita pelajari bareng ada lima: Linux, Cloud, Kubernetes, Inference Engineering, dan Systems Engineering.
+Bahasan utamanya Linux, Cloud, Kubernetes, Inference Engineering, dan Systems Engineering. Setelah launching, ada Kubestronaut Study Session bersama Dika (Azzam Muhammadi Rizqun Karima) dan Hamzah Chairil Salim, lalu "How AI Model Works", bagian 1 seri Inference Engineering, bersama Mustafa Zaki Assegaf. Tanggal dua sesi itu menyusul.
 
-Besok kita mulai dengan launching, Senin 30 November 2026 jam 19.00 WIB. Setelah itu lanjut ke Kubestronaut Study Session bareng Dika (Azzam Muhammadi Rizqun Karima) dan Hamzah Chairil Salim, lalu "How AI Model Works", bagian 1 seri Inference Engineering, bareng Mustafa Zaki Assegaf. Jadwal dua sesi itu menyusul.
-
-Mampir ke voice channel general lewat discord.gg/rSepJu7Wb (link di bio). Mau dengerin dulu atau langsung ikut diskusi, bebas.
+Masuk ke voice channel general lewat discord.gg/rSepJu7Wb (link di bio). Mau dengerin dulu atau langsung ikut diskusi, silakan.
 
 #SIGCN #CloudNative #Kubernetes #DevOpsIndonesia
 
@@ -16,18 +14,16 @@ Mampir ke voice channel general lewat discord.gg/rSepJu7Wb (link di bio). Mau de
 
 Study Club Cloud Native! FORA SIG CN: Linux, Cloud, Kubernetes, Inference & Systems Engineering.
 
-Launching Senin 19.00 WIB, lalu Kubestronaut Study Session (Dika, Hamzah) & How AI Model Works (Mustafa).
+Launching Senin 30 Nov 19.00 WIB. Menyusul: Kubestronaut Study Session (Dika, Hamzah) & How AI Model Works (Mustafa).
 
-Mampir ke voice channel general: https://discord.gg/rSepJu7Wb #SIGCN
+Voice channel general: https://discord.gg/rSepJu7Wb #SIGCN
 
 ## LinkedIn
 
-Study Club buat belajar Cloud Native bareng!
+FORA (Forum Rangkai) membuka SIG CN (Special Interest Group: Cloud Native), study club untuk belajar Cloud Native di Discord. Launching berlangsung Senin, 30 November 2026 pukul 19.00 WIB.
 
-Di FORA (Forum Rangkai), kita menjalankan Special Interest Group: Cloud Native (SIG CN). Kita belajar bareng di Discord untuk lima topik: Linux, Cloud, Kubernetes, Inference Engineering, dan Systems Engineering.
+Lima topik utamanya: Linux, Cloud, Kubernetes, Inference Engineering, dan Systems Engineering. Setelah launching, agenda berikutnya ada Kubestronaut Study Session bersama Dika (Azzam Muhammadi Rizqun Karima) dan Hamzah Chairil Salim, serta "How AI Model Works", bagian 1 dari seri Inference Engineering, bersama Mustafa Zaki Assegaf. Tanggal kedua sesi itu menyusul.
 
-Agenda terdekat kita dimulai besok lewat launching pada Senin, 30 November 2026 pukul 19.00 WIB di Discord. Setelah itu ada Kubestronaut Study Session bersama Dika (Azzam Muhammadi Rizqun Karima) dan Hamzah Chairil Salim, lalu "How AI Model Works", bagian 1 dari seri bahasan Inference Engineering, bersama Mustafa Zaki Assegaf. Jadwal dua sesi itu menyusul.
-
-Kalau tertarik ikut berpartisipasi dan berdiskusi, langsung mampir ke voice channel general lewat https://discord.gg/rSepJu7Wb. Mau mendengarkan dulu atau ikut bicara, silakan.
+Silakan datang untuk mendengarkan dulu atau langsung ikut berdiskusi di voice channel general lewat https://discord.gg/rSepJu7Wb.
 
 #CloudNative #Kubernetes #DevOpsIndonesia
