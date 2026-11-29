@@ -79,3 +79,9 @@ Below: commits, check result, the new X tweet 1 and the slide 01 text. At most 1
 your reply.
 
 ### Result
+
+- Commit: see `git log -1` on branch `15-sigcn-launch-first-frame`.
+- `pnpm check`: pass (231 tests, tsc clean). Sig-intro sheet viewed; no overflow.
+- X tweet 1: "SIG CN di FORA mulai jalan. / Ngobrol soal cloud native, dari Linux sampai model AI. / Ngobrolnya lewat suara di voice channel Discord. / Siapa saja boleh gabung, pemula dan mahasiswa maupun yang sudah kerja di infra, buat dengerin atau belajar sertifikasi bareng."
+- Slide 01: kicker "Kenalan dengan SIG CN"; title "SIG CN mulai jalan."; "SIG CN itu grup FORA untuk ngobrol soal cloud native, semua yang digarap CNCF, dari Linux dan Kubernetes sampai menjalankan model AI. Ngobrolnya lewat suara, di voice channel Discord."; invite line "Siapa saja boleh gabung, pemula dan mahasiswa maupun yang sudah kerja di infra, buat dengerin atau belajar sertifikasi bareng."
+- Deck is 4 slides: what+invite, agenda+next session, people, join. Contract change: optional `Sig.invite`.
