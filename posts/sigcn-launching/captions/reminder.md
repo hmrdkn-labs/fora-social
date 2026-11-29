@@ -8,7 +8,7 @@ Belajar cloud native sendiri gampang buntu. Kita kenalan dan bahas agenda SIG CN
 
 Sen, 30 Nov, nanti jam 19.00 WIB. Buka Discord sepuluh menit lebih awal buat cek suara.
 
-Ngobrol bareng Dika, Hamzah, Mustafa dan Ammar.
+Ngobrol bareng Azzam, Hamzah, Mustafa dan Ammar.
 
 Mampir ke voice channel general di Discord FORA, link di bio atau discord.gg/rSepJu7Wb. Dengerin aja boleh, mic juga boleh.
 
@@ -29,7 +29,7 @@ Launching SIG Cloud Native
 
 Belajar cloud native sendiri gampang buntu. Kita kenalan dan bahas agenda SIG CN.
 
-Ngobrol bareng Dika, Hamzah, Mustafa dan Ammar. Buka Discord sepuluh menit lebih awal untuk cek suara.
+Ngobrol bareng Azzam, Hamzah, Mustafa dan Ammar. Buka Discord sepuluh menit lebih awal untuk cek suara.
 
 Kita ngobrol di voice channel general Discord FORA. Boleh dengarkan saja, boleh juga ikut bicara. Undangannya di https://discord.gg/rSepJu7Wb.
 
