@@ -323,7 +323,11 @@ Voice channel general: https://discord.gg/rSepJu7Wb #SIGCN
 
 ### Announce (post now)
 
-**Image**
+**2 images in one post (recommended, same images as X)**
+
+<img src="x-pair/announce-01.png" width="270"> <img src="x-pair/announce-02.png" width="270">
+
+**1 image (alternative)**
 
 <img src="li-link/announce.png" width="360">
 

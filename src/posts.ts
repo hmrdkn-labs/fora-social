@@ -41,7 +41,8 @@ const SECTIONS: Section[] = [
   {
     platform: "LinkedIn",
     groups: [
-      { label: "Image", format: "li-link", width: 360 },
+      { label: "2 images in one post (recommended, same images as X)", format: "x-pair", width: 270 },
+      { label: "Image", alternative: "1 image (alternative)", format: "li-link", width: 360 },
       { label: "Document (upload the PDF)", format: "li-doc", width: 180, pdf: true },
     ],
     caption: (c) => [c.linkedin],
