@@ -186,7 +186,11 @@ Yang terdekat "Apa di Balik Kacabenggala Editions", Min, 29 Nov jam 19.00 WIB. L
 
 ### Announce (post now)
 
-**Image**
+**2 images in one post (recommended)**
+
+<img src="x-pair/announce-01.png" width="270"> <img src="x-pair/announce-02.png" width="270">
+
+**1 image (alternative)**
 
 <img src="x/announce.png" width="360">
 

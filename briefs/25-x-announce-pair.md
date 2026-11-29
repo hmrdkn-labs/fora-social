@@ -58,3 +58,19 @@ opens with a small, dense paragraph before the list. So the X post for the launc
 Below: commits, check result, the two image paths. At most 6 lines in your reply.
 
 ### Result
+
+- **Commits:** `2d96b41` (format, templates, posts README, test), then the render/publish commit
+  that carries this report.
+- **Check:** `pnpm check` passes, 253 tests, 0 failures. New `test/x-pair.test.ts`: `x-pair` is
+  in `formatsFor` for announce only, and the announce renders two 1400×1600 PNGs through the
+  overflow checks. `test/sigcn-launch.test.ts` now loops `formatsFor("sig-intro")`.
+- **Images:** `posts/sigcn-launching/x-pair/announce-01.png` (poster) and `announce-02.png`
+  (topics); the same two under `posts/kacabenggala-editions/x-pair/` and each `examples/<id>/x-pair/`.
+- **Design:** canvas 1080 × 1234.6 units, 60-unit margin (4.9% of the height, 5.6% of the
+  width). Poster keeps the title at 104 units; image 2 sets the list at 40 units (carousel
+  slide: 32) and ends in an ink bar that mirrors the Discord block: day and time, channel in
+  the chip. Looked at both at full size and side by side at 450×514: all text legible.
+- **Not done as written:** the wave is not budgeted from string lengths like the rest. It
+  takes the height the type really leaves and a container query hides it under 32 units, so
+  the launch poster has a thin wave and its topics image has none. The two bars differ by 8
+  units in height (176 and 168), so their top edges are 3 px apart at X's size.
