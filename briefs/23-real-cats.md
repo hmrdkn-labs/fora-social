@@ -53,3 +53,23 @@ Below: commits, check result, the 10 cats, anything that didn't fit. At most 8 l
 reply.
 
 ### Result
+
+- **Commits:** `be9b33e` pixel cats in five everyday coats, no tile or ring · `2dab7e0` posts, examples: re-render (218 files; 12 PDF-only changes reverted).
+- **Check:** `pnpm check` passes, 249/249. No test pinned the old colours or the tile, so none changed.
+- **The 10 cats** (`brand/people/cat-<coat>-<n>.svg`, built by `brand/tools/build_cats.py`, in the order people get them):
+  1. `orange-tabby-1`: ginger `#DD6F26`, three forehead stripes.
+  2. `gray-tabby-1`: grey `#9BA2AE`, three forehead stripes.
+  3. `calico-1`: white, orange over the left ear, black over the right, amber eyes.
+  4. `black-1`: `#23252D`, yellow-green eyes.
+  5. `white-1`: pink ears, blue eyes.
+  6. `orange-tabby-2`: "M" forehead, dark ear tips, white muzzle, green eyes.
+  7. `gray-tabby-2`: "M" forehead, dark ear tips, white from the nose down, yellow-green eyes.
+  8. `calico-2`: black over the left eye and ear, orange over the right ear, green eyes.
+  9. `black-2`: amber eyes, white locket on the chin.
+  10. `white-2`: odd eyes (blue and amber), grey smudge between the ears.
+- **Outline:** ink on every coat but black; the black cats get mid grey `#8A92A3` (6.3:1 on ink, 3.1:1 on white). Looked at on ink, white, SIG blue and amber: speakers and announce sheets of the launch, the blue live posters and the amber kacabenggala reminder.
+- **Launch order** as asked: Azzam orange, Hamzah gray, Mustafa calico, Ammar black.
+- **Didn't fit / to look at:**
+  - On ink posters the ink outline of the other four coats disappears, so the black cat (grey outline) looks one pixel larger on each side than its neighbours.
+  - On amber posters the orange tabby is the weakest pairing (about 1.5:1 fur to background); the ink outline and stripes carry it. The ginger was deepened from a first, lighter orange for this.
+  - The cat's viewBox is cropped to its 14 × 14 pixels, so a cat fills the box a framed photo would.
