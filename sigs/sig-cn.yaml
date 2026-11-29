@@ -33,53 +33,53 @@ people:
 launch:
   slides:
     - kicker: SIG CN
-      headline: CrashLoopBackOff jam 2 pagi, nanya ke siapa?
+      headline: Study Club buat belajar Cloud Native bareng!
       body:
-        - Grup cloud native FORA baru mulai jalan di Discord.
-    - kicker: Tentang SIG CN
-      headline: Tongkrongan cloud native FORA di Discord.
+        - "FORA (Forum Rangkai) Special Interest Group: Cloud Native."
+        - Jalan di Discord.
+    - kicker: Topik bahasan
+      headline: Lima topik yang kita pelajari bareng.
       body:
-        - "Kita ngobrolin dunia CNCF: Linux, container, Kubernetes, sampai jalankan model AI."
-        - Gratis dan santai, ngobrol langsung lewat suara kayak bareng teman sendiri.
-        - Mahasiswa belum pernah pegang server atau engineer on call, mampir aja.
-    - kicker: Agenda berikutnya
-      headline: Yang kita kerjain bareng habis ini.
+        - Linux, Cloud, Kubernetes
+        - Inference Engineering, Systems Engineering
+        - Semuanya nyambung, dari OS dan infra sampai jalankan model AI.
+    - kicker: Agenda terdekat
+      headline: Mulai besok malam, lanjut sesi belajar.
       body:
-        - Dika, Hamzah, Ammar buka study group Kubestronaut (5 sertifikasi Kubernetes CNCF).
-        - Belajar bareng Linux dan systems engineering.
-        - Sesi pertama, Mustafa bahas cara kerja model AI (inference), lanjutan IDSW.
-        - Minggu depan, 19.30 WIB habis isya; harinya menyusul.
-    - kicker: Cara gabung
-      headline: Langsung mampir ke Discord FORA.
+        - "Launching: Senin, 30 November 2026, 19.00 WIB di Discord."
+        - Kubestronaut Study Session bareng Dika dan Hamzah.
+        - How AI Model Works (bagian 1 seri Inference Engineering) bareng Mustafa.
+        - Jadwal dua sesi setelah launching menyusul.
+    - kicker: Undangan
+      headline: Mampir ke launching besok, ngobrol bareng kita.
       body:
-        - Masuk voice channel general, mau dengerin dulu atau ikut ngobrol silakan.
+        - Masuk ke voice channel general jam 19.00 WIB.
+        - Mau dengerin dulu atau langsung nimbrung diskusi, bebas.
         - discord.gg/rSepJu7Wb
   captions:
     instagram: |-
-      CrashLoopBackOff jam 2 pagi, nanya ke siapa? SIG CN di FORA mulai jalan buat kita ngobrolin cloud native bareng.
+      Study Club buat belajar Cloud Native bareng! FORA (Forum Rangkai) membuka SIG CN (Special Interest Group: Cloud Native) di Discord.
 
-      Kita bahas dunia CNCF, dari Linux dan container sampai Kubernetes dan model AI, gratis lewat suara di Discord. Mahasiswa belum pernah pegang server atau engineer on call, masuk aja.
+      Topik yang kita pelajari bareng ada lima: Linux, Cloud, Kubernetes, Inference Engineering, dan Systems Engineering.
 
-      Dika (Azzam Muhammadi Rizqun Karima), Hamzah Chairil Salim, dan Ammar Alfian buka study group Kubestronaut (5 sertifikasi Kubernetes: KCNA, KCSA, CKA, CKAD, CKS), plus belajar Linux dan systems engineering. Sesi pertama minggu depan, 19.30 WIB habis isya (harinya menyusul), Mustafa Zaki Assegaf bahas cara kerja model AI (inference engineering), lanjutan IDSW.
+      Besok kita mulai dengan launching, Senin 30 November 2026 jam 19.00 WIB. Setelah itu lanjut ke Kubestronaut Study Session bareng Dika (Azzam Muhammadi Rizqun Karima) dan Hamzah Chairil Salim, lalu "How AI Model Works", bagian 1 seri Inference Engineering, bareng Mustafa Zaki Assegaf. Jadwal dua sesi itu menyusul.
 
-      Mampir ke voice channel general lewat discord.gg/rSepJu7Wb (link di bio).
+      Mampir ke voice channel general lewat discord.gg/rSepJu7Wb (link di bio). Mau dengerin dulu atau langsung ikut diskusi, bebas.
 
       #SIGCN #CloudNative #Kubernetes #DevOpsIndonesia
     x: |-
-      CrashLoopBackOff jam 2 pagi, nanya ke siapa?
+      Study Club Cloud Native! FORA SIG CN: Linux, Cloud, Kubernetes, Inference & Systems Engineering.
 
-      SIG CN FORA mulai jalan di Discord, gratis. Bahas Linux, Kubernetes, sampai AI, study group Kubestronaut, plus sesi inference Mustafa minggu depan 19.30 WIB.
+      Launching Senin 19.00 WIB, lalu Kubestronaut Study Session (Dika, Hamzah) & How AI Model Works (Mustafa).
 
-      Masuk voice channel general di https://discord.gg/rSepJu7Wb #SIGCN
+      Mampir ke voice channel general: https://discord.gg/rSepJu7Wb #SIGCN
     linkedin: |-
-      CrashLoopBackOff jam 2 pagi, nanya ke siapa?
+      Study Club buat belajar Cloud Native bareng!
 
-      Di komunitas tech FORA (Forum Rangkai), kita baru mulai menjalankan SIG CN, grup obrolan untuk topik cloud native di dunia CNCF, dari Linux dan container sampai Kubernetes dan menjalankan model AI. Kita ngobrol langsung lewat suara di Discord, gratis, terbuka untuk mahasiswa yang belum pernah menyentuh server maupun engineer yang sudah on call.
+      Di FORA (Forum Rangkai), kita menjalankan Special Interest Group: Cloud Native (SIG CN). Kita belajar bareng di Discord untuk lima topik: Linux, Cloud, Kubernetes, Inference Engineering, dan Systems Engineering.
 
-      Dika (Azzam Muhammadi Rizqun Karima), Hamzah Chairil Salim, dan Ammar Alfian membuka study group untuk mengejar gelar Kubestronaut (lima sertifikasi Kubernetes CNCF: KCNA, KCSA, CKA, CKAD, CKS), sambil kita belajar Linux dan systems engineering bareng.
+      Agenda terdekat kita dimulai besok lewat launching pada Senin, 30 November 2026 pukul 19.00 WIB di Discord. Setelah itu ada Kubestronaut Study Session bersama Dika (Azzam Muhammadi Rizqun Karima) dan Hamzah Chairil Salim, lalu "How AI Model Works", bagian 1 dari seri bahasan Inference Engineering, bersama Mustafa Zaki Assegaf. Jadwal dua sesi itu menyusul.
 
-      Sesi pertama akan dibawakan Mustafa Zaki Assegaf soal cara kerja model AI dan inference engineering, lanjutan dari IDSW, minggu depan pukul 19.30 WIB habis isya (harinya menyusul).
-
-      Mampir ke voice channel general lewat https://discord.gg/rSepJu7Wb.
+      Kalau tertarik ikut berpartisipasi dan berdiskusi, langsung mampir ke voice channel general lewat https://discord.gg/rSepJu7Wb. Mau mendengarkan dulu atau ikut bicara, silakan.
 
       #CloudNative #Kubernetes #DevOpsIndonesia
