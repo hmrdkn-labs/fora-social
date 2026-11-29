@@ -92,6 +92,11 @@ export interface Session {
   /** Discord voice channel name, e.g. "sig-cn-voice". */
   voiceChannel: string;
   host: Person;
+  /**
+   * Optional, people hosting together with `host`, shown under the same "Host" label in the
+   * order given (e.g. a launch run by four organisers). Not speakers.
+   */
+  coHosts?: Person[];
   /** May be empty: an open discussion led by the host. */
   speakers: Person[];
   /** Short description, at most 280 characters. */
