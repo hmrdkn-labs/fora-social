@@ -2,6 +2,7 @@
 // surface with the lockup as the hero.
 import { formatDateShort, formatTime } from "../src/format.ts";
 import type { Person, Template, TemplateContext } from "../src/types.ts";
+import launchPost from "./launch.ts";
 import { emWidth, fitList, REGULAR, textHeight } from "./fit.ts";
 import { escapeHtml as e } from "./html.ts";
 import {
@@ -398,6 +399,7 @@ function slidesLaunch(ctx: TemplateContext): string[] {
 const isLaunch = (ctx: TemplateContext): boolean => (ctx.sig.agenda?.length ?? 0) > 0 || (ctx.sig.people?.length ?? 0) > 0;
 
 const sigIntro: Template = (ctx) => {
+  if (ctx.sig.launch) return launchPost(ctx);
   const launch = isLaunch(ctx);
   if (ctx.format.multi) return launch ? slidesLaunch(ctx) : slidesPlain(ctx);
   if (layoutOf(ctx.format) === "wide") return [launch ? landscapeLaunch(ctx) : landscapePlain(ctx)];

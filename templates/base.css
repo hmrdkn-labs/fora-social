@@ -1555,3 +1555,124 @@ body {
   flex: 1;
   min-width: 0;
 }
+
+/* ── Hand-written launch post (templates/launch.ts) ─────────────────────────────────────── */
+.post--wide.post--launch {
+  display: flex;
+  gap: 22px;
+  padding: 60px;
+}
+
+.post--launch .main {
+  gap: 32px;
+}
+
+.post--wide.post--launch .main {
+  gap: 22px;
+}
+
+/* Hook: a poster. Tight, heavy type; the code word as a status pill in the SIG's colour. */
+.launch__title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.launch__line {
+  display: block;
+}
+
+.launch__code {
+  display: block;
+  width: fit-content;
+  padding: 0.12em 0.4em;
+  border-radius: 0.3em;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.launch__lead {
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+
+.launch__lead--solid {
+  color: var(--fg);
+}
+
+/* Join line under a single-image hook. */
+.launch__join {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.post--wide .launch__join {
+  gap: 20px;
+}
+
+.launch__join b {
+  flex: none;
+  padding: 10px 18px;
+  border-radius: 0.5em;
+  font-weight: 800;
+  line-height: 1.2;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Slides between the hook and the join slide. */
+.launch__main {
+  justify-content: flex-start;
+  gap: 32px;
+}
+
+.launch__head {
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.launch__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.launch__list li {
+  padding-left: 28px;
+  border-left: 8px solid var(--accent);
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.launch__split {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr);
+  gap: 48px;
+  align-content: start;
+  align-items: start;
+}
+
+.launch__wide-join {
+  justify-content: flex-start;
+}
+
+.launch__invite .invite__url {
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+}

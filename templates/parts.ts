@@ -385,7 +385,7 @@ export function factHeight(value: number): number {
 }
 
 /** Slide footer: who is posting, a hint for the next slide, and the slide number. */
-function footer(ctx: TemplateContext, index: number, total: number): string {
+export function footer(ctx: TemplateContext, index: number, total: number): string {
   const { sig, community, session, format } = ctx;
   const account = community.handles[format.platform];
   const name = sig.lockup === community.logo ? community.fullName : `${sig.short} × ${community.name}`;

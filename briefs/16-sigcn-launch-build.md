@@ -62,3 +62,10 @@ Below: commits, check result, the paths of the 4 slides, and anything that didn'
 most 10 lines in your reply.
 
 ### Result
+
+Commits: see `git log` on branch `16-sigcn-launch-creative`. `pnpm check`: 234 pass, 0 fail.
+Slides (X: `x/sig-intro-0N.png`, same set): `posts/sigcn-cara-kerja-model-ai/ig-carousel/sig-intro-01.png` … `-04.png`; li-doc has the same names plus `sig-intro.pdf`.
+Single images: `ig-feed/sig-intro.png`, `ig-story/sig-intro.png`, `li-link/sig-intro.png` (hook plus join line).
+Didn't fit: li-link drops the hook's body line ("Grup cloud native FORA baru mulai jalan di Discord."), no room beside the headline. Copy is otherwise verbatim; the style linter flagged nothing, no allow-list change.
+The pill uses Montserrat ExtraBold, not a mono face: system mono fonts differ per machine and read O as 0.
+Samples (dated sessions) now show the launch copy too ("minggu depan" in it is as written).

@@ -77,6 +77,7 @@ function recap(c: Ctx, variant: number): string[] {
 
 export function instagram(c: Ctx, type: PostType): string {
   const { s, sig } = c;
+  if (type === "sig-intro" && sig.launch) return sig.launch.captions.instagram;
   const v = shape(c, `instagram|${type}`, 3);
   const when = `${c.date}, ${c.range}`;
   const what = firstSentence(s.description);

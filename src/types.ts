@@ -27,6 +27,14 @@ export const FORMATS: readonly Format[] = [
   { id: "li-doc", platform: "linkedin", width: 1080, height: 1350, multi: true },
 ];
 
+/**
+ * Whether a job returns several images: always for a multi format, and for X when the SIG has a
+ * hand-written launch post, which goes out as one tweet with up to four images.
+ */
+export function isMultiImage(format: Format, postType: PostType, sig: Sig): boolean {
+  return format.multi || (format.id === "x" && postType === "sig-intro" && sig.launch !== undefined);
+}
+
 export interface Person {
   name: string;
   role?: string;
@@ -166,6 +174,17 @@ export interface Sig {
    * leaves the invitation out.
    */
   invite?: string;
+  /**
+   * Optional, a launch post written by hand. When present, the sig-intro post of this SIG is
+   * this post instead of the generated intro: one image per slide (ig-carousel, li-doc and X;
+   * the first slide is the hook, the last one is how to join, the last body line of the last
+   * slide is the invite URL), the hook slide alone for the single-image formats, and
+   * `captions` printed as they stand. Words are used verbatim, never shortened or reworded.
+   */
+  launch?: {
+    slides: { kicker?: string; headline: string; body?: string[] }[]; // 2 to 5
+    captions: { instagram: string; x: string; linkedin: string };
+  };
 }
 
 /** From community.yaml. */
@@ -199,7 +218,7 @@ export interface TemplateContext {
   asset(path: string): string;
 }
 
-/** Returns the HTML body of each image: exactly one unless `format.multi`. */
+/** Returns the HTML body of each image: exactly one unless `isMultiImage`. */
 export type Template = (ctx: TemplateContext) => string[];
 
 export type CaptionBuilder = (session: Session, sig: Sig, community: Community, type: PostType) => Captions;
