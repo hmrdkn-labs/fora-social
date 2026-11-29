@@ -8,7 +8,7 @@ import { pathToFileURL } from "node:url";
 import { type Browser, chromium, type Page } from "playwright";
 import { checkPage, namedFontFamilies } from "./overflow.ts";
 import { REPO_ROOT } from "./paths.ts";
-import type { Community, Format, PostType, Session, Sig, Template } from "./types.ts";
+import { type Community, type Format, isMultiImage, type PostType, type Session, type Sig, type Template } from "./types.ts";
 
 export interface RenderJob {
   session: Session;
@@ -50,8 +50,9 @@ export class Renderer {
     const { session, sig, community, postType, format } = job;
     const label = `${session.id} · ${postType} · ${format.id}`;
     const bodies = job.template({ session, sig, community, format, asset: assetUrl });
-    if (format.multi ? bodies.length === 0 : bodies.length !== 1) {
-      const expected = format.multi ? "at least one" : "exactly one";
+    const multi = isMultiImage(format, postType, sig);
+    if (multi ? bodies.length === 0 : bodies.length !== 1) {
+      const expected = multi ? "at least one" : "exactly one";
       throw new Error(`${label}: template returned ${bodies.length} image(s), expected ${expected}`);
     }
 
@@ -63,7 +64,7 @@ export class Renderer {
       slides.push(await this.#show(page, documentFor(body, format, postType), file));
       const problems = await checkPage(page, format, this.#families);
       if (problems.length > 0) {
-        const where = format.multi ? `${label}, slide ${index + 1}` : label;
+        const where = multi ? `${label}, slide ${index + 1}` : label;
         throw new Error(`${where}: ${problems.slice(0, MAX_PROBLEMS).join("; ")}`);
       }
       pngs.push(await page.screenshot({ type: "png" }));
@@ -72,7 +73,7 @@ export class Renderer {
     await mkdir(outDir, { recursive: true });
     const paths: string[] = [];
     for (const [index, png] of pngs.entries()) {
-      const name = format.multi ? `${postType}-${String(index + 1).padStart(2, "0")}` : postType;
+      const name = multi ? `${postType}-${String(index + 1).padStart(2, "0")}` : postType;
       const path = join(outDir, `${name}.png`);
       await writeFile(path, png);
       paths.push(path);

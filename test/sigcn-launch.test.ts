@@ -11,7 +11,7 @@ import { loadCommunity, loadSession, loadSig, parseSession } from "../src/load.t
 import { postTypesFor, skipReason } from "../src/pipeline.ts";
 import { postsReadme } from "../src/posts.ts";
 import { Renderer } from "../src/render.ts";
-import { FORMATS, POST_TYPES } from "../src/types.ts";
+import { FORMATS, isMultiImage, POST_TYPES } from "../src/types.ts";
 import { TEMPLATES } from "../templates/index.ts";
 
 const SIGS = "test/fixtures/sigs";
@@ -25,7 +25,9 @@ function session(changes: Record<string, unknown>): string {
 
 const WHEN = "Minggu depan, harinya menyusul";
 const community = loadCommunity("community.yaml");
-const sig = loadSig("sigs/sig-cn.yaml");
+const realSig = loadSig("sigs/sig-cn.yaml");
+// The generated launch layout (agenda, people) is what a SIG without a hand-written `launch` gets.
+const sig = { ...realSig, launch: undefined };
 const launch = loadSession("sessions/sigcn-cara-kerja-model-ai.yaml", "sigs");
 
 describe("date or when", () => {
@@ -115,6 +117,52 @@ describe("SIG intro with people and agenda", () => {
     try {
       for (const format of FORMATS) {
         await renderer.render({ session: launch, sig, community, postType: "sig-intro", format, template: TEMPLATES["sig-intro"] }, join(out, format.id));
+      }
+    } finally {
+      await renderer.close();
+      rmSync(out, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("hand-written launch post", () => {
+  const launchSig = realSig;
+  const written = launchSig.launch;
+  assert.ok(written, "sigs/sig-cn.yaml has a launch block");
+  const words = (text: string): string[] => text.split(/\s+/).filter(Boolean);
+
+  test("captions are printed as written", () => {
+    const c = buildCaptions(launch, launchSig, community, "sig-intro");
+    assert.equal(c.instagram, written.captions.instagram);
+    assert.deepEqual(c.x, [written.captions.x]);
+    assert.equal(c.linkedin, written.captions.linkedin);
+  });
+
+  test("every word of every slide is on the images, and X is four images in one post", () => {
+    for (const format of FORMATS) {
+      const ctx = { session: launch, sig: launchSig, community, format, asset: (p: string) => `file:///${p}` };
+      const bodies = TEMPLATES["sig-intro"](ctx);
+      const html = bodies.join("\n").replaceAll("&amp;", "&").replaceAll("\u00a0", " ");
+      const multi = isMultiImage(format, "sig-intro", launchSig);
+      assert.equal(bodies.length, multi ? written.slides.length : 1, format.id);
+      // A single image carries the hook's kicker and headline; its body line goes when the format has no room.
+      const lines: string[] = multi
+        ? written.slides.flatMap((slide) => [slide.kicker ?? "", slide.headline, ...(slide.body ?? [])])
+        : [written.slides[0]?.kicker ?? "", written.slides[0]?.headline ?? ""];
+      for (const line of lines) {
+        for (const word of words(line)) assert.ok(html.includes(word), `${format.id}: ${word}`);
+      }
+    }
+    assert.equal(isMultiImage(FORMATS.find((f) => f.id === "x")!, "sig-intro", launchSig), true);
+    assert.equal(isMultiImage(FORMATS.find((f) => f.id === "x")!, "cover", launchSig), false);
+  });
+
+  test("renders every format without overflow", async () => {
+    const renderer = await Renderer.open();
+    const out = mkdtempSync(join(tmpdir(), "fora-launch-"));
+    try {
+      for (const format of FORMATS) {
+        await renderer.render({ session: launch, sig: launchSig, community, postType: "sig-intro", format, template: TEMPLATES["sig-intro"] }, join(out, format.id));
       }
     } finally {
       await renderer.close();

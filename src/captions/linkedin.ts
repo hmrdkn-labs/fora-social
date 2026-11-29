@@ -41,6 +41,7 @@ function recap(c: Ctx, variant: number): string[] {
 
 export function linkedin(c: Ctx, type: PostType): string {
   const { s, sig } = c;
+  if (type === "sig-intro" && sig.launch) return sig.launch.captions.linkedin;
   const v = shape(c, `linkedin|${type}`, 3);
   const when = `${c.date}, ${c.range}`;
   const what = firstSentence(s.description);

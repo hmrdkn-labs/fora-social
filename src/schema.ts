@@ -102,6 +102,15 @@ export const SigSchema = z.strictObject({
   }).optional(),
   people: z.array(PersonSchema).min(1, "must have at least one person").optional(),
   invite: nonEmpty.optional(),
+  launch: z
+    .strictObject({
+      slides: z
+        .array(z.strictObject({ kicker: nonEmpty.optional(), headline: nonEmpty, body: z.array(nonEmpty).optional() }))
+        .min(2, "must have at least 2 slides")
+        .max(5, { error: (i) => `must have at most 5 slides, got ${Array.isArray(i.input) ? i.input.length : "?"}` }),
+      captions: z.strictObject({ instagram: nonEmpty, x: nonEmpty, linkedin: nonEmpty }),
+    })
+    .optional(),
 });
 
 /** Sig files may omit `id` (it is the file name); if present it must match. */

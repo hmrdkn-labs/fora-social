@@ -130,6 +130,7 @@ function speakersThread(c: Ctx): string[] {
 
 export function x(c: Ctx, type: PostType): string[] {
   const { s, sig } = c;
+  if (type === "sig-intro" && sig.launch) return [sig.launch.captions.x];
   const v = shape(c, `x|${type}`, 3);
   switch (type) {
     case "announce":

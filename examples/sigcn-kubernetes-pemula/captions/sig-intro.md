@@ -2,62 +2,34 @@
 
 ## Instagram
 
-SIG CN mulai jalan. SIG CN itu grup FORA untuk ngobrol soal cloud native, semua yang digarap CNCF, dari Linux dan Kubernetes sampai menjalankan model AI. Ngobrolnya lewat suara, di voice channel Discord. Siapa saja boleh gabung, pemula dan mahasiswa maupun yang sudah kerja di infra, buat dengerin atau belajar sertifikasi bareng.
+CrashLoopBackOff jam 2 pagi, nanya ke siapa? SIG CN di FORA mulai jalan buat kita ngobrolin cloud native bareng.
 
-Berikutnya kita belajar bareng soal ini.
-- Persiapan sertifikasi Kubernetes, targetnya Kubestronaut (program CNCF buat yang memegang semua sertifikasi Kubernetes)
-- Belajar Linux dan systems engineering
-- Inference engineering bareng Mustafa
-Sesi terdekat soal "Kubernetes untuk Pemula", Sab, 12 Des jam 19.30 WIB.
+Kita bahas dunia CNCF, dari Linux dan container sampai Kubernetes dan model AI, gratis lewat suara di Discord. Mahasiswa belum pernah pegang server atau engineer on call, masuk aja.
 
-Sekarang ada 4 orang yang aktif.
-- Dika (Azzam Muhammadi Rizqun Karima) lagi persiapan sertifikasi Kubernetes, targetnya Kubestronaut.
-- Hamzah Chairil Salim belajar buat sertifikasi Kubernetes juga, sasarannya Kubestronaut.
-- Ammar Alfian ikut persiapan sertifikasi Kubernetes, mengejar Kubestronaut.
-- Mustafa Zaki Assegaf berbagi soal inference engineering, lanjutan dari IDSW.
+Dika (Azzam Muhammadi Rizqun Karima), Hamzah Chairil Salim, dan Ammar Alfian buka study group Kubestronaut (5 sertifikasi Kubernetes: KCNA, KCSA, CKA, CKAD, CKS), plus belajar Linux dan systems engineering. Sesi pertama minggu depan, 19.30 WIB habis isya (harinya menyusul), Mustafa Zaki Assegaf bahas cara kerja model AI (inference engineering), lanjutan IDSW.
 
-Link Discord ada di bio (discord.gg/rSepJu7Wb). Masuk ke voice channel sig-cn-voice. Dengerin aja boleh, mic juga boleh.
+Mampir ke voice channel general lewat discord.gg/rSepJu7Wb (link di bio).
 
-#FORA #SIGCN #Kubernetes #Container
+#SIGCN #CloudNative #Kubernetes #DevOpsIndonesia
 
-## X 1/3
+## X
 
-SIG CN di FORA mulai jalan.
-Ngobrol soal cloud native, dari Linux sampai model AI.
-Ngobrolnya lewat suara di voice channel Discord.
-Siapa saja boleh gabung, pemula dan mahasiswa maupun yang sudah kerja di infra, buat dengerin atau belajar sertifikasi bareng.
+CrashLoopBackOff jam 2 pagi, nanya ke siapa?
 
-## X 2/3
+SIG CN FORA mulai jalan di Discord, gratis. Bahas Linux, Kubernetes, sampai AI, study group Kubestronaut, plus sesi inference Mustafa minggu depan 19.30 WIB.
 
-Berikutnya kita belajar bareng soal ini.
-- Persiapan sertifikasi Kubernetes, targetnya Kubestronaut
-- Belajar Linux dan systems engineering
-- Inference engineering bareng Mustafa
-Sesi terdekat soal "Kubernetes untuk Pemula", Sab, 12 Des.
-
-## X 3/3
-
-Sekarang yang aktif Dika, Hamzah Chairil Salim, Ammar Alfian dan Mustafa Zaki Assegaf.
-Di voice channel sig-cn-voice Discord FORA. Mau dengerin aja boleh, mau nyalain mic juga boleh.
-https://discord.gg/rSepJu7Wb
-#Kubernetes
+Masuk voice channel general di https://discord.gg/rSepJu7Wb #SIGCN
 
 ## LinkedIn
 
-SIG CN mulai jalan. SIG CN itu grup FORA untuk ngobrol soal cloud native, semua yang digarap CNCF, dari Linux dan Kubernetes sampai menjalankan model AI. Ngobrolnya lewat suara, di voice channel Discord. Siapa saja boleh gabung, pemula dan mahasiswa maupun yang sudah kerja di infra, buat dengerin atau belajar sertifikasi bareng.
+CrashLoopBackOff jam 2 pagi, nanya ke siapa?
 
-Berikutnya kita belajar bareng soal ini.
-• Persiapan sertifikasi Kubernetes, targetnya Kubestronaut (program CNCF buat yang memegang semua sertifikasi Kubernetes)
-• Belajar Linux dan systems engineering
-• Inference engineering bareng Mustafa
-Sesi terdekat soal "Kubernetes untuk Pemula", Sabtu, 12 Desember 2026, 19.30–21.00 WIB.
+Di komunitas tech FORA (Forum Rangkai), kita baru mulai menjalankan SIG CN, grup obrolan untuk topik cloud native di dunia CNCF, dari Linux dan container sampai Kubernetes dan menjalankan model AI. Kita ngobrol langsung lewat suara di Discord, gratis, terbuka untuk mahasiswa yang belum pernah menyentuh server maupun engineer yang sudah on call.
 
-Sekarang ada 4 orang yang aktif.
-• Dika (Azzam Muhammadi Rizqun Karima) lagi persiapan sertifikasi Kubernetes, targetnya Kubestronaut.
-• Hamzah Chairil Salim belajar buat sertifikasi Kubernetes juga, sasarannya Kubestronaut.
-• Ammar Alfian ikut persiapan sertifikasi Kubernetes, mengejar Kubestronaut.
-• Mustafa Zaki Assegaf berbagi soal inference engineering, lanjutan dari IDSW.
+Dika (Azzam Muhammadi Rizqun Karima), Hamzah Chairil Salim, dan Ammar Alfian membuka study group untuk mengejar gelar Kubestronaut (lima sertifikasi Kubernetes CNCF: KCNA, KCSA, CKA, CKAD, CKS), sambil kita belajar Linux dan systems engineering bareng.
 
-Gabung lewat https://discord.gg/rSepJu7Wb, lalu masuk ke voice channel sig-cn-voice. Boleh dengarkan saja, boleh juga ikut bicara.
+Sesi pertama akan dibawakan Mustafa Zaki Assegaf soal cara kerja model AI dan inference engineering, lanjutan dari IDSW, minggu depan pukul 19.30 WIB habis isya (harinya menyusul).
 
-#Kubernetes #CloudNative #DevOpsIndonesia
+Mampir ke voice channel general lewat https://discord.gg/rSepJu7Wb.
+
+#CloudNative #Kubernetes #DevOpsIndonesia
