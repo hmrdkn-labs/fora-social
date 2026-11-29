@@ -9,7 +9,11 @@ voiceChannel: general
 host:
   name: Dika (Azzam Muhammadi Rizqun Karima)
   about: Memandu launching SIG CN, dan lanjut di Kubestronaut Study Session bareng Hamzah.
-speakers: []
+speakers:
+  - name: Hamzah Chairil Salim
+    about: Bareng Dika pegang Kubestronaut Study Session.
+  - name: Mustafa Zaki Assegaf
+    about: Bawain How AI Model Works, bagian 1 seri Inference Engineering.
 format: Open space, kenalan dan ngobrol di general
 description: "SIG CN (Special Interest Group: Cloud Native) adalah study club di FORA buat belajar cloud native bareng: Linux, Cloud, Kubernetes, Inference Engineering, dan Systems Engineering. Di sesi launching ini kita kenalan dengan SIG CN dan bahas rencana sesi berikutnya."
 topics:
