@@ -4,9 +4,9 @@
 
 Launching SIG Cloud Native, Sen, 30 Nov jam 19.00 WIB.
 
-Azzam MRK. Memandu launching SIG CN, dan lanjut di Kubestronaut Study Session bareng Hamzah.
+Dika. Memandu launching SIG CN, dan lanjut di Kubestronaut Study Session bareng Hamzah.
 
-Hamzah Chairil Salim. Bareng Azzam pegang Kubestronaut Study Session.
+Hamzah Chairil Salim. Bareng Dika pegang Kubestronaut Study Session.
 
 Mustafa Zaki Assegaf. Bawain How AI Model Works, bagian 1 seri Inference Engineering.
 
@@ -20,8 +20,8 @@ Mampir ke voice channel general di Discord FORA, link di bio atau discord.gg/rSe
 
 ## X 1/3
 
-Azzam MRK. Memandu launching SIG CN, dan lanjut di Kubestronaut Study Session bareng Hamzah.
-Hamzah Chairil Salim. Bareng Azzam pegang Kubestronaut Study Session.
+Dika. Memandu launching SIG CN, dan lanjut di Kubestronaut Study Session bareng Hamzah.
+Hamzah Chairil Salim. Bareng Dika pegang Kubestronaut Study Session.
 Mustafa Zaki Assegaf. Bawain How AI Model Works, bagian 1 seri Inference Engineering.
 
 ## X 2/3
@@ -39,9 +39,9 @@ https://discord.gg/rSepJu7Wb
 
 Launching SIG Cloud Native (SIG CN × FORA)
 
-Azzam MRK. Memandu launching SIG CN, dan lanjut di Kubestronaut Study Session bareng Hamzah.
+Dika. Memandu launching SIG CN, dan lanjut di Kubestronaut Study Session bareng Hamzah.
 
-Hamzah Chairil Salim. Bareng Azzam pegang Kubestronaut Study Session.
+Hamzah Chairil Salim. Bareng Dika pegang Kubestronaut Study Session.
 
 Mustafa Zaki Assegaf. Bawain How AI Model Works, bagian 1 seri Inference Engineering.
 

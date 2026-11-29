@@ -5,7 +5,7 @@
 SIG CN (Special Interest Group: Cloud Native) adalah study club di FORA buat belajar cloud native bareng: Linux, Cloud, Kubernetes, Inference Engineering, dan Systems Engineering. Di sesi launching ini kita kenalan dengan SIG CN dan bahas rencana sesi berikutnya.
 
 Launching SIG Cloud Native
-Senin, 30 November 2026, 19.00–20.30 WIB. Ngobrol bareng Azzam, Hamzah, Mustafa dan Ammar.
+Senin, 30 November 2026, 19.00–20.30 WIB. Ngobrol bareng Dika, Hamzah, Mustafa dan Ammar.
 
 Link Discord ada di bio (discord.gg/rSepJu7Wb). Masuk ke voice channel general. Dengerin aja boleh, mic juga boleh.
 
@@ -28,11 +28,11 @@ Sen, 30 Nov, 19.00–20.30 WIB. SIG CN (Special Interest Group: Cloud Native) ad
 
 • Perkenalan SIG CN, study club cloud native di FORA
 • Lima topik utama: Linux, Cloud, Kubernetes, Inference Engineering, dan Systems Engineering
-• Kubestronaut Study Session bareng Azzam dan Hamzah (tanggal menyusul)
+• Kubestronaut Study Session bareng Dika dan Hamzah (tanggal menyusul)
 • How AI Model Works bareng Mustafa, bagian 1 seri Inference Engineering (tanggal menyusul)
 • Diskusi terbuka di general, boleh dengerin dulu atau ikut nanya
 
-Ngobrol bareng Azzam, Hamzah, Mustafa dan Ammar.
+Ngobrol bareng Dika, Hamzah, Mustafa dan Ammar.
 
 Gabung lewat https://discord.gg/rSepJu7Wb, lalu masuk ke voice channel general. Boleh dengarkan saja, boleh juga ikut bicara.
 

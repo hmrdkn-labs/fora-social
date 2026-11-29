@@ -65,6 +65,7 @@ host:                             # required
   role: Platform Engineer         # optional
   handle: rina_contoh             # optional. Without "@" and without spaces
   photo: people/rina.jpg          # optional. Square JPEG or PNG in the repo; see Speaker photos
+  cat: gray-tabby-1               # optional. Which pixel cat stands in when there is no photo: a name from brand/people/cat-<name>.svg (orange-tabby-1, gray-tabby-2, calico-1, black-1, white-2, …). Unknown names fail validation. Without it the person gets the next cat nobody else in the post has chosen
   about: Memandu, dan mengulang percobaan mematikan satu Pod.   # optional. One plain line on what they will share or ask; speakers posts lead with it
 coHosts: []                       # optional. People hosting together with host, same fields; shown beside the host and named in "ngobrol bareng …". Not speakers
 speakers: []                      # optional, default []. Same fields as host
@@ -104,7 +105,7 @@ Posts show a square portrait wherever a person appears, and the `speakers` post 
 2. Save it in the repo, for example `people/<name>.jpg`: square, at least 512 px, JPEG or PNG, the face in the middle with some room above the head.
 3. Set `photo:` to that path (from the repo root) on the host or speaker in the session file.
 
-The loader fails with the session file and the person's name when the path does not exist or is not a `.jpg`, `.jpeg` or `.png` file. A person without `photo:` gets a pixel cat from `brand/people/cat-<coat>-<n>.svg`, drawn straight on the poster with no frame or background. There are five coats (orange tabby, gray tabby, calico, black, white) and two cats of each, given out in that order to the host, co-hosts, then speakers, so the people of one post get different cats.
+The loader fails with the session file and the person's name when the path does not exist or is not a `.jpg`, `.jpeg` or `.png` file. A person without `photo:` gets a pixel cat from `brand/people/cat-<coat>-<n>.svg`, drawn straight on the poster with no frame or background. There are five coats (orange tabby, gray tabby, calico, black, white) and two cats of each, given out in that order to the host, co-hosts, then speakers, skipping cats that others in the post chose with `cat:`, so the people of one post get different cats.
 
 Photos are shown in greyscale, so posts stay consistent whichever photo a session uses. The sample sessions ship no photos: every sample person shows a cat. Do not add AI-generated or otherwise made-up photos of people to the repo. Add a photo only when the person has agreed to it.
 

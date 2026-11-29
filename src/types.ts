@@ -43,6 +43,12 @@ export interface Person {
    * people block keep using `name`.
    */
   short?: string;
+  /**
+   * Optional, which pixel cat stands in for this person when there's no `photo`: one of the
+   * `brand/people/cat-<id>.svg` names ("gray-tabby-1", "calico-2", "black-1", …). Without it
+   * the cat is picked by the person's place in the post.
+   */
+  cat?: string;
   role?: string;
   /** Social handle without "@", shown as "@handle". */
   handle?: string;

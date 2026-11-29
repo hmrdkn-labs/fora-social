@@ -37,6 +37,27 @@ describe("session format line", () => {
   });
 });
 
+describe("cat picks", () => {
+  const catsOf = (out: string) => [...out.matchAll(/data:image\/svg\+xml;base64,([A-Za-z0-9+/=]+)/g)].map((m) => m[1] ?? "");
+  const dataOf = (name: string) => readFileSync(`brand/people/cat-${name}.svg`).toString("base64");
+  const withPeople = (host: object, coHosts: object[]) =>
+    parseSession(stringify({ ...BASE, host, coHosts, speakers: [] }), "sessions/cats.yaml", SIGS);
+
+  test("a person with cat gets that cat, and the others skip it", () => {
+    const s = withPeople({ name: "A" }, [{ name: "B", cat: "orange-tabby-1" }, { name: "C" }]);
+    const out = html(s, "announce", "ig-feed");
+    const cats = catsOf(out);
+    assert.equal(cats.length, 3);
+    assert.equal(new Set(cats).size, 3, "nobody shares a cat");
+    assert.ok(cats.includes(dataOf("orange-tabby-1")));
+    assert.equal(cats.filter((c) => c === dataOf("orange-tabby-1")).length, 1);
+  });
+
+  test("an unknown cat name fails and lists the valid ones", () => {
+    assert.throws(() => withPeople({ name: "A", cat: "purple-9" }, []), /unknown cat "purple-9".*black-1/s);
+  });
+});
+
 describe("co-hosts", () => {
   const hosts = parseSession(
     stringify({

@@ -7,17 +7,20 @@ date: "2026-11-30"
 time: "19:00"
 voiceChannel: general
 host:
-  name: Azzam MRK
-  short: Azzam
+  name: Dika
+  cat: gray-tabby-1
   about: Memandu launching SIG CN, dan lanjut di Kubestronaut Study Session bareng Hamzah.
 coHosts:
   - name: Hamzah Chairil Salim
+    cat: calico-1
     short: Hamzah
-    about: Bareng Azzam pegang Kubestronaut Study Session.
+    about: Bareng Dika pegang Kubestronaut Study Session.
   - name: Mustafa Zaki Assegaf
+    cat: black-1
     short: Mustafa
     about: Bawain How AI Model Works, bagian 1 seri Inference Engineering.
   - name: Ammar Alfian
+    cat: orange-tabby-1
     short: Ammar
     about: Lagi persiapan sertifikasi Kubernetes, targetnya Kubestronaut.
 speakers: []
@@ -26,6 +29,6 @@ description: "SIG CN (Special Interest Group: Cloud Native) adalah study club di
 topics:
   - Perkenalan SIG CN, study club cloud native di FORA
   - "Lima topik utama: Linux, Cloud, Kubernetes, Inference Engineering, dan Systems Engineering"
-  - Kubestronaut Study Session bareng Azzam dan Hamzah (tanggal menyusul)
+  - Kubestronaut Study Session bareng Dika dan Hamzah (tanggal menyusul)
   - How AI Model Works bareng Mustafa, bagian 1 seri Inference Engineering (tanggal menyusul)
   - Diskusi terbuka di general, boleh dengerin dulu atau ikut nanya

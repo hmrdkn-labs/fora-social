@@ -1,6 +1,9 @@
 // Zod schemas for the YAML data files. Each one mirrors a contract type in src/types.ts;
 // the assertions at the bottom make `tsc` fail if the two drift apart in either direction.
+import { readdirSync } from "node:fs";
+import { join } from "node:path";
 import { z } from "zod";
+import { REPO_ROOT } from "./paths.ts";
 import type { Community, Session, Sig } from "./types.ts";
 
 export const ID = /^[a-z0-9][a-z0-9-]*$/;
@@ -24,12 +27,22 @@ function isRealDate(value: string): boolean {
   return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
 }
 
+/** The cats of brand/people (`cat-<name>.svg`), sorted. */
+export const CAT_NAMES: readonly string[] = readdirSync(join(REPO_ROOT, "brand/people"))
+  .flatMap((file) => /^cat-(.+)\.svg$/.exec(file)?.[1] ?? [])
+  .sort();
+
+const cat = z.string().refine((name) => CAT_NAMES.includes(name), {
+  error: (i) => `unknown cat "${String(i.input)}"; use one of: ${CAT_NAMES.join(", ")}`,
+});
+
 const PersonSchema = z.strictObject({
   name: nonEmpty,
   short: nonEmpty.optional(),
   role: z.string().optional(),
   handle: handle.optional(),
   photo: nonEmpty.optional(),
+  cat: cat.optional(),
   about: nonEmpty.optional(),
 });
 

@@ -10,6 +10,7 @@ voiceChannel: general
 format: Mustafa cerita, yang lain nimbrung atau nanya
 host:
   name: Mustafa Zaki Assegaf
+  cat: black-1
   about: Berbagi soal inference engineering, lanjutan dari IDSW.
 speakers: []
 description: Mustafa cerita apa yang terjadi antara prompt yang kamu kirim dan jawaban yang muncul, dan apa itu inference. Lanjutan dari IDSW, minggu depan habis isya di voice channel general.
