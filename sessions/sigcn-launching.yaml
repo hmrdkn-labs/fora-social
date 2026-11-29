@@ -8,15 +8,19 @@ time: "19:00"
 voiceChannel: general
 host:
   name: Dika
+  cat: gray-tabby-1
   about: Memandu launching SIG CN, dan lanjut di Kubestronaut Study Session bareng Hamzah.
 coHosts:
   - name: Hamzah Chairil Salim
+    cat: calico-1
     short: Hamzah
     about: Bareng Dika pegang Kubestronaut Study Session.
   - name: Mustafa Zaki Assegaf
+    cat: black-1
     short: Mustafa
     about: Bawain How AI Model Works, bagian 1 seri Inference Engineering.
   - name: Ammar Alfian
+    cat: orange-tabby-1
     short: Ammar
     about: Lagi persiapan sertifikasi Kubernetes, targetnya Kubestronaut.
 speakers: []

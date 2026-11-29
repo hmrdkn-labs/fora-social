@@ -23,12 +23,16 @@ agenda:
   - Inference engineering bareng Mustafa
 people:
   - name: Dika
+    cat: gray-tabby-1
     about: lagi persiapan sertifikasi Kubernetes, targetnya Kubestronaut
   - name: Hamzah Chairil Salim
+    cat: calico-1
     about: belajar buat sertifikasi Kubernetes juga, sasarannya Kubestronaut
   - name: Ammar Alfian
+    cat: orange-tabby-1
     about: ikut persiapan sertifikasi Kubernetes, mengejar Kubestronaut
   - name: Mustafa Zaki Assegaf
+    cat: black-1
     about: berbagi soal inference engineering, lanjutan dari IDSW
 launch:
   slides:

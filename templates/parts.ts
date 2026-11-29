@@ -327,9 +327,9 @@ export function wide(
  * HTML carries its cats with it.
  */
 const COATS = ["orange-tabby", "gray-tabby", "calico", "black", "white"];
-const CATS = [1, 2].flatMap((n) => COATS.map((coat) => `${coat}-${n}`)).map(
-  (name) => `data:image/svg+xml;base64,${readFileSync(joinPath(REPO_ROOT, `brand/people/cat-${name}.svg`)).toString("base64")}`,
-);
+const CAT_ORDER = [1, 2].flatMap((n) => COATS.map((coat) => `${coat}-${n}`));
+const catUrl = (name: string): string =>
+  `data:image/svg+xml;base64,${readFileSync(joinPath(REPO_ROOT, `brand/people/cat-${name}.svg`)).toString("base64")}`;
 /** At most this many faces in one row. */
 const MAX_FACES = 4;
 const FACES_GAP = 16;
@@ -337,14 +337,19 @@ const FACES_GAP = 16;
 const FACE_GAP = 0.1;
 
 /**
- * The cat of a person without a photo: by their place among the host, the co-hosts, the speakers
- * and then the SIG's people, so everyone in one post has a different cat (until there are more
+ * The cat of a person without a photo: their `cat` when set, else by their place among the host, the co-hosts, the speakers
+ * and then the SIG's people, skipping cats others chose, so everyone in one post has a different cat (until there are more
  * people than cats) and a person keeps theirs on every post of a session.
  */
 function catOf(ctx: TemplateContext, p: Person): string {
-  const names = [...hostsOf(ctx.session), ...ctx.session.speakers, ...(ctx.sig.people ?? [])].map((q) => q.name);
-  const index = Math.max(0, [...new Set(names)].indexOf(p.name));
-  return CATS[index % CATS.length] ?? "";
+  if (p.cat) return catUrl(p.cat);
+  const people = [...hostsOf(ctx.session), ...ctx.session.speakers, ...(ctx.sig.people ?? [])];
+  const chosen = new Set(people.flatMap((q) => q.cat ?? []));
+  const free = CAT_ORDER.filter((name) => !chosen.has(name));
+  const pool = free.length > 0 ? free : CAT_ORDER;
+  const unpicked = [...new Set(people.filter((q) => !q.cat).map((q) => q.name))];
+  const index = Math.max(0, unpicked.indexOf(p.name));
+  return catUrl(pool[index % pool.length] ?? "");
 }
 
 /**
