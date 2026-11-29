@@ -80,12 +80,24 @@ export function joinNames(names: string[]): string {
   return `${names.slice(0, -1).join(", ")} dan ${names[names.length - 1]}`;
 }
 
+/** The name for tight spots: `short` when the person has one, else `name`. */
+export function shortOf(p: Person): string {
+  return p.short ?? p.name;
+}
+
+/** The host and the co-hosts, in the order the session file gives them. */
+export function hostsOf(s: Session): Person[] {
+  return [s.host, ...(s.coHosts ?? [])];
+}
+
 /**
- * "bersama A dan B, dipandu C" or "ngobrol bareng C" when there are no speakers.
+ * "bersama A dan B, dipandu C" or "ngobrol bareng C" when there are no speakers; with co-hosts,
+ * all of them are named: "ngobrol bareng C, D dan E". Names are the short ones.
  * With `withHandles`, each person is followed by their handle when they have one.
  */
 export function speakerLine(s: Session, withHandles = false): string {
-  const name = (p: Person) => (withHandles && p.handle ? `${p.name} ${handle(p)}` : p.name);
-  if (s.speakers.length === 0) return `ngobrol bareng ${name(s.host)}`;
-  return `bersama ${joinNames(s.speakers.map(name))}, dipandu ${name(s.host)}`;
+  const name = (p: Person) => (withHandles && p.handle ? `${shortOf(p)} ${handle(p)}` : shortOf(p));
+  const hosts = joinNames(hostsOf(s).map(name));
+  if (s.speakers.length === 0) return `ngobrol bareng ${hosts}`;
+  return `bersama ${joinNames(s.speakers.map(name))}, dipandu ${hosts}`;
 }

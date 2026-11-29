@@ -55,7 +55,11 @@ export function parseSession(text: string, file: string, sigsDir: string): Sessi
   if (!existsSync(join(sigsDir, `${data.sig}.yaml`))) {
     problems.push(`${file}: sig must name an existing sigs/<id>.yaml, got "${data.sig}"`);
   }
-  const people: [string, Person][] = [["host", data.host], ...data.speakers.map((p, i): [string, Person] => [`speakers[${i}]`, p])];
+  const people: [string, Person][] = [
+    ["host", data.host],
+    ...(data.coHosts ?? []).map((p, i): [string, Person] => [`coHosts[${i}]`, p]),
+    ...data.speakers.map((p, i): [string, Person] => [`speakers[${i}]`, p]),
+  ];
   for (const [field, person] of people) {
     if (person.photo !== undefined && !isRepoFile(person.photo, /\.(?:jpe?g|png)$/i)) {
       problems.push(

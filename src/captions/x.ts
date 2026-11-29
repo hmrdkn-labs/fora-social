@@ -1,6 +1,6 @@
 import type { PostType } from "../types.ts";
 import { AGENDA_LEAD, aboutPerson, type Ctx, everyone, firstSentence, hashLine, isLaunch, nextAt, openDoor, PRACTICAL, practicalIndex, sentence, shape, shortName, sigAgenda, themeTag, uniqueTags } from "./context.ts";
-import { joinNames } from "../format.ts";
+import { hostsOf, joinNames } from "../format.ts";
 import { xLength } from "./xlength.ts";
 
 const LIMIT = 280;
@@ -124,8 +124,9 @@ function speakersThread(c: Ctx): string[] {
     if (posts.length <= room && posts.every((p) => xLength(p) <= LIMIT)) return posts;
   }
   const first = aboutPerson(c, people[0]!, false);
-  if (xLength(first) <= LIMIT) return [first, `Ada ${people.length - 1} orang lagi, dipandu ${c.s.host.name}.`];
-  return [`Ada ${c.s.speakers.length} pembicara, dipandu ${c.s.host.name}.`];
+  const hosts = joinNames(hostsOf(c.s).map(shortName));
+  if (xLength(first) <= LIMIT) return [first, `Ada ${people.length - 1} orang lagi, dipandu ${hosts}.`];
+  return [`Ada ${c.s.speakers.length} pembicara, dipandu ${hosts}.`];
 }
 
 export function x(c: Ctx, type: PostType): string[] {

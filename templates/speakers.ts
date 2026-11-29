@@ -19,6 +19,7 @@ import {
   GAP,
   header,
   heading,
+  isHost,
   joinBar,
   joinMain,
   kicker,
@@ -68,9 +69,9 @@ const SLIDE_SCALE: Scale = { name: [104, 56], meta: 40, part: 28, about: 0 };
 const INFO_SIZES = [52, 46, 40, 34, 30];
 const COVER_SIZES = [104, 92, 80, 70, 60, 54, 48, 42];
 
-/** "Host" for the host, "Pembicara" for everyone else. */
+/** "Host" for the host and the co-hosts, "Pembicara" for everyone else. */
 function partOf(ctx: TemplateContext, p: Person): string {
-  return p === ctx.session.host ? "Host" : "Pembicara";
+  return isHost(ctx, p) ? "Host" : "Pembicara";
 }
 
 /** One size for every name of a row, so the cards stay equal: the largest at which the longest fits a line. */
@@ -107,8 +108,9 @@ function scaleStyle(scale: Scale, size: number): string {
  * host's card); wide ones show the faces in a row over the sentence that names them.
  */
 function crowd(ctx: TemplateContext, width: number, room: number, isWide: boolean): Block {
-  const { host, speakers } = ctx.session;
+  const { speakers } = ctx.session;
   const people = everyone(ctx);
+  const hostCards = people.slice(speakers.length).map((p) => ({ ...p, role: ["Host", p.role].filter(Boolean).join(" · ") }));
   if (isWide) {
     const shown = people.slice(0, 6);
     const face = Math.floor(Math.min(120, width / (facesWidth(shown.length, 1) || 1)));
@@ -120,10 +122,9 @@ function crowd(ctx: TemplateContext, width: number, room: number, isWide: boolea
       height: face + 20 + textHeight(sentence, size, width, 1.3),
     };
   }
-  const hostCard = { ...host, role: ["Host", host.role].filter(Boolean).join(" · ") };
   const column = (width - 40) / 2;
   if (people.length <= 6) {
-    const cards = [...speakers, hostCard];
+    const cards = [...speakers, ...hostCards];
     const rows = Math.ceil(cards.length / 2);
     return {
       html: `<div class="cast cast--grid">${cards.map((p) => person(ctx, p, "person--mid")).join("")}</div>`,
@@ -133,8 +134,8 @@ function crowd(ctx: TemplateContext, width: number, room: number, isWide: boolea
   const names = joinNames(speakers.map((p) => p.name));
   const size = fitBlock(names, width, room - 88 - 28, [36, 32, 28, 24], 1.4, REGULAR) ?? 24;
   return {
-    html: `<div class="cast"><p class="lead" style="font-size:${size}px">${e(names)}</p>${person(ctx, hostCard, "person--mid")}</div>`,
-    height: textHeight(names, size, width, 1.4, REGULAR) + 28 + 88,
+    html: `<div class="cast"><p class="lead" style="font-size:${size}px">${e(names)}</p>${hostCards.map((p) => person(ctx, p, "person--mid")).join("")}</div>`,
+    height: textHeight(names, size, width, 1.4, REGULAR) + 28 + hostCards.length * 88 + (hostCards.length - 1) * 22,
   };
 }
 

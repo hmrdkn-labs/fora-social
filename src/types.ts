@@ -37,6 +37,12 @@ export function isMultiImage(format: Format, postType: PostType, sig: Sig): bool
 
 export interface Person {
   name: string;
+  /**
+   * Optional display name for tight spots: the "ngobrol bareng …" line, wide formats and X
+   * captions ("Dika" for "Dika (Azzam Muhammadi Rizqun Karima)"). Person cards and the announce
+   * HOST block keep using `name`.
+   */
+  short?: string;
   role?: string;
   /** Social handle without "@", shown as "@handle". */
   handle?: string;
@@ -92,6 +98,11 @@ export interface Session {
   /** Discord voice channel name, e.g. "sig-cn-voice". */
   voiceChannel: string;
   host: Person;
+  /**
+   * Optional, people hosting together with `host`, shown under the same "Host" label in the
+   * order given (e.g. a launch run by four organisers). Not speakers.
+   */
+  coHosts?: Person[];
   /** May be empty: an open discussion led by the host. */
   speakers: Person[];
   /** Short description, at most 280 characters. */

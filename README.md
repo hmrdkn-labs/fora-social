@@ -61,10 +61,12 @@ durationMinutes: 90               # optional. Whole minutes, default 90
 voiceChannel: sig-cn-voice        # required. Discord voice channel name, without "#"
 host:                             # required
   name: Rina (contoh)             # required
+  short: Rina                     # optional. Display name for tight spots (the "ngobrol bareng …" line, wide formats, X captions); cards and the announce HOST block use name
   role: Platform Engineer         # optional
   handle: rina_contoh             # optional. Without "@" and without spaces
   photo: people/rina.jpg          # optional. Square JPEG or PNG in the repo; see Speaker photos
   about: Memandu, dan mengulang percobaan mematikan satu Pod.   # optional. One plain line on what they will share or ask; speakers posts lead with it
+coHosts: []                       # optional. People hosting together with host, same fields; all are shown as "Host" and named in "ngobrol bareng …". Not speakers
 speakers: []                      # optional, default []. Same fields as host
 note: Dulu saya baru paham Pod setelah sengaja mematikan satu. # optional. One or two sentences in your voice; captions lead with it
 description: Sesi pertama Cloud Native 101. Kita mulai dari kenapa container butuh orkestrasi.   # required. At most 280 characters

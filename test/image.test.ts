@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, test } from "node:test";
 import { parse, stringify } from "yaml";
+import { speakerLine } from "../src/format.ts";
 import { loadCommunity, loadSig, parseSession } from "../src/load.ts";
 import { FORMATS, type FormatId, type PostType, type Session } from "../src/types.ts";
 import { TEMPLATES } from "../templates/index.ts";
@@ -33,6 +34,34 @@ describe("session format line", () => {
 
   test("announce falls back to the open-discussion line without one", () => {
     assert.match(html(withFormat(), "announce", "ig-feed"), /Diskusi terbuka, tanpa tamu/);
+  });
+});
+
+describe("co-hosts", () => {
+  const hosts = parseSession(
+    stringify({
+      ...BASE,
+      host: { name: "Dika (Azzam)", short: "Dika" },
+      coHosts: [{ name: "Hamzah Salim", short: "Hamzah" }, { name: "Mustafa Assegaf", short: "Mustafa" }, { name: "Ammar Alfian", short: "Ammar" }],
+      speakers: [],
+    }),
+    "sessions/hosts.yaml",
+    SIGS,
+  );
+
+  test("announce and speakers name everyone as Host, with nobody a Pembicara", () => {
+    for (const type of ["announce", "speakers"] as const) {
+      for (const id of ["ig-feed", "x", "ig-carousel"] as const) {
+        const out = html(hosts, type, id);
+        assert.doesNotMatch(out, /Pembicara/, `${type} ${id}`);
+        for (const name of ["Dika", "Hamzah", "Mustafa", "Ammar"]) assert.ok(out.includes(name), `${type} ${id}: ${name}`);
+        if (id !== "x") assert.match(out, /Host/, `${type} ${id}`);
+      }
+    }
+  });
+
+  test("the line names all hosts by short name", () => {
+    assert.equal(speakerLine(hosts), "ngobrol bareng Dika, Hamzah, Mustafa dan Ammar");
   });
 });
 

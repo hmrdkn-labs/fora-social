@@ -1,6 +1,6 @@
 // Announcement: what, when, who, and how to join. White surface; the details sit on a ruled
 // grid in tall formats and in the side panel in wide ones.
-import { formatDate, formatTimeRange, joinNames } from "../src/format.ts";
+import { formatDate, formatTimeRange, hostsOf, joinNames } from "../src/format.ts";
 import type { Template, TemplateContext } from "../src/types.ts";
 import { fitLine, textHeight } from "./fit.ts";
 import { escapeHtml as e } from "./html.ts";
@@ -10,11 +10,13 @@ import {
   byline,
   channel,
   deck,
+  everyone,
   FOOT,
   fact,
   factHeight,
   GAP,
   header,
+  isHost,
   joinBar,
   joinMain,
   layoutOf,
@@ -58,7 +60,24 @@ function when(ctx: TemplateContext): Block {
  */
 function people(ctx: TemplateContext): Block {
   const { host, speakers } = ctx.session;
-  const hostHeight = personHeight(host, RIGHT);
+  const hosts = hostsOf(ctx.session);
+  if (hosts.length > 1 && speakers.length === 0) {
+    // Several hosts need room: the HOST block spans the full width as a grid of two columns.
+    const format = ctx.session.format ?? "Diskusi terbuka, tanpa tamu";
+    const full = LEFT + RIGHT + 40;
+    const column = (full - 28) / 2;
+    const rows = Math.ceil(hosts.length / 2);
+    const rowHeights = Array.from({ length: rows }, (_, row) => Math.max(...hosts.slice(row * 2, row * 2 + 2).map((p) => personHeight(p, column))));
+    const grid = rowHeights.reduce((sum, h) => sum + h, 16 * (rows - 1));
+    return {
+      html:
+        fact("Host", `<div class="hosts">${hosts.map((p) => person(ctx, p)).join("")}</div>`, true) +
+        fact("Format", e(format), true),
+      height: factHeight(grid) + 28 + factHeight(textHeight(format, 34, full, 1.18)),
+    };
+  }
+  const hostStack = hosts.map((p) => person(ctx, p)).join("");
+  const hostHeight = hosts.reduce((sum, p) => sum + personHeight(p, RIGHT), 16 * (hosts.length - 1));
   if (speakers.length === 0) {
     const format = ctx.session.format ?? "Diskusi terbuka, tanpa tamu";
     return {
@@ -69,13 +88,13 @@ function people(ctx: TemplateContext): Block {
   if (speakers.length > 2) {
     const names = joinNames(speakers.map((p) => p.name));
     return {
-      html: fact("Pembicara", e(names)) + fact("Host", person(ctx, host)),
+      html: fact("Pembicara", e(names)) + fact("Host", hostStack),
       height: factHeight(Math.max(textHeight(names, 34, LEFT, 1.18), hostHeight)),
     };
   }
   const stacked = speakers.reduce((sum, p) => sum + personHeight(p, LEFT), 16 * (speakers.length - 1));
   return {
-    html: fact("Pembicara", speakers.map((p) => person(ctx, p)).join("")) + fact("Host", person(ctx, host)),
+    html: fact("Pembicara", speakers.map((p) => person(ctx, p)).join("")) + fact("Host", hostStack),
     height: factHeight(Math.max(stacked, hostHeight)),
   };
 }
@@ -124,16 +143,16 @@ ${wave(session.id, 36)}`,
 
 /** Speakers and host as cards: large for up to three people, smaller up to six, then a sentence. */
 function cast(ctx: TemplateContext): string {
-  const { host, speakers } = ctx.session;
-  const hostCard = { ...host, role: ["Host", host.role].filter(Boolean).join(" · ") };
-  const count = speakers.length + 1;
+  const { speakers } = ctx.session;
+  const labelled = everyone(ctx).map((p) => (isHost(ctx, p) ? { ...p, role: ["Host", p.role].filter(Boolean).join(" · ") } : p));
+  const count = labelled.length;
   const heading =
     speakers.length > 0 ? "Yang cerita duluan." : "Bawa cerita dan pertanyaanmu.";
   const size = count <= 3 ? "person--card" : "person--mid";
   const cards =
     count <= 6
-      ? [...speakers, hostCard].map((p) => person(ctx, p, size)).join("")
-      : `<p class="lead">${e(joinNames(speakers.map((p) => p.name)))}</p>${person(ctx, hostCard, size)}`;
+      ? labelled.map((p) => person(ctx, p, size)).join("")
+      : `<p class="lead">${e(joinNames(speakers.map((p) => p.name)))}</p>${labelled.slice(speakers.length).map((p) => person(ctx, p, size)).join("")}`;
   return `<main class="main" data-fit>
   <div class="lede">
     <p class="kicker">${speakers.length > 0 ? "Bersama" : "Ngobrol bareng"}</p>

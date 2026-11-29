@@ -5,6 +5,7 @@ import {
   formatDateShort,
   formatTime,
   formatTimeRange,
+  hostsOf,
   joinNames,
   speakerLine,
 } from "../format.ts";
@@ -53,7 +54,7 @@ export const cap = (text: string): string => text.charAt(0).toUpperCase() + text
 
 export function makeCtx(s: Session, sig: Sig, community: Community): Ctx {
   const url = discordUrl(s, community);
-  const people = s.speakers.length > 0 ? s.speakers : [s.host];
+  const people = s.speakers.length > 0 ? s.speakers : hostsOf(s);
   return {
     s,
     sig,
@@ -137,7 +138,7 @@ export const problemLine = (c: Ctx): string => (c.s.problem ? sentence(c.s.probl
 
 /** Everyone who talks, speakers first, then the host. */
 export function everyone(c: Ctx): Person[] {
-  return [...c.s.speakers, c.s.host];
+  return [...c.s.speakers, ...hostsOf(c.s)];
 }
 
 /**
@@ -145,7 +146,7 @@ export function everyone(c: Ctx): Person[] {
  * session file says so. The host of a session with speakers is named as the host.
  */
 export function aboutPerson(c: Ctx, p: Person, withHandle: boolean): string {
-  const host = p === c.s.host && c.s.speakers.length > 0 ? "host" : "";
+  const host = hostsOf(c.s).includes(p) && c.s.speakers.length > 0 ? "host" : "";
   const name = [`${p.name}${withHandle && p.handle ? ` @${p.handle}` : ""}`, p.role, host].filter(Boolean).join(", ");
   return p.about ? `${name}. ${p.about}` : `${name}.`;
 }
@@ -168,8 +169,8 @@ export function nextAt(c: Ctx, withRange = false): string {
   return withRange ? `${c.dateShort}, ${c.range}` : `${c.dateShort} jam ${c.time}`;
 }
 
-/** A person's name without a parenthetical: "Dika (Azzam Muhammadi Rizqun Karima)" is "Dika". */
-export const shortName = (p: Person): string => p.name.replace(/\s*\(.*?\)/g, "");
+/** `short`, else the name without a parenthetical: "Dika (Azzam Muhammadi Rizqun Karima)" is "Dika". */
+export const shortName = (p: Person): string => p.short ?? p.name.replace(/\s*\(.*?\)/g, "");
 
 /** One sentence per person active in the SIG: name, then what they are doing ("Hamzah lagi persiapan …"). */
 export function sigCrew(c: Ctx, withHandle: boolean): string[] {
