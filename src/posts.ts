@@ -4,7 +4,7 @@
 import { existsSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { buildCaptions } from "./captions/index.ts";
-import { formatDate, formatTime, formatTimeRange } from "./format.ts";
+import { formatDate, formatTime, formatTimeRange, hostsOf, joinNames } from "./format.ts";
 import { loadCommunity, loadSession, loadSig } from "./load.ts";
 import { fence } from "./markdown.ts";
 import { REPO_ROOT } from "./paths.ts";
@@ -92,7 +92,7 @@ export function postsReadme(dir: string, session: Session, sig: Sig, community: 
   const lines = [
     `# ${session.title} · posts`,
     "",
-    `${formatDate(session)}, ${formatTimeRange(session)} · voice channel \`${session.voiceChannel}\` · host ${session.host.name}.`,
+    `${formatDate(session)}, ${formatTimeRange(session)} · voice channel \`${session.voiceChannel}\` · host ${joinNames(hostsOf(session).map((p) => p.name))}.`,
     `Rendered from [\`sessions/${session.id}.yaml\`](../../sessions/${session.id}.yaml) with \`pnpm render\`. Copy the caption, attach the images.`,
     "",
     `Jump to: ${SECTIONS.map((s) => `[${s.platform}](#${s.platform.toLowerCase()})`).join(" · ")}`,

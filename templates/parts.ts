@@ -10,7 +10,7 @@
 // to fit what is left. The numbers mirror templates/base.css; change them together.
 import { readFileSync } from "node:fs";
 import { join as joinPath } from "node:path";
-import { discordUrl, displayUrl, formatDateShort, formatTime, formatTimeRange, speakerLine } from "../src/format.ts";
+import { discordUrl, displayUrl, formatDateShort, formatTime, formatTimeRange, hostsOf, speakerLine } from "../src/format.ts";
 import { REPO_ROOT } from "../src/paths.ts";
 import type { Format, Person, TemplateContext } from "../src/types.ts";
 import { emWidth, fitBlock, fitLine, fitList, REGULAR, SERIF, textHeight } from "./fit.ts";
@@ -374,9 +374,9 @@ export function personHeight(p: Person, width: number): number {
   return Math.max(60, textHeight(p.name, 28, textWidth, 1.2) + textHeight(meta, 24, textWidth, 1.25, REGULAR));
 }
 
-/** A labelled cell. `value` is HTML: escape data before passing it. */
-export function fact(label: string, value: string): string {
-  return `<div class="fact"><p class="label">${e(label)}</p><div class="fact__value">${value}</div></div>`;
+/** A labelled cell, across both columns of the facts grid when `wide`. `value` is HTML: escape data before passing it. */
+export function fact(label: string, value: string, wide = false): string {
+  return `<div class="fact${wide ? " fact--wide" : ""}"><p class="label">${e(label)}</p><div class="fact__value">${value}</div></div>`;
 }
 
 /** Height of a fact cell around a value `value` units high: rule, label and gap. */
@@ -444,9 +444,14 @@ export function byline(ctx: TemplateContext, width: number, size = 28): Block {
   return withFaces(ctx, everyone(ctx), line.charAt(0).toUpperCase() + line.slice(1), width, size);
 }
 
-/** Speakers first, then the host: the order every post names them in. */
+/** Speakers first, then the host and the co-hosts: the order every post names them in. */
 export function everyone(ctx: TemplateContext): Person[] {
-  return [...ctx.session.speakers, ctx.session.host];
+  return [...ctx.session.speakers, ...hostsOf(ctx.session)];
+}
+
+/** True for the host and the co-hosts, who are labelled "Host"; everyone else is a speaker. */
+export function isHost(ctx: TemplateContext, p: Person): boolean {
+  return hostsOf(ctx.session).includes(p);
 }
 
 /**

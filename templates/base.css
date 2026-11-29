@@ -516,6 +516,20 @@ body {
   border-top: 3px solid var(--fg);
 }
 
+.fact--wide {
+  grid-column: 1 / -1;
+}
+
+.hosts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 28px;
+}
+
+.hosts .person + .person {
+  margin-top: 0;
+}
+
 .fact__value {
   font-size: 34px;
   font-weight: 700;

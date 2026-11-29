@@ -1,7 +1,7 @@
 // Recap: "Recap" plus the title, then the takeaways. Light grey surface, serif numerals.
 // Single images list the takeaway titles; decks give every takeaway its own slide between a
 // cover and a closing slide with thanks, links and the join block.
-import { displayUrl, formatDate, formatDateShort, joinNames } from "../src/format.ts";
+import { displayUrl, formatDate, formatDateShort, hostsOf, joinNames, shortOf } from "../src/format.ts";
 import type { Link, RecapPoint, Template, TemplateContext } from "../src/types.ts";
 import { fitBlock, fitList, REGULAR, textHeight } from "./fit.ts";
 import { escapeHtml as e } from "./html.ts";
@@ -50,9 +50,10 @@ function attendance(ctx: TemplateContext): string {
 }
 
 function thanks(ctx: TemplateContext): string {
-  const { host, speakers } = ctx.session;
-  if (speakers.length === 0) return `Terima kasih ${host.name} yang sudah ngobrol bareng kita, dan semua yang ikut nimbrung.`;
-  return `Terima kasih ${joinNames(speakers.map((p) => p.name))} yang sudah berbagi, dan ${host.name} yang memandu.`;
+  const { speakers } = ctx.session;
+  const hosts = joinNames(hostsOf(ctx.session).map(shortOf));
+  if (speakers.length === 0) return `Terima kasih ${hosts} yang sudah ngobrol bareng kita, dan semua yang ikut nimbrung.`;
+  return `Terima kasih ${joinNames(speakers.map((p) => p.name))} yang sudah berbagi, dan ${hosts} yang memandu.`;
 }
 
 function single(ctx: TemplateContext, points: readonly RecapPoint[]): string {

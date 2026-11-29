@@ -1,6 +1,6 @@
 # Launching SIG Cloud Native · posts
 
-Senin, 30 November 2026, 19.00–20.30 WIB · voice channel `general` · host Dika (Azzam Muhammadi Rizqun Karima).
+Senin, 30 November 2026, 19.00–20.30 WIB · voice channel `general` · host Dika (Azzam Muhammadi Rizqun Karima), Hamzah Chairil Salim, Mustafa Zaki Assegaf dan Ammar Alfian.
 Rendered from [`sessions/sigcn-launching.yaml`](../../sessions/sigcn-launching.yaml) with `pnpm render`. Copy the caption, attach the images.
 
 Jump to: [Instagram](#instagram) · [X](#x) · [LinkedIn](#linkedin)
@@ -27,7 +27,7 @@ Jump to: [Instagram](#instagram) · [X](#x) · [LinkedIn](#linkedin)
 SIG CN (Special Interest Group: Cloud Native) adalah study club di FORA buat belajar cloud native bareng: Linux, Cloud, Kubernetes, Inference Engineering, dan Systems Engineering. Di sesi launching ini kita kenalan dengan SIG CN dan bahas rencana sesi berikutnya.
 
 Launching SIG Cloud Native
-Senin, 30 November 2026, 19.00–20.30 WIB. Bersama Hamzah Chairil Salim dan Mustafa Zaki Assegaf, dipandu Dika (Azzam Muhammadi Rizqun Karima).
+Senin, 30 November 2026, 19.00–20.30 WIB. Ngobrol bareng Dika, Hamzah, Mustafa dan Ammar.
 
 Link Discord ada di bio (discord.gg/rSepJu7Wb). Masuk ke voice channel general. Dengerin aja boleh, mic juga boleh.
 
@@ -59,7 +59,7 @@ Belajar cloud native sendiri gampang buntu. Kita kenalan dan bahas agenda SIG CN
 
 Sen, 30 Nov, nanti jam 19.00 WIB. Buka Discord sepuluh menit lebih awal buat cek suara.
 
-Bersama Hamzah Chairil Salim dan Mustafa Zaki Assegaf, dipandu Dika (Azzam Muhammadi Rizqun Karima).
+Ngobrol bareng Dika, Hamzah, Mustafa dan Ammar.
 
 Mampir ke voice channel general di Discord FORA, link di bio atau discord.gg/rSepJu7Wb. Dengerin aja boleh, mic juga boleh.
 
@@ -124,7 +124,7 @@ Link Discord ada di bio (discord.gg/rSepJu7Wb). Masuk ke voice channel general. 
 
 </details>
 
-### Speakers
+### Host
 
 **Feed**
 
@@ -143,11 +143,15 @@ Link Discord ada di bio (discord.gg/rSepJu7Wb). Masuk ke voice channel general. 
 ```text
 Launching SIG Cloud Native, Sen, 30 Nov jam 19.00 WIB.
 
+Dika (Azzam Muhammadi Rizqun Karima). Memandu launching SIG CN, dan lanjut di Kubestronaut Study Session bareng Hamzah.
+
 Hamzah Chairil Salim. Bareng Dika pegang Kubestronaut Study Session.
 
 Mustafa Zaki Assegaf. Bawain How AI Model Works, bagian 1 seri Inference Engineering.
 
-Dika (Azzam Muhammadi Rizqun Karima), host. Memandu launching SIG CN, dan lanjut di Kubestronaut Study Session bareng Hamzah.
+Ammar Alfian. Lagi persiapan sertifikasi Kubernetes, targetnya Kubestronaut.
+
+Tanpa pembicara tamu, jadi yang cerita kita semua.
 
 Mampir ke voice channel general di Discord FORA, link di bio atau discord.gg/rSepJu7Wb. Dengerin aja boleh, mic juga boleh.
 
@@ -260,7 +264,7 @@ https://discord.gg/rSepJu7Wb
 
 </details>
 
-### Speakers
+### Host
 
 **Image**
 
@@ -268,15 +272,21 @@ https://discord.gg/rSepJu7Wb
 
 <details><summary>Caption</summary>
 
-**1/2**
+**1/3**
 
 ```text
+Dika (Azzam Muhammadi Rizqun Karima). Memandu launching SIG CN, dan lanjut di Kubestronaut Study Session bareng Hamzah.
 Hamzah Chairil Salim. Bareng Dika pegang Kubestronaut Study Session.
 Mustafa Zaki Assegaf. Bawain How AI Model Works, bagian 1 seri Inference Engineering.
-Dika (Azzam Muhammadi Rizqun Karima), host. Memandu launching SIG CN, dan lanjut di Kubestronaut Study Session bareng Hamzah.
 ```
 
-**2/2**
+**2/3**
+
+```text
+Ammar Alfian. Lagi persiapan sertifikasi Kubernetes, targetnya Kubestronaut.
+```
+
+**3/3**
 
 ```text
 "Launching SIG Cloud Native", mulai 19.00 WIB.
@@ -330,7 +340,7 @@ Sen, 30 Nov, 19.00–20.30 WIB. SIG CN (Special Interest Group: Cloud Native) ad
 • How AI Model Works bareng Mustafa, bagian 1 seri Inference Engineering (tanggal menyusul)
 • Diskusi terbuka di general, boleh dengerin dulu atau ikut nanya
 
-Bersama Hamzah Chairil Salim dan Mustafa Zaki Assegaf, dipandu Dika (Azzam Muhammadi Rizqun Karima).
+Ngobrol bareng Dika, Hamzah, Mustafa dan Ammar.
 
 Gabung lewat https://discord.gg/rSepJu7Wb, lalu masuk ke voice channel general. Boleh dengarkan saja, boleh juga ikut bicara.
 
@@ -357,7 +367,7 @@ Launching SIG Cloud Native
 
 Belajar cloud native sendiri gampang buntu. Kita kenalan dan bahas agenda SIG CN.
 
-Bersama Hamzah Chairil Salim dan Mustafa Zaki Assegaf, dipandu Dika (Azzam Muhammadi Rizqun Karima). Buka Discord sepuluh menit lebih awal untuk cek suara.
+Ngobrol bareng Dika, Hamzah, Mustafa dan Ammar. Buka Discord sepuluh menit lebih awal untuk cek suara.
 
 Kita ngobrol di voice channel general Discord FORA. Boleh dengarkan saja, boleh juga ikut bicara. Undangannya di https://discord.gg/rSepJu7Wb.
 
@@ -383,7 +393,7 @@ Launching SIG Cloud Native sedang berjalan.
 
 Belajar cloud native sendiri gampang buntu. Kita kenalan dan bahas agenda SIG CN.
 
-Bersama Hamzah Chairil Salim dan Mustafa Zaki Assegaf, dipandu Dika (Azzam Muhammadi Rizqun Karima).
+Ngobrol bareng Dika, Hamzah, Mustafa dan Ammar.
 
 Langsung masuk ke voice channel general lewat https://discord.gg/rSepJu7Wb. Mau dengarkan saja atau ikut bicara, dua-duanya boleh.
 
@@ -416,7 +426,7 @@ Gabung lewat https://discord.gg/rSepJu7Wb, lalu masuk ke voice channel general. 
 
 </details>
 
-### Speakers
+### Host
 
 **Image**
 
@@ -431,11 +441,15 @@ Gabung lewat https://discord.gg/rSepJu7Wb, lalu masuk ke voice channel general. 
 ```text
 Launching SIG Cloud Native (SIG CN × FORA)
 
+Dika (Azzam Muhammadi Rizqun Karima). Memandu launching SIG CN, dan lanjut di Kubestronaut Study Session bareng Hamzah.
+
 Hamzah Chairil Salim. Bareng Dika pegang Kubestronaut Study Session.
 
 Mustafa Zaki Assegaf. Bawain How AI Model Works, bagian 1 seri Inference Engineering.
 
-Dika (Azzam Muhammadi Rizqun Karima), host. Memandu launching SIG CN, dan lanjut di Kubestronaut Study Session bareng Hamzah.
+Ammar Alfian. Lagi persiapan sertifikasi Kubernetes, targetnya Kubestronaut.
+
+Tanpa pembicara tamu, jadi yang cerita kita semua.
 
 Senin, 30 November 2026, 19.00–20.30 WIB.
 

@@ -37,6 +37,12 @@ export function isMultiImage(format: Format, postType: PostType, sig: Sig): bool
 
 export interface Person {
   name: string;
+  /**
+   * Optional display name for tight spots: the "ngobrol bareng …" line, wide formats and X
+   * captions ("Dika" for "Dika (Azzam Muhammadi Rizqun Karima)"). Person cards and the announce
+   * HOST block keep using `name`.
+   */
+  short?: string;
   role?: string;
   /** Social handle without "@", shown as "@handle". */
   handle?: string;

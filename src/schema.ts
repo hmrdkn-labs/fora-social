@@ -26,6 +26,7 @@ function isRealDate(value: string): boolean {
 
 const PersonSchema = z.strictObject({
   name: nonEmpty,
+  short: nonEmpty.optional(),
   role: z.string().optional(),
   handle: handle.optional(),
   photo: nonEmpty.optional(),
@@ -55,6 +56,7 @@ const SessionShape = z.strictObject({
   durationMinutes: z.number().int("must be a whole number of minutes").positive("must be more than zero").default(90),
   voiceChannel: nonEmpty,
   host: PersonSchema,
+  coHosts: z.array(PersonSchema).optional(),
   speakers: z.array(PersonSchema).default([]),
   description: z.string().refine((s) => Array.from(s).length <= 280, {
     error: (i) => `must be at most 280 characters, got ${Array.from(String(i.input)).length}`,
