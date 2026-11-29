@@ -24,7 +24,7 @@ Launching SIG Cloud Native sedang berjalan.
 
 Belajar cloud native sendiri gampang buntu. Kita kenalan dan bahas agenda SIG CN.
 
-Ngobrol bareng Azzam, Hamzah, Mustafa dan Ammar.
+Ngobrol bareng Dika, Hamzah, Mustafa dan Ammar.
 
 Langsung masuk ke voice channel general lewat https://discord.gg/rSepJu7Wb. Mau dengarkan saja atau ikut bicara, dua-duanya boleh.
 
