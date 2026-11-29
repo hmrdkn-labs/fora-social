@@ -7,10 +7,11 @@ colorInk: "#0B0C10"
 lockup: brand/logos/fora-x-sigcn.svg
 tagline: Ngobrol soal cloud native, dari Linux sampai model AI.
 description: >-
-  SIG CN itu grup FORA untuk ngobrol soal cloud native, pada dasarnya semua yang digarap CNCF.
-  Bahasannya luas, termasuk menjalankan aplikasi di cloud, Linux dan systems engineering,
-  Kubernetes, dan menjalankan model AI (inference). Tiap sesi satu tema, di voice channel
-  Discord. Satu orang cerita, yang lain nimbrung atau nanya.
+  SIG CN itu grup FORA untuk ngobrol soal cloud native, semua yang digarap CNCF, dari Linux dan
+  Kubernetes sampai menjalankan model AI. Ngobrolnya lewat suara, di voice channel Discord.
+invite: >-
+  Siapa saja boleh gabung, pemula dan mahasiswa maupun yang sudah kerja di infra, buat dengerin
+  atau belajar sertifikasi bareng.
 hashtags:
   - SIGCN
   - CloudNative

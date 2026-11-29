@@ -1,5 +1,5 @@
 import type { PostType } from "../types.ts";
-import { aboutPeople, cap, type Ctx, firstSentence, hashLine, nextAt, openDoor, PRACTICAL, practicalIndex, problemLine, sentence, shape, sigAgenda, sigCrew, themeTag, uniqueTags } from "./context.ts";
+import { AGENDA_LEAD, aboutPeople, cap, type Ctx, firstSentence, hashLine, isLaunch, launchOpening, nextAt, openDoor, PRACTICAL, practicalIndex, crewLead, problemLine, sentence, shape, sigAgenda, sigCrew, themeTag, uniqueTags } from "./context.ts";
 
 function tags(c: Ctx): string {
   return hashLine(
@@ -124,14 +124,18 @@ export function instagram(c: Ctx, type: PostType): string {
       break;
     }
     case "sig-intro": {
-      const crew = sigCrew(c, true);
-      const agenda = sigAgenda(c);
-      const who = crew.length > 0 ? `Yang aktif sekarang.\n${bullets(crew)}` : "";
-      const work = agenda.length > 0 ? `Yang lagi dikerjakan.\n${bullets(agenda)}` : "";
+      if (isLaunch(c)) {
+        const crew = sigCrew(c, true);
+        const agenda = sigAgenda(c);
+        const work = agenda.length > 0 ? `${AGENDA_LEAD}\n${bullets(agenda)}\nSesi terdekat soal "${s.title}", ${nextAt(c)}.` : `Sesi terdekat soal "${s.title}", ${nextAt(c)}.`;
+        const who = crew.length > 0 ? `${crewLead(c)}\n${bullets(crew)}` : "";
+        blocks = [launchOpening(c), work, who, join(c, 0)];
+        break;
+      }
       blocks =
         v === 0
-          ? [`${c.introName}. ${sig.tagline}`, who, work, `Sesi terdekat soal "${s.title}", ${nextAt(c)}.`, join(c, 0)]
-          : [sig.description, who, work, `Yang terdekat "${s.title}", ${nextAt(c)}. ${join(c, 2)}`];
+          ? [`${c.introName}. ${sig.tagline}`, `Sesi terdekat soal "${s.title}", ${nextAt(c)}.`, join(c, 0)]
+          : [sig.description, `Yang terdekat "${s.title}", ${nextAt(c)}. ${join(c, 2)}`];
       break;
     }
     case "speakers":

@@ -163,7 +163,8 @@ export function dayOnly(c: Ctx): string {
 
 /** Where the nearest session is, for a sentence: "Sab, 12 Des jam 19.30 WIB", or the open day plus the time. */
 export function nextAt(c: Ctx, withRange = false): string {
-  if (c.s.date === undefined) return `${c.dateShort}, jam ${c.time}`;
+  // `when` is capitalised for the poster; inside a sentence it starts in lower case.
+  if (c.s.date === undefined) return `${c.dateShort.charAt(0).toLowerCase()}${c.dateShort.slice(1)}, jam ${c.time}`;
   return withRange ? `${c.dateShort}, ${c.range}` : `${c.dateShort} jam ${c.time}`;
 }
 
@@ -180,3 +181,15 @@ export function sigCrew(c: Ctx, withHandle: boolean): string[] {
 
 /** The SIG's agenda items, one per line of a list. */
 export const sigAgenda = (c: Ctx): string[] => c.sig.agenda ?? [];
+
+/** A SIG with an agenda or people gets the launch-style intro captions. */
+export const isLaunch = (c: Ctx): boolean => sigAgenda(c).length > 0 || (c.sig.people ?? []).length > 0;
+
+/** The opening of a launch caption: what the SIG is, then who may join. */
+export const launchOpening = (c: Ctx): string => [`${c.sig.short} mulai jalan.`, c.sig.description, c.sig.invite].filter(Boolean).join(" ");
+
+/** The sentence that introduces the agenda list. */
+export const AGENDA_LEAD = "Berikutnya kita belajar bareng soal ini.";
+
+/** The sentence that introduces the people list: "Sekarang ada 4 orang yang aktif." */
+export const crewLead = (c: Ctx): string => `Sekarang ada ${(c.sig.people ?? []).length} orang yang aktif.`;

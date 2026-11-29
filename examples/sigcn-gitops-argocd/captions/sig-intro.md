@@ -2,59 +2,62 @@
 
 ## Instagram
 
-SIG CN itu grup FORA untuk ngobrol soal cloud native, pada dasarnya semua yang digarap CNCF. Bahasannya luas, termasuk menjalankan aplikasi di cloud, Linux dan systems engineering, Kubernetes, dan menjalankan model AI (inference). Tiap sesi satu tema, di voice channel Discord. Satu orang cerita, yang lain nimbrung atau nanya.
+SIG CN mulai jalan. SIG CN itu grup FORA untuk ngobrol soal cloud native, semua yang digarap CNCF, dari Linux dan Kubernetes sampai menjalankan model AI. Ngobrolnya lewat suara, di voice channel Discord. Siapa saja boleh gabung, pemula dan mahasiswa maupun yang sudah kerja di infra, buat dengerin atau belajar sertifikasi bareng.
 
-Yang aktif sekarang.
+Berikutnya kita belajar bareng soal ini.
+- Persiapan sertifikasi Kubernetes, targetnya Kubestronaut (program CNCF buat yang memegang semua sertifikasi Kubernetes)
+- Belajar Linux dan systems engineering
+- Inference engineering bareng Mustafa
+Sesi terdekat soal "GitOps dengan Argo CD", Sab, 19 Des jam 19.30 WIB.
+
+Sekarang ada 4 orang yang aktif.
 - Dika (Azzam Muhammadi Rizqun Karima) lagi persiapan sertifikasi Kubernetes, targetnya Kubestronaut.
 - Hamzah Chairil Salim belajar buat sertifikasi Kubernetes juga, sasarannya Kubestronaut.
 - Ammar Alfian ikut persiapan sertifikasi Kubernetes, mengejar Kubestronaut.
 - Mustafa Zaki Assegaf berbagi soal inference engineering, lanjutan dari IDSW.
 
-Yang lagi dikerjakan.
-- Persiapan sertifikasi Kubernetes, targetnya Kubestronaut (program CNCF buat yang memegang semua sertifikasi Kubernetes)
-- Belajar Linux dan systems engineering
-- Inference engineering bareng Mustafa
-
-Yang terdekat "GitOps dengan Argo CD", Sab, 19 Des jam 19.30 WIB. Langsung masuk voice channel sig-cn-voice lewat discord.gg/rSepJu7Wb (ada juga di bio). Dengerin aja boleh, mic juga boleh.
+Link Discord ada di bio (discord.gg/rSepJu7Wb). Masuk ke voice channel sig-cn-voice. Dengerin aja boleh, mic juga boleh.
 
 #FORA #SIGCN #GitOps #ArgoCD
 
 ## X 1/3
 
-SIG CN di FORA. Ngobrol soal cloud native, dari Linux sampai model AI.
+SIG CN di FORA mulai jalan.
+Ngobrol soal cloud native, dari Linux sampai model AI.
+Ngobrolnya lewat suara di voice channel Discord.
+Siapa saja boleh gabung, pemula dan mahasiswa maupun yang sudah kerja di infra, buat dengerin atau belajar sertifikasi bareng.
 
 ## X 2/3
 
-Sekarang yang aktif Dika, Hamzah Chairil Salim, Ammar Alfian dan Mustafa Zaki Assegaf.
-Yang lagi dikerjakan.
+Berikutnya kita belajar bareng soal ini.
 - Persiapan sertifikasi Kubernetes, targetnya Kubestronaut
 - Belajar Linux dan systems engineering
 - Inference engineering bareng Mustafa
+Sesi terdekat soal "GitOps dengan Argo CD", Sab, 19 Des.
 
 ## X 3/3
 
-Sesi terdekat soal "GitOps dengan Argo CD", Sab, 19 Des.
+Sekarang yang aktif Dika, Hamzah Chairil Salim, Ammar Alfian dan Mustafa Zaki Assegaf.
 Di voice channel sig-cn-voice Discord FORA. Dengerin aja boleh, mic juga boleh.
 https://discord.gg/rSepJu7Wb
 #GitOps
 
 ## LinkedIn
 
-SIG CN di FORA. Ngobrol soal cloud native, dari Linux sampai model AI.
+SIG CN mulai jalan. SIG CN itu grup FORA untuk ngobrol soal cloud native, semua yang digarap CNCF, dari Linux dan Kubernetes sampai menjalankan model AI. Ngobrolnya lewat suara, di voice channel Discord. Siapa saja boleh gabung, pemula dan mahasiswa maupun yang sudah kerja di infra, buat dengerin atau belajar sertifikasi bareng.
 
-Yang aktif sekarang.
+Berikutnya kita belajar bareng soal ini.
+• Persiapan sertifikasi Kubernetes, targetnya Kubestronaut (program CNCF buat yang memegang semua sertifikasi Kubernetes)
+• Belajar Linux dan systems engineering
+• Inference engineering bareng Mustafa
+Sesi terdekat soal "GitOps dengan Argo CD", Sabtu, 19 Desember 2026, 19.30–21.00 WIB.
+
+Sekarang ada 4 orang yang aktif.
 • Dika (Azzam Muhammadi Rizqun Karima) lagi persiapan sertifikasi Kubernetes, targetnya Kubestronaut.
 • Hamzah Chairil Salim belajar buat sertifikasi Kubernetes juga, sasarannya Kubestronaut.
 • Ammar Alfian ikut persiapan sertifikasi Kubernetes, mengejar Kubestronaut.
 • Mustafa Zaki Assegaf berbagi soal inference engineering, lanjutan dari IDSW.
 
-Yang lagi dikerjakan.
-• Persiapan sertifikasi Kubernetes, targetnya Kubestronaut (program CNCF buat yang memegang semua sertifikasi Kubernetes)
-• Belajar Linux dan systems engineering
-• Inference engineering bareng Mustafa
-
-Sesi terdekat soal "GitOps dengan Argo CD", Sab, 19 Des, 19.30–21.00 WIB.
-
-Kita ngobrol di voice channel sig-cn-voice Discord FORA. Boleh dengarkan saja, boleh juga ikut bicara. Undangannya di https://discord.gg/rSepJu7Wb.
+Gabung lewat https://discord.gg/rSepJu7Wb, lalu masuk ke voice channel sig-cn-voice. Boleh dengarkan saja, boleh juga ikut bicara.
 
 #GitOps #CloudNative #Kubernetes
