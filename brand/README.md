@@ -94,22 +94,26 @@ text is 24 px (`label`); on 1600 and 1200 wide canvases scale by `width / 1080`.
 
 ## People
 
-Portraits are square, with a thin ring in the SIG's colour (on a surface that is itself the SIG's colour, the ring takes the text colour). The ring is 3 units on a 60-unit portrait and grows with it, about 1/56 of the side.
+Photos are square, with a thin ring in the SIG's colour (on a surface that is itself the SIG's colour, the ring takes the text colour). The ring is 3 units on a 60-unit portrait and grows with it, about 1/56 of the side.
 
-A person without a photo gets a pixel cat, `people/cat-<colour>.svg`: a cat's face on a 16 × 16 grid with `shape-rendering: crispEdges`, so the pixels stay hard from 40 to 400 units. `avatar` in `templates/parts.ts` gives them out in the order below (host, co-hosts, speakers, then the SIG's people), so everyone in one post has a different cat and keeps it on every post of the session. Each cat is drawn in its own colours on a `grey-100` tile, on every surface, so the ink outline always shows.
+A person without a photo gets a pixel cat, `people/cat-<coat>-<n>.svg`: a cat's face 14 × 14 pixels, with `shape-rendering: crispEdges`, so the pixels stay hard from 40 to 400 units. The cats come in five everyday coats, two cats of each. `avatar` in `templates/parts.ts` gives them out in the order below (host, co-hosts, speakers, then the SIG's people), so everyone in one post has a different cat and keeps it on every post of the session.
+
+A cat has no ring and no tile: the file has a transparent background and the cat stands directly on the poster. Its outline keeps it readable on every surface (ink, white, the SIG's colour, amber). The outline is ink, which shows the white cat on white, except on the black cats (fur `#23252D`), where it is a mid grey, `#8A92A3`, that shows on ink (6.3:1) and on white (3.1:1).
 
 | Cat | Fur | Detail |
 | --- | --- | --- |
-| `blue` | `#0086FF` (`sigcn`) | plain |
-| `amber` | `#F2A03D` (`fora-accent`) | tabby stripes |
-| `coral` | `#FF6F7D` | white muzzle |
-| `mint` | `#2FC6A0` | dark patch over one eye |
-| `violet` | `#8F6BFF` | white ear tips and blaze |
-| `cream` | `#FFF4DE` | calico: amber and grey patches |
-| `grey` | `#8E98A8` | tuxedo: white from the nose down |
-| `black` | `#394150` (`grey-700`) | amber eyes |
+| `orange-tabby-1` | `#DD6F26`, stripes `#A2441A` | three forehead stripes |
+| `gray-tabby-1` | `#9BA2AE`, stripes `#59606E` | three forehead stripes |
+| `calico-1` | white, patches `#DD6F26` and `#23252D` | orange over the left ear, black over the right; amber eyes |
+| `black-1` | `#23252D` | yellow-green eyes |
+| `white-1` | white | blue eyes |
+| `orange-tabby-2` | as `-1` | "M" on the forehead, dark ear tips, white muzzle, green eyes |
+| `gray-tabby-2` | as `-1` | "M" on the forehead, dark ear tips, white from the nose down, yellow-green eyes |
+| `calico-2` | as `-1` | black over the left eye and ear, orange over the right ear; green eyes |
+| `black-2` | as `-1` | amber eyes, white locket on the chin |
+| `white-2` | white | odd eyes (blue and amber), grey smudge between the ears |
 
-The files are generated: edit the grid or the palette in `tools/build_cats.py` and run `python3 brand/tools/build_cats.py`. A new colour also goes into `CATS` in `templates/parts.ts`.
+The files are generated: edit the grid or the palettes in `tools/build_cats.py` and run `python3 brand/tools/build_cats.py`. A new coat also goes into `COATS` in `templates/parts.ts`.
 
 Photos are drawn in greyscale: `.avatar img` in `templates/base.css` sets `filter: grayscale(1)` for every photo, so posts stay consistent whichever photo a session uses. The samples ship no photos; add one only with the person's consent.
 
