@@ -108,7 +108,7 @@ const CREW_SLIDE: readonly CrewScale[] = [
 ];
 const CREW_PAD = 18;
 
-/** The people active in the SIG, one card per row: silhouette or photo, name, and what they are doing. */
+/** The people active in the SIG, one card per row: cat or photo, name, and what they are doing. */
 function crew(ctx: TemplateContext, people: readonly Person[], width: number, s: CrewScale): Block {
   const textWidth = width - s.avatar - CREW_PAD;
   // An `about` is a fragment that follows the name in captions ("lagi persiapan …"); on its own line it starts with a capital.

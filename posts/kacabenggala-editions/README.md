@@ -1,6 +1,6 @@
 # Apa di Balik Kacabenggala Editions · posts
 
-Minggu, 29 November 2026, 19.00–20.30 WIB · voice channel `general` · host Andre Pramaditya.
+Minggu, 29 November 2026, 19.00–20.30 WIB · voice channel `general` · with Andre Pramaditya.
 Rendered from [`sessions/kacabenggala-editions.yaml`](../../sessions/kacabenggala-editions.yaml) with `pnpm render`. Copy the caption, attach the images.
 
 Jump to: [Instagram](#instagram) · [X](#x) · [LinkedIn](#linkedin)
@@ -126,7 +126,7 @@ Mampir ke voice channel general di Discord FORA, link di bio atau discord.gg/rSe
 
 </details>
 
-### Host
+### People
 
 **Feed**
 
@@ -257,7 +257,7 @@ https://discord.gg/rSepJu7Wb
 
 </details>
 
-### Host
+### People
 
 **Image**
 
@@ -404,7 +404,7 @@ Kita ngobrol di voice channel general Discord FORA. Boleh dengarkan saja, boleh 
 
 </details>
 
-### Host
+### People
 
 **Image**
 

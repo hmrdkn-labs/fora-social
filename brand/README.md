@@ -94,19 +94,24 @@ text is 24 px (`label`); on 1600 and 1200 wide canvases scale by `width / 1080`.
 
 ## People
 
-Portraits are round, with a thin ring in the SIG's colour (on a surface that is itself the SIG's colour, the ring takes the text colour). The ring is 3 units on a 60-unit portrait and grows with it, about 1/56 of the diameter.
+Portraits are square, with a thin ring in the SIG's colour (on a surface that is itself the SIG's colour, the ring takes the text colour). The ring is 3 units on a 60-unit portrait and grows with it, about 1/56 of the side.
 
-`people/silhouette.svg` stands in for a person without a photo: a head and shoulders in two plain paths on a 100 × 100 box, with no face and nothing that suggests a gender. It has no colour of its own. Templates use it as a mask (`avatar` in `templates/parts.ts`) and fill it with a grey from the table below, never with the SIG's colour, so it looks the same on every SIG:
+A person without a photo gets a pixel cat, `people/cat-<colour>.svg`: a cat's face on a 16 × 16 grid with `shape-rendering: crispEdges`, so the pixels stay hard from 40 to 400 units. `avatar` in `templates/parts.ts` gives them out in the order below (host, co-hosts, speakers, then the SIG's people), so everyone in one post has a different cat and keeps it on every post of the session. Each cat is drawn in its own colours on a `grey-100` tile, on every surface, so the ink outline always shows.
 
-| Surface | Disc | Figure |
+| Cat | Fur | Detail |
 | --- | --- | --- |
-| paper, light grey | `grey-100` | `grey-500` |
-| ink, side panel | `grey-700` | `grey-300` |
-| SIG colour | `grey-100` | `grey-500` |
+| `blue` | `#0086FF` (`sigcn`) | plain |
+| `amber` | `#F2A03D` (`fora-accent`) | tabby stripes |
+| `coral` | `#FF6F7D` | white muzzle |
+| `mint` | `#2FC6A0` | dark patch over one eye |
+| `violet` | `#8F6BFF` | white ear tips and blaze |
+| `cream` | `#FFF4DE` | calico: amber and grey patches |
+| `grey` | `#8E98A8` | tuxedo: white from the nose down |
+| `black` | `#394150` (`grey-700`) | amber eyes |
 
-Keep the shape as it is: the shoulders run off the bottom edge so the circle crops them, as it crops a photo.
+The files are generated: edit the grid or the palette in `tools/build_cats.py` and run `python3 brand/tools/build_cats.py`. A new colour also goes into `CATS` in `templates/parts.ts`.
 
-Photos are drawn in greyscale: `.avatar img` in `templates/base.css` sets `filter: grayscale(1)` for every photo, so a real photo matches the silhouettes. The samples ship no photos; add one only with the person's consent.
+Photos are drawn in greyscale: `.avatar img` in `templates/base.css` sets `filter: grayscale(1)` for every photo, so posts stay consistent whichever photo a session uses. The samples ship no photos; add one only with the person's consent.
 
 ## Do / don't
 

@@ -95,8 +95,8 @@ describe("SIG intro with people and agenda", () => {
     assert.ok(c.x[0]?.includes("mulai jalan"));
     for (const item of sig.agenda ?? []) assert.ok(c.x[1]?.includes(item.replace(/\s*\(.*\)$/, "")), item);
     const text = c.x.join("\n");
-    for (const name of ["Dika", "Hamzah Chairil Salim", "Ammar Alfian", "Mustafa Zaki Assegaf"]) assert.ok(text.includes(name), name);
-    assert.ok(!text.includes("Azzam"), "X uses the short name");
+    for (const name of ["Azzam", "Hamzah Chairil Salim", "Ammar Alfian", "Mustafa Zaki Assegaf"]) assert.ok(text.includes(name), name);
+    assert.ok(!text.includes("Azzam MRK"), "X uses the short name");
   });
 
   test("every image opens with the SIG, its invitation, and the nearest session; the slides add the people", () => {

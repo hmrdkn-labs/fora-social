@@ -322,33 +322,46 @@ export function wide(
 }
 
 /**
- * The silhouette as a CSS mask. It is embedded as a data URL: Chromium fetches mask images with
- * CORS, which a file:// URL from `ctx.asset` fails, and the mask would silently not apply.
+ * The pixel cats of brand/people (brand/tools/build_cats.py draws them), in the order people get
+ * them. Each is embedded as a data URL, so a post's HTML carries its cats with it.
  */
-const SILHOUETTE = `url(data:image/svg+xml;base64,${readFileSync(joinPath(REPO_ROOT, "brand/people/silhouette.svg")).toString("base64")})`;
-/** At most this many faces in one overlapping row. */
+const CATS = ["blue", "amber", "coral", "mint", "violet", "cream", "grey", "black"].map(
+  (name) => `data:image/svg+xml;base64,${readFileSync(joinPath(REPO_ROOT, `brand/people/cat-${name}.svg`)).toString("base64")}`,
+);
+/** At most this many faces in one row. */
 const MAX_FACES = 4;
 const FACES_GAP = 16;
-/** Each face after the first covers this much of the one before it. */
-const OVERLAP = 0.26;
+/** Space between two faces of a row, as a share of a face. base.css repeats it. */
+const FACE_GAP = 0.1;
 
 /**
- * A round portrait `size` units across with a ring in the SIG's colour: the person's photo, or
- * the silhouette from brand/people, in the theme's neutral grey, when they have none.
+ * The cat of a person without a photo: by their place among the host, the co-hosts, the speakers
+ * and then the SIG's people, so everyone in one post has a different cat (until there are more
+ * people than cats) and a person keeps theirs on every post of a session.
+ */
+function catOf(ctx: TemplateContext, p: Person): string {
+  const names = [...hostsOf(ctx.session), ...ctx.session.speakers, ...(ctx.sig.people ?? [])].map((q) => q.name);
+  const index = Math.max(0, [...new Set(names)].indexOf(p.name));
+  return CATS[index % CATS.length] ?? "";
+}
+
+/**
+ * A square portrait `size` units across with a ring in the SIG's colour: the person's photo, or
+ * one of the pixel cats from brand/people when they have none.
  */
 export function avatar(ctx: TemplateContext, p: Person, size: number): string {
   // The ring grows with the portrait: 3 units on a 60-unit face, 8 on a 440-unit one.
   const style = `--s:${size}px;--ring-w:${Math.max(3, Math.round(size / 56))}px`;
   if (p.photo) return `<span class="avatar" style="${style}"><img src="${e(ctx.asset(p.photo))}" alt=""></span>`;
-  return `<span class="avatar avatar--empty" style="${style}" aria-hidden="true"><i style="mask-image:${SILHOUETTE}"></i></span>`;
+  return `<span class="avatar avatar--cat" style="${style}" aria-hidden="true"><img src="${catOf(ctx, p)}" alt=""></span>`;
 }
 
-/** Width of `count` overlapping faces of `size`. */
+/** Width of a row of `count` faces of `size`. */
 export function facesWidth(count: number, size: number): number {
-  return count === 0 ? 0 : size + (count - 1) * size * (1 - OVERLAP);
+  return count === 0 ? 0 : size + (count - 1) * size * (1 + FACE_GAP);
 }
 
-/** The portraits of `people` in one overlapping row. */
+/** The portraits of `people` in one row. */
 export function faces(ctx: TemplateContext, people: readonly Person[], size: number): string {
   return `<span class="faces" style="--s:${size}px">${people.map((p) => avatar(ctx, p, size)).join("")}</span>`;
 }
@@ -374,14 +387,19 @@ export function personHeight(p: Person, width: number): number {
   return Math.max(60, textHeight(p.name, 28, textWidth, 1.2) + textHeight(meta, 24, textWidth, 1.25, REGULAR));
 }
 
-/** A labelled cell, across both columns of the facts grid when `wide`. `value` is HTML: escape data before passing it. */
+/**
+ * A labelled cell, across both columns of the facts grid when `wide`. Without a label the value
+ * sits at the bottom of the cell, level with its neighbour's. `value` is HTML: escape data before passing it.
+ */
 export function fact(label: string, value: string, wide = false): string {
-  return `<div class="fact${wide ? " fact--wide" : ""}"><p class="label">${e(label)}</p><div class="fact__value">${value}</div></div>`;
+  const classes = ["fact", wide ? "fact--wide" : "", label === "" ? "fact--plain" : ""].filter(Boolean).join(" ");
+  const labelHtml = label === "" ? "" : `<p class="label">${e(label)}</p>`;
+  return `<div class="${classes}">${labelHtml}<div class="fact__value">${value}</div></div>`;
 }
 
-/** Height of a fact cell around a value `value` units high: rule, label and gap. */
-export function factHeight(value: number): number {
-  return 18 + 3 + 29 + 10 + value;
+/** Height of a fact cell around a value `value` units high: rule, label (unless `labelled` is false) and gap. */
+export function factHeight(value: number, labelled = true): number {
+  return 18 + 3 + (labelled ? 29 + 10 : 0) + value;
 }
 
 /** Slide footer: who is posting, a hint for the next slide, and the slide number. */
@@ -449,7 +467,7 @@ export function everyone(ctx: TemplateContext): Person[] {
   return [...ctx.session.speakers, ...hostsOf(ctx.session)];
 }
 
-/** True for the host and the co-hosts, who are labelled "Host"; everyone else is a speaker. */
+/** True for the host and the co-hosts; everyone else is a speaker. */
 export function isHost(ctx: TemplateContext, p: Person): boolean {
   return hostsOf(ctx.session).includes(p);
 }

@@ -69,9 +69,9 @@ const SLIDE_SCALE: Scale = { name: [104, 56], meta: 40, part: 28, about: 0 };
 const INFO_SIZES = [52, 46, 40, 34, 30];
 const COVER_SIZES = [104, 92, 80, 70, 60, 54, 48, 42];
 
-/** "Host" for the host and the co-hosts, "Pembicara" for everyone else. */
+/** "Pembicara" for a speaker; the host and the co-hosts carry no label. */
 function partOf(ctx: TemplateContext, p: Person): string {
-  return isHost(ctx, p) ? "Host" : "Pembicara";
+  return isHost(ctx, p) ? "" : "Pembicara";
 }
 
 /** One size for every name of a row, so the cards stay equal: the largest at which the longest fits a line. */
@@ -79,18 +79,22 @@ function nameSize(people: readonly Person[], width: number, scale: Scale): numbe
   return Math.min(...people.map((p) => fitLine(p.name, width, scale.name[0], scale.name[1])));
 }
 
-/** Part, name, role and handle of one person, `width` wide. */
+/**
+ * Part, name, role and handle of one person, `width` wide. In a session with speakers a host gets
+ * an empty part line, so the names of a row stay level; without speakers nobody has one.
+ */
 function text(ctx: TemplateContext, p: Person, width: number, scale: Scale, size: number, withPart = true): Block {
   const handle = p.handle ? `@${p.handle}` : "";
   const meta = [p.role ?? "", handle].filter((part) => part !== "");
-  const part = withPart ? `<p class="spot__part">${e(partOf(ctx, p))}</p>` : "";
+  const hasPart = withPart && ctx.session.speakers.length > 0;
+  const part = hasPart ? `<p class="spot__part">${e(partOf(ctx, p)) || "&nbsp;"}</p>` : "";
   const metaHtml = meta.length > 0 ? `<p class="spot__meta">${meta.map((item) => `<span>${e(item)}</span>`).join("")}</p>` : "";
   const said = scale.about > 0 && p.about ? p.about : "";
   const aboutHtml = said === "" ? "" : `<p class="spot__about" style="font-size:${scale.about}px">${e(said)}</p>`;
   return {
     html: `<div class="spot__text">${part}<p class="spot__name">${e(p.name)}</p>${metaHtml}${aboutHtml}</div>`,
     height:
-      (withPart ? scale.part * 1.2 + 6 : 0) +
+      (hasPart ? scale.part * 1.2 + 6 : 0) +
       textHeight(p.name, size, width, 1.08) +
       (meta.length > 0 ? 8 : 0) +
       meta.reduce((sum, item) => sum + textHeight(item, scale.meta, width, 1.25, REGULAR), 0) +
@@ -110,7 +114,7 @@ function scaleStyle(scale: Scale, size: number): string {
 function crowd(ctx: TemplateContext, width: number, room: number, isWide: boolean): Block {
   const { speakers } = ctx.session;
   const people = everyone(ctx);
-  const hostCards = people.slice(speakers.length).map((p) => ({ ...p, role: ["Host", p.role].filter(Boolean).join(" · ") }));
+  const hostCards = people.slice(speakers.length);
   if (isWide) {
     const shown = people.slice(0, 6);
     const face = Math.floor(Math.min(120, width / (facesWidth(shown.length, 1) || 1)));
@@ -287,11 +291,12 @@ function personMain(ctx: TemplateContext, p: Person): string {
         };
   const portrait = Math.floor(Math.max(240, Math.min(560, free - quote.height)));
   const part = partOf(ctx, p);
-  const partSize = fitLine(part, (TALL_WIDTH - portrait - 36) / SERIF, 104, 48);
+  const word =
+    part === "" ? "" : `<p class="spot__word" style="font-size:${fitLine(part, (TALL_WIDTH - portrait - 36) / SERIF, 104, 48)}px">${e(part)}</p>`;
   return `<main class="main" data-fit>
   <div class="spots" style="${scaleStyle(SLIDE_SCALE, size)}">
     <div class="spot" style="gap:28px">
-      <div class="spot__hero">${avatar(ctx, p, portrait)}<p class="spot__word" style="font-size:${partSize}px">${e(part)}</p></div>
+      <div class="spot__hero">${avatar(ctx, p, portrait)}${word}</div>
       ${about.html}
     </div>
   </div>

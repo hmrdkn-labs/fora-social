@@ -60,7 +60,7 @@ function heading(type: PostType, session: Session, sig: Sig): string {
     case "cover":
       return "Cover";
     case "speakers":
-      return session.speakers.length > 0 ? "Speakers" : "Host";
+      return session.speakers.length > 0 ? "Speakers" : "People";
     case "sig-intro":
       return session.date === undefined ? `${sig.short} launch post (post this first)` : "Kenalan FORA";
   }
@@ -92,7 +92,7 @@ export function postsReadme(dir: string, session: Session, sig: Sig, community: 
   const lines = [
     `# ${session.title} · posts`,
     "",
-    `${formatDate(session)}, ${formatTimeRange(session)} · voice channel \`${session.voiceChannel}\` · host ${joinNames(hostsOf(session).map((p) => p.name))}.`,
+    `${formatDate(session)}, ${formatTimeRange(session)} · voice channel \`${session.voiceChannel}\` · with ${joinNames(hostsOf(session).map((p) => p.name))}.`,
     `Rendered from [\`sessions/${session.id}.yaml\`](../../sessions/${session.id}.yaml) with \`pnpm render\`. Copy the caption, attach the images.`,
     "",
     `Jump to: ${SECTIONS.map((s) => `[${s.platform}](#${s.platform.toLowerCase()})`).join(" · ")}`,

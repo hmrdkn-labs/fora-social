@@ -49,13 +49,12 @@ describe("co-hosts", () => {
     SIGS,
   );
 
-  test("announce and speakers name everyone as Host, with nobody a Pembicara", () => {
+  test("announce and speakers name everyone, with no Host label and nobody a Pembicara", () => {
     for (const type of ["announce", "speakers"] as const) {
       for (const id of ["ig-feed", "x", "ig-carousel"] as const) {
         const out = html(hosts, type, id);
-        assert.doesNotMatch(out, /Pembicara/, `${type} ${id}`);
+        assert.doesNotMatch(out, /Pembicara|Host/, `${type} ${id}`);
         for (const name of ["Dika", "Hamzah", "Mustafa", "Ammar"]) assert.ok(out.includes(name), `${type} ${id}: ${name}`);
-        if (id !== "x") assert.match(out, /Host/, `${type} ${id}`);
       }
     }
   });

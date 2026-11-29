@@ -61,12 +61,12 @@ durationMinutes: 90               # optional. Whole minutes, default 90
 voiceChannel: sig-cn-voice        # required. Discord voice channel name, without "#"
 host:                             # required
   name: Rina (contoh)             # required
-  short: Rina                     # optional. Display name for tight spots (the "ngobrol bareng …" line, wide formats, X captions); cards and the announce HOST block use name
+  short: Rina                     # optional. Display name for tight spots (the "ngobrol bareng …" line, wide formats, X captions); cards and the announce people block use name
   role: Platform Engineer         # optional
   handle: rina_contoh             # optional. Without "@" and without spaces
   photo: people/rina.jpg          # optional. Square JPEG or PNG in the repo; see Speaker photos
   about: Memandu, dan mengulang percobaan mematikan satu Pod.   # optional. One plain line on what they will share or ask; speakers posts lead with it
-coHosts: []                       # optional. People hosting together with host, same fields; all are shown as "Host" and named in "ngobrol bareng …". Not speakers
+coHosts: []                       # optional. People hosting together with host, same fields; shown beside the host and named in "ngobrol bareng …". Not speakers
 speakers: []                      # optional, default []. Same fields as host
 note: Dulu saya baru paham Pod setelah sengaja mematikan satu. # optional. One or two sentences in your voice; captions lead with it
 description: Sesi pertama Cloud Native 101. Kita mulai dari kenapa container butuh orkestrasi.   # required. At most 280 characters
@@ -98,15 +98,15 @@ Then:
 
 ## Speaker photos
 
-Posts show a round portrait wherever a person appears, and the `speakers` post is built around them.
+Posts show a square portrait wherever a person appears, and the `speakers` post is built around them.
 
 1. Ask the person first. Use only a photo they have agreed to have posted.
-2. Save it in the repo, for example `people/<name>.jpg`: square, at least 512 px, JPEG or PNG, the face in the middle with some room above the head. The templates crop it to a circle, so the corners are lost.
+2. Save it in the repo, for example `people/<name>.jpg`: square, at least 512 px, JPEG or PNG, the face in the middle with some room above the head.
 3. Set `photo:` to that path (from the repo root) on the host or speaker in the session file.
 
-The loader fails with the session file and the person's name when the path does not exist or is not a `.jpg`, `.jpeg` or `.png` file. A person without `photo:` gets the neutral silhouette from `brand/people/silhouette.svg`, in grey.
+The loader fails with the session file and the person's name when the path does not exist or is not a `.jpg`, `.jpeg` or `.png` file. A person without `photo:` gets a pixel cat from `brand/people/cat-<colour>.svg`. There are eight colours, given out in the order host, co-hosts, speakers, so the people of one post get different cats.
 
-Photos are shown in greyscale, so posts stay consistent whichever photo a session uses. The sample sessions ship no photos: every sample person shows the silhouette. Do not add AI-generated or otherwise made-up photos of people to the repo. Add a photo only when the person has agreed to it.
+Photos are shown in greyscale, so posts stay consistent whichever photo a session uses. The sample sessions ship no photos: every sample person shows a cat. Do not add AI-generated or otherwise made-up photos of people to the repo. Add a photo only when the person has agreed to it.
 
 ## Text must fit
 
@@ -137,7 +137,7 @@ A SIG needs its own colour, a wordmark and a `sigs/<id>.yaml` file. [brand/READM
 
 ```text
 .
-├── brand/            fonts, logos, colour tokens, the silhouette for people without a photo, and the scripts that build them
+├── brand/            fonts, logos, colour tokens, the pixel cats for people without a photo, and the scripts that build them
 ├── community.yaml    FORA's Discord invite, hashtags and logo path
 ├── sigs/             one file per SIG; fora.yaml is the general FORA community
 ├── sessions/         your session files (create it; see Add a session)
