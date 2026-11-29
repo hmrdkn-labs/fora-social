@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 import { buildCaptions } from "../src/captions/index.ts";
 import { formatDate, formatDateShort, formatTime, formatTimeRange } from "../src/format.ts";
 import { loadCommunity, loadSession, loadSig, parseSession } from "../src/load.ts";
-import { postTypesFor, skipReason } from "../src/pipeline.ts";
+import { formatsFor, postTypesFor, skipReason } from "../src/pipeline.ts";
 import { postsReadme } from "../src/posts.ts";
 import { Renderer } from "../src/render.ts";
 import { FORMATS, isMultiImage, POST_TYPES } from "../src/types.ts";
@@ -99,7 +99,7 @@ describe("SIG intro with people and agenda", () => {
   });
 
   test("every image opens with the SIG, its invitation, and the nearest session; the slides add the people", () => {
-    for (const format of FORMATS) {
+    for (const format of formatsFor("sig-intro")) {
       const ctx = { session: launch, sig, community, format, asset: (p: string) => `file:///${p}` };
       const html = TEMPLATES["sig-intro"](ctx).join("\n");
       assert.ok(html.includes(sig.invite ?? "?"), `${format.id} invitation`);
@@ -114,7 +114,7 @@ describe("SIG intro with people and agenda", () => {
     const renderer = await Renderer.open();
     const out = mkdtempSync(join(tmpdir(), "fora-intro-"));
     try {
-      for (const format of FORMATS) {
+      for (const format of formatsFor("sig-intro")) {
         await renderer.render({ session: launch, sig, community, postType: "sig-intro", format, template: TEMPLATES["sig-intro"] }, join(out, format.id));
       }
     } finally {
@@ -138,7 +138,7 @@ describe("hand-written launch post", () => {
   });
 
   test("every word of every slide is on the images, and X is four images in one post", () => {
-    for (const format of FORMATS) {
+    for (const format of formatsFor("sig-intro")) {
       const ctx = { session: launch, sig: launchSig, community, format, asset: (p: string) => `file:///${p}` };
       const bodies = TEMPLATES["sig-intro"](ctx);
       const html = bodies.join("\n").replaceAll("&amp;", "&").replaceAll("\u00a0", " ");
@@ -160,7 +160,7 @@ describe("hand-written launch post", () => {
     const renderer = await Renderer.open();
     const out = mkdtempSync(join(tmpdir(), "fora-launch-"));
     try {
-      for (const format of FORMATS) {
+      for (const format of formatsFor("sig-intro")) {
         await renderer.render({ session: launch, sig: launchSig, community, postType: "sig-intro", format, template: TEMPLATES["sig-intro"] }, join(out, format.id));
       }
     } finally {

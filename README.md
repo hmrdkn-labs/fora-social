@@ -21,6 +21,7 @@ pnpm check    # type check and tests
 | `ig-carousel` | Instagram carousel | 1080 × 1350 | `ig-carousel/<type>-01.png`, `-02`, … one per slide |
 | `ig-story` | Instagram story | 1080 × 1920 | `ig-story/<type>.png` |
 | `x` | X | 1600 × 900 | `x/<type>.png` |
+| `x-pair` | X, two images in one post (announce only) | 1400 × 1600 | `x-pair/announce-01.png`, `-02.png` |
 | `li-link` | LinkedIn link post | 1200 × 627 | `li-link/<type>.png` |
 | `li-doc` | LinkedIn document | 1080 × 1350 | `li-doc/<type>-01.png`, `-02`, … and `li-doc/<type>.pdf` |
 
@@ -94,7 +95,7 @@ Then:
 2. After the talk, add the `recap` section and render again.
 3. Post the files, one per platform:
    - **Instagram:** `ig-feed/<type>.png` as a single image, or upload `ig-carousel/<type>-01.png`, `-02`, … in order as a carousel. Use `ig-story/<type>.png` for stories. Paste the Instagram caption. Instagram captions cannot hold clickable links, so the caption says "link di bio" and gives the short Discord URL.
-   - **X:** `x/<type>.png` with the X caption. If the caption is a thread, attach the image to the first post.
+   - **X:** `x/<type>.png` with the X caption. If the caption is a thread, attach the image to the first post. For the announce, attach `x-pair/announce-01.png` and `-02.png` together instead: X shows two images side by side at 7:8, and these are made for that.
    - **LinkedIn:** either a link post with `li-link/<type>.png` and the LinkedIn caption, or a document post: upload `li-doc/<type>.pdf` as the document. The PNG pages are the same pages, for checking.
 
 ## Speaker photos

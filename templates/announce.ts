@@ -1,14 +1,16 @@
 // Announcement: what, when, who, and how to join. White surface; the details sit on a ruled
-// grid in tall formats and in the side panel in wide ones.
+// grid in tall formats and in the side panel in wide ones. For X it is also a pair of 7:8
+// images for one post: the poster, and the topics.
 import { formatDate, formatTimeRange, hostsOf, joinNames } from "../src/format.ts";
 import type { Template, TemplateContext } from "../src/types.ts";
-import { fitLine, textHeight } from "./fit.ts";
+import { fitLine, REGULAR, textHeight } from "./fit.ts";
 import { escapeHtml as e } from "./html.ts";
 import {
   aboutMain,
   type Block,
   byline,
   channel,
+  DESIGN_WIDTH,
   deck,
   everyone,
   FOOT,
@@ -18,9 +20,11 @@ import {
   header,
   joinBar,
   joinMain,
+  kickerHeight,
   layoutOf,
   lede,
   MAIN_WIDTH,
+  numbered,
   person,
   personHeight,
   post,
@@ -30,6 +34,7 @@ import {
   WIDE_GAP,
   WIDE_WAVE_MIN,
   wave,
+  whenBar,
   wide,
   wideRoom,
 } from "./parts.ts";
@@ -186,7 +191,81 @@ function slides(ctx: TemplateContext): string[] {
   );
 }
 
+/**
+ * The X pair is shown small, two images side by side, so its canvas keeps a thinner margin and
+ * tighter gaps than a tall post and gives the height to the type. base.css repeats both.
+ */
+const PAIR_PAD = 60;
+const PAIR_GAP = 28;
+const PAIR_WIDTH = DESIGN_WIDTH - 2 * PAIR_PAD;
+const PAIR_LIST_SIZES = [56, 52, 48, 44, 40, 36, 32, 28];
+const PAIR_LEAD_SIZES = [64, 58, 52, 48, 44, 40, 36, 32, 28];
+
+/** Height left for `<main>` of a pair image, under the header and above a bar `foot` units high. */
+function pairRoom(ctx: TemplateContext, foot: number): number {
+  const units = ctx.format.height / (ctx.format.width / DESIGN_WIDTH);
+  return units - 2 * PAIR_PAD - 116 - foot - 2 * PAIR_GAP;
+}
+
+/**
+ * `inner`, then the wave in whatever height is left under it. How much is left is only known
+ * once the page is laid out, so base.css draws the wave only where that is enough to read as one.
+ */
+function withSpareWave(ctx: TemplateContext, inner: string): string {
+  return `<div class="fill">${inner}<div class="fill__rest">${wave(ctx.session.id, 52)}</div></div>`;
+}
+
+/** First image of the pair: the tall poster on the shorter canvas. The title comes before the wave. */
+function pairPoster(ctx: TemplateContext): string {
+  const bar = joinBar(ctx);
+  const date = when(ctx);
+  const who = people(ctx);
+  const room = pairRoom(ctx, bar.height) - date.height - 28 - who.height - PAIR_GAP;
+  return post(
+    ctx,
+    "paper",
+    `${header(ctx, "paper", TAG)}
+<main class="main" data-fit>
+  ${withSpareWave(ctx, lede(ctx, PAIR_WIDTH, TALL_SIZES, Math.min(room, LEDE_CAP), true).html)}
+  <div class="facts">${date.html}${who.html}</div>
+</main>
+${bar.html}`,
+    "post--pair",
+  );
+}
+
+/**
+ * Second image of the pair: the topics as large as they fit, without the description, above
+ * the day, time and voice channel. A session without topics shows its description instead.
+ */
+function pairTopics(ctx: TemplateContext): string {
+  const { session, sig } = ctx;
+  const bar = whenBar(ctx);
+  const label = session.topics.length > 0 ? "Yang kita bahas" : "Tentang sesi ini";
+  const room = pairRoom(ctx, bar.height) - kickerHeight(label, PAIR_WIDTH) - PAIR_GAP;
+  let body: string;
+  if (session.topics.length > 0) {
+    body = numbered(session.topics, PAIR_WIDTH, room, PAIR_LIST_SIZES);
+  } else {
+    const text = session.description || sig.description;
+    const size = PAIR_LEAD_SIZES.find((candidate) => textHeight(text, candidate, PAIR_WIDTH, 1.4, REGULAR) <= room) ?? 28;
+    body = `<p class="lead" style="font-size:${size}px">${e(text)}</p>`;
+  }
+  return post(
+    ctx,
+    "paper",
+    `${header(ctx, "paper", TAG)}
+<main class="main" data-fit>
+  <p class="kicker">${e(label)}</p>
+  ${withSpareWave(ctx, body)}
+</main>
+${bar.html}`,
+    "post--pair",
+  );
+}
+
 const announce: Template = (ctx) => {
+  if (ctx.format.id === "x-pair") return [pairPoster(ctx), pairTopics(ctx)];
   if (ctx.format.multi) return slides(ctx);
   return [layoutOf(ctx.format) === "wide" ? landscape(ctx) : tall(ctx)];
 };
