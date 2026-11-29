@@ -192,7 +192,11 @@ Masuk ke voice channel general lewat discord.gg/rSepJu7Wb (link di bio). Mau den
 
 ### Announce (post now)
 
-**Image**
+**2 images in one post (recommended)**
+
+<img src="x-pair/announce-01.png" width="270"> <img src="x-pair/announce-02.png" width="270">
+
+**1 image (alternative)**
 
 <img src="x/announce.png" width="360">
 

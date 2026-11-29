@@ -28,7 +28,7 @@ const POST_LABELS: Record<PostType, string> = {
 
 const PLATFORMS: { label: string; formats: FormatId[] }[] = [
   { label: "Instagram", formats: ["ig-feed", "ig-carousel", "ig-story"] },
-  { label: "X", formats: ["x"] },
+  { label: "X", formats: ["x", "x-pair"] },
   { label: "LinkedIn", formats: ["li-link", "li-doc"] },
 ];
 

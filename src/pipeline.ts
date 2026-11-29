@@ -61,6 +61,11 @@ export function postTypesFor(session: Session): PostType[] {
   return POST_TYPES.filter((type) => skipReason(session, type) === undefined);
 }
 
+/** Formats a post type is made in: all of them, except that `x-pair` is for announce only. */
+export function formatsFor(type: PostType): Format[] {
+  return FORMATS.filter((format) => format.id !== "x-pair" || type === "announce");
+}
+
 export async function runSessions(files: readonly string[], options: RunOptions): Promise<RunResult> {
   const runs: SessionRun[] = [];
   const failures: string[] = [];
@@ -96,7 +101,7 @@ export async function runSessions(files: readonly string[], options: RunOptions)
         } catch (error) {
           failures.push(errorMessage(error));
         }
-        for (const format of FORMATS) {
+        for (const format of formatsFor(postType)) {
           const formatDir = join(outDir, format.id);
           const job = { session, sig, community: options.community, postType, format, template: TEMPLATES[postType] };
           try {

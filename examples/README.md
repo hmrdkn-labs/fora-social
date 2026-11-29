@@ -16,7 +16,7 @@ FORA · Sabtu, 23 Januari 2027 · 19.30 WIB · `fora-ngobrol-karier`
 
 **X**
 
-<img src="fora-ngobrol-karier/x/announce.png" width="400" alt="Announce, x">
+<img src="fora-ngobrol-karier/x/announce.png" width="400" alt="Announce, x"> <img src="fora-ngobrol-karier/x-pair/announce-01.png" width="270" alt="Announce, x-pair"> <img src="fora-ngobrol-karier/x-pair/announce-02.png" width="270" alt="Announce, x-pair">
 
 **LinkedIn**
 
@@ -446,7 +446,7 @@ SIG CN · Sabtu, 12 Desember 2026 · 19.30 WIB · `sigcn-kubernetes-pemula`
 
 **X**
 
-<img src="sigcn-kubernetes-pemula/x/announce.png" width="400" alt="Announce, x">
+<img src="sigcn-kubernetes-pemula/x/announce.png" width="400" alt="Announce, x"> <img src="sigcn-kubernetes-pemula/x-pair/announce-01.png" width="270" alt="Announce, x-pair"> <img src="sigcn-kubernetes-pemula/x-pair/announce-02.png" width="270" alt="Announce, x-pair">
 
 **LinkedIn**
 
@@ -898,7 +898,7 @@ SIG CN · Sabtu, 19 Desember 2026 · 19.30 WIB · `sigcn-gitops-argocd`
 
 **X**
 
-<img src="sigcn-gitops-argocd/x/announce.png" width="400" alt="Announce, x">
+<img src="sigcn-gitops-argocd/x/announce.png" width="400" alt="Announce, x"> <img src="sigcn-gitops-argocd/x-pair/announce-01.png" width="270" alt="Announce, x-pair"> <img src="sigcn-gitops-argocd/x-pair/announce-02.png" width="270" alt="Announce, x-pair">
 
 **LinkedIn**
 
@@ -1341,7 +1341,7 @@ SIG CN · Kamis, 14 Januari 2027 · 20.00 WIB · `sigcn-observability`
 
 **X**
 
-<img src="sigcn-observability/x/announce.png" width="400" alt="Announce, x">
+<img src="sigcn-observability/x/announce.png" width="400" alt="Announce, x"> <img src="sigcn-observability/x-pair/announce-01.png" width="270" alt="Announce, x-pair"> <img src="sigcn-observability/x-pair/announce-02.png" width="270" alt="Announce, x-pair">
 
 **LinkedIn**
 

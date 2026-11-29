@@ -12,8 +12,11 @@ import type { Captions, Community, FormatId, PostType, Session, Sig } from "./ty
 
 interface Section {
   platform: "Instagram" | "X" | "LinkedIn";
-  /** Image groups in order; `width` is the <img> width in px. */
-  groups: { label: string; format: FormatId; width: number; pdf?: boolean }[];
+  /**
+   * Image groups in order; `width` is the <img> width in px. `alternative` is the label when a
+   * group before it has images too, so this one is the second choice.
+   */
+  groups: { label: string; alternative?: string; format: FormatId; width: number; pdf?: boolean }[];
   caption(captions: Captions): string[];
 }
 
@@ -27,7 +30,14 @@ const SECTIONS: Section[] = [
     ],
     caption: (c) => [c.instagram],
   },
-  { platform: "X", groups: [{ label: "Image", format: "x", width: 360 }], caption: (c) => c.x },
+  {
+    platform: "X",
+    groups: [
+      { label: "2 images in one post (recommended)", format: "x-pair", width: 270 },
+      { label: "Image", alternative: "1 image (alternative)", format: "x", width: 360 },
+    ],
+    caption: (c) => c.x,
+  },
   {
     platform: "LinkedIn",
     groups: [
@@ -76,10 +86,13 @@ function images(dir: string, format: FormatId, type: PostType): string[] {
 
 function postBlock(dir: string, section: Section, type: PostType, captions: Captions): string[] {
   const lines: string[] = [];
+  let shown = 0;
   for (const group of section.groups) {
     const names = images(dir, group.format, type);
     if (names.length === 0) continue;
-    lines.push(`**${group.label}**${group.pdf ? ` · [PDF](${group.format}/${type}.pdf)` : ""}`, "");
+    const label = shown > 0 ? (group.alternative ?? group.label) : group.label;
+    shown += 1;
+    lines.push(`**${label}**${group.pdf ? ` · [PDF](${group.format}/${type}.pdf)` : ""}`, "");
     lines.push(names.map((name) => `<img src="${group.format}/${name}" width="${group.width}">`).join(" "), "");
   }
   const posts = section.caption(captions).map((text) => fence(text.trim()));

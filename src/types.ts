@@ -5,7 +5,7 @@ export type PostType = "announce" | "reminder" | "live" | "recap" | "cover" | "s
 
 export const POST_TYPES: readonly PostType[] = ["announce", "reminder", "live", "recap", "cover", "sig-intro", "speakers"];
 
-export type FormatId = "ig-feed" | "ig-carousel" | "ig-story" | "x" | "li-link" | "li-doc";
+export type FormatId = "ig-feed" | "ig-carousel" | "ig-story" | "x" | "x-pair" | "li-link" | "li-doc";
 
 export type Platform = "instagram" | "x" | "linkedin";
 
@@ -23,6 +23,8 @@ export const FORMATS: readonly Format[] = [
   { id: "ig-carousel", platform: "instagram", width: 1080, height: 1350, multi: true },
   { id: "ig-story", platform: "instagram", width: 1080, height: 1920, multi: false },
   { id: "x", platform: "x", width: 1600, height: 900, multi: false },
+  // The two images of one X post, which shows each at 7:8. Made for announce only (src/pipeline.ts).
+  { id: "x-pair", platform: "x", width: 1400, height: 1600, multi: true },
   { id: "li-link", platform: "linkedin", width: 1200, height: 627, multi: false },
   { id: "li-doc", platform: "linkedin", width: 1080, height: 1350, multi: true },
 ];

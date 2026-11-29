@@ -32,7 +32,7 @@ export interface Block {
   fallback?: Block;
 }
 
-const DESIGN_WIDTH = 1080;
+export const DESIGN_WIDTH = 1080;
 /** Content width of tall and story posts. */
 export const TALL_WIDTH = 936;
 /** Content width of the main column of a wide post that has a side panel. */
@@ -258,6 +258,8 @@ const JOIN_LEAD: Record<JoinMode, string> = {
   next: "Sesi berikutnya di",
 };
 
+const JOIN_ICON = '<span class="join__icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>';
+
 /**
  * The join block, the same on every post: "Voice channel · Discord", the channel, that anyone
  * may join the talk, and the invite URL in short form. `bar` is the strip at the bottom of
@@ -279,9 +281,8 @@ function join(ctx: TemplateContext, variant: "bar" | "stack", mode: JoinMode): B
   const height = bar
     ? 60 + 29 + 14 + (long ? lineHeight + 14 + chipHeight : Math.max(lineHeight, chipHeight)) + 6
     : 22 + 26 + 8 + lineHeight + 16 + chipHeight + 6;
-  const icon = '<span class="join__icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>';
   const html = `<aside class="join join--${variant}${long ? " join--long" : ""}" data-fit>
-  <p class="join__label">${icon}Voice channel · Discord</p>
+  <p class="join__label">${JOIN_ICON}Voice channel · Discord</p>
   <p class="join__line">${JOIN_LEAD[mode]} ${channel(session.voiceChannel)}. Dengerin aja boleh, mic juga boleh.</p>
   <p class="join__url" style="font-size:${size}px">${e(url)}</p>
 </aside>`;
@@ -291,6 +292,28 @@ function join(ctx: TemplateContext, variant: "bar" | "stack", mode: JoinMode): B
 /** The join block as the strip that closes a tall post. */
 export function joinBar(ctx: TemplateContext, mode: JoinMode = "soon"): Block {
   return join(ctx, "bar", mode);
+}
+
+/**
+ * The join bar's twin on the second image of an X pair: the same label, the day and time where
+ * the first image has the invitation, and the voice channel's name in the chip.
+ */
+export function whenBar(ctx: TemplateContext): Block {
+  const { session } = ctx;
+  const when = `${formatDateShort(session)} · ${formatTimeRange(session)}`;
+  const name = session.voiceChannel;
+  const room = 864 - 32 - (emWidth(name) * 28 * 1.03 + 56);
+  // A long channel name gets its own row and breaks where it must, like a long invite URL.
+  const long = emWidth(when) * 28 * 1.05 > room;
+  const size = fitLine(when, long ? 864 : room, 40, 28);
+  const chipHeight = (long ? textHeight(name, 28, 864 - 56, 1.2) : 28 * 1.2) + 32;
+  const height = 60 + 29 + 14 + (long ? size * 1.2 + 14 + chipHeight : Math.max(size * 1.2, chipHeight)) + 6;
+  const html = `<aside class="join join--bar${long ? " join--long" : ""}" data-fit>
+  <p class="join__label">${JOIN_ICON}Voice channel · Discord</p>
+  <p class="join__when" style="font-size:${size}px">${e(dotted(when))}</p>
+  <p class="join__channel">${e(name)}</p>
+</aside>`;
+  return { html, height };
 }
 
 /**
