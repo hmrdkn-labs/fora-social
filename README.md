@@ -104,7 +104,7 @@ Posts show a square portrait wherever a person appears, and the `speakers` post 
 2. Save it in the repo, for example `people/<name>.jpg`: square, at least 512 px, JPEG or PNG, the face in the middle with some room above the head.
 3. Set `photo:` to that path (from the repo root) on the host or speaker in the session file.
 
-The loader fails with the session file and the person's name when the path does not exist or is not a `.jpg`, `.jpeg` or `.png` file. A person without `photo:` gets a pixel cat from `brand/people/cat-<colour>.svg`. There are eight colours, given out in the order host, co-hosts, speakers, so the people of one post get different cats.
+The loader fails with the session file and the person's name when the path does not exist or is not a `.jpg`, `.jpeg` or `.png` file. A person without `photo:` gets a pixel cat from `brand/people/cat-<coat>-<n>.svg`, drawn straight on the poster with no frame or background. There are five coats (orange tabby, gray tabby, calico, black, white) and two cats of each, given out in that order to the host, co-hosts, then speakers, so the people of one post get different cats.
 
 Photos are shown in greyscale, so posts stay consistent whichever photo a session uses. The sample sessions ship no photos: every sample person shows a cat. Do not add AI-generated or otherwise made-up photos of people to the repo. Add a photo only when the person has agreed to it.
 

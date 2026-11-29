@@ -558,10 +558,10 @@ body {
   margin-top: 16px;
 }
 
-/* A square portrait (templates/parts.ts sets --s and --ring-w): the photo, in greyscale, or one
-   of the pixel cats of brand/people in its own colours, on a light tile on every surface so its
-   outline shows. The ring is the SIG's colour, or the colour of text on it where the surface
-   itself is the SIG's colour. */
+/* A square portrait (templates/parts.ts sets --s and --ring-w): the photo, in greyscale, on a
+   light tile inside a ring, or one of the pixel cats of brand/people in its own colours, with no
+   ring and no tile (its own outline keeps it readable on every surface). The ring is the SIG's
+   colour, or the colour of text on it where the surface itself is the SIG's colour. */
 .avatar {
   flex: none;
   display: block;
@@ -578,6 +578,11 @@ body {
   height: 100%;
   object-fit: cover;
   filter: grayscale(1);
+}
+
+.avatar--cat {
+  border: 0;
+  background: none;
 }
 
 .avatar--cat img {

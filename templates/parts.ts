@@ -323,9 +323,11 @@ export function wide(
 
 /**
  * The pixel cats of brand/people (brand/tools/build_cats.py draws them), in the order people get
- * them. Each is embedded as a data URL, so a post's HTML carries its cats with it.
+ * them: the five coats, then the second cat of each. Each is embedded as a data URL, so a post's
+ * HTML carries its cats with it.
  */
-const CATS = ["blue", "amber", "coral", "mint", "violet", "cream", "grey", "black"].map(
+const COATS = ["orange-tabby", "gray-tabby", "calico", "black", "white"];
+const CATS = [1, 2].flatMap((n) => COATS.map((coat) => `${coat}-${n}`)).map(
   (name) => `data:image/svg+xml;base64,${readFileSync(joinPath(REPO_ROOT, `brand/people/cat-${name}.svg`)).toString("base64")}`,
 );
 /** At most this many faces in one row. */
@@ -346,8 +348,9 @@ function catOf(ctx: TemplateContext, p: Person): string {
 }
 
 /**
- * A square portrait `size` units across with a ring in the SIG's colour: the person's photo, or
- * one of the pixel cats from brand/people when they have none.
+ * A square portrait `size` units across: the person's photo with a ring in the SIG's colour, or
+ * one of the pixel cats from brand/people when they have none. A cat has no ring and no tile: it
+ * stands directly on the poster.
  */
 export function avatar(ctx: TemplateContext, p: Person, size: number): string {
   // The ring grows with the portrait: 3 units on a 60-unit face, 8 on a 440-unit one.
