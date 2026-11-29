@@ -761,7 +761,7 @@ Gabung lewat https://discord.gg/rSepJu7Wb, lalu masuk ke voice channel sig-cn-vo
 
 **Instagram**
 
-<img src="sigcn-kubernetes-pemula/ig-feed/sig-intro.png" width="270" alt="SIG intro, ig-feed"> <img src="sigcn-kubernetes-pemula/ig-carousel/sig-intro-01.png" width="270" alt="SIG intro, ig-carousel"> <img src="sigcn-kubernetes-pemula/ig-carousel/sig-intro-02.png" width="270" alt="SIG intro, ig-carousel"> <img src="sigcn-kubernetes-pemula/ig-carousel/sig-intro-03.png" width="270" alt="SIG intro, ig-carousel"> <img src="sigcn-kubernetes-pemula/ig-carousel/sig-intro-04.png" width="270" alt="SIG intro, ig-carousel"> <img src="sigcn-kubernetes-pemula/ig-carousel/sig-intro-05.png" width="270" alt="SIG intro, ig-carousel"> <img src="sigcn-kubernetes-pemula/ig-story/sig-intro.png" width="270" alt="SIG intro, ig-story">
+<img src="sigcn-kubernetes-pemula/ig-feed/sig-intro.png" width="270" alt="SIG intro, ig-feed"> <img src="sigcn-kubernetes-pemula/ig-carousel/sig-intro-01.png" width="270" alt="SIG intro, ig-carousel"> <img src="sigcn-kubernetes-pemula/ig-carousel/sig-intro-02.png" width="270" alt="SIG intro, ig-carousel"> <img src="sigcn-kubernetes-pemula/ig-carousel/sig-intro-03.png" width="270" alt="SIG intro, ig-carousel"> <img src="sigcn-kubernetes-pemula/ig-carousel/sig-intro-04.png" width="270" alt="SIG intro, ig-carousel"> <img src="sigcn-kubernetes-pemula/ig-story/sig-intro.png" width="270" alt="SIG intro, ig-story">
 
 **X**
 
@@ -769,7 +769,7 @@ Gabung lewat https://discord.gg/rSepJu7Wb, lalu masuk ke voice channel sig-cn-vo
 
 **LinkedIn**
 
-<img src="sigcn-kubernetes-pemula/li-link/sig-intro.png" width="400" alt="SIG intro, li-link"> <img src="sigcn-kubernetes-pemula/li-doc/sig-intro-01.png" width="270" alt="SIG intro, li-doc"> <img src="sigcn-kubernetes-pemula/li-doc/sig-intro-02.png" width="270" alt="SIG intro, li-doc"> <img src="sigcn-kubernetes-pemula/li-doc/sig-intro-03.png" width="270" alt="SIG intro, li-doc"> <img src="sigcn-kubernetes-pemula/li-doc/sig-intro-04.png" width="270" alt="SIG intro, li-doc"> <img src="sigcn-kubernetes-pemula/li-doc/sig-intro-05.png" width="270" alt="SIG intro, li-doc"> [PDF](sigcn-kubernetes-pemula/li-doc/sig-intro.pdf)
+<img src="sigcn-kubernetes-pemula/li-link/sig-intro.png" width="400" alt="SIG intro, li-link"> <img src="sigcn-kubernetes-pemula/li-doc/sig-intro-01.png" width="270" alt="SIG intro, li-doc"> <img src="sigcn-kubernetes-pemula/li-doc/sig-intro-02.png" width="270" alt="SIG intro, li-doc"> <img src="sigcn-kubernetes-pemula/li-doc/sig-intro-03.png" width="270" alt="SIG intro, li-doc"> <img src="sigcn-kubernetes-pemula/li-doc/sig-intro-04.png" width="270" alt="SIG intro, li-doc"> [PDF](sigcn-kubernetes-pemula/li-doc/sig-intro.pdf)
 
 <details>
 <summary>Captions</summary>
@@ -777,20 +777,19 @@ Gabung lewat https://discord.gg/rSepJu7Wb, lalu masuk ke voice channel sig-cn-vo
 **Instagram**
 
 ```text
-SIG CN di FORA. Ngobrol soal cloud native, dari Linux sampai model AI.
+SIG CN mulai jalan. SIG CN itu grup FORA untuk ngobrol soal cloud native, semua yang digarap CNCF, dari Linux dan Kubernetes sampai menjalankan model AI. Ngobrolnya lewat suara, di voice channel Discord. Siapa saja boleh gabung, pemula dan mahasiswa maupun yang sudah kerja di infra, buat dengerin atau belajar sertifikasi bareng.
 
-Yang aktif sekarang.
+Berikutnya kita belajar bareng soal ini.
+- Persiapan sertifikasi Kubernetes, targetnya Kubestronaut (program CNCF buat yang memegang semua sertifikasi Kubernetes)
+- Belajar Linux dan systems engineering
+- Inference engineering bareng Mustafa
+Sesi terdekat soal "Kubernetes untuk Pemula", Sab, 12 Des jam 19.30 WIB.
+
+Sekarang ada 4 orang yang aktif.
 - Dika (Azzam Muhammadi Rizqun Karima) lagi persiapan sertifikasi Kubernetes, targetnya Kubestronaut.
 - Hamzah Chairil Salim belajar buat sertifikasi Kubernetes juga, sasarannya Kubestronaut.
 - Ammar Alfian ikut persiapan sertifikasi Kubernetes, mengejar Kubestronaut.
 - Mustafa Zaki Assegaf berbagi soal inference engineering, lanjutan dari IDSW.
-
-Yang lagi dikerjakan.
-- Persiapan sertifikasi Kubernetes, targetnya Kubestronaut (program CNCF buat yang memegang semua sertifikasi Kubernetes)
-- Belajar Linux dan systems engineering
-- Inference engineering bareng Mustafa
-
-Sesi terdekat soal "Kubernetes untuk Pemula", Sab, 12 Des jam 19.30 WIB.
 
 Link Discord ada di bio (discord.gg/rSepJu7Wb). Masuk ke voice channel sig-cn-voice. Dengerin aja boleh, mic juga boleh.
 
@@ -800,23 +799,26 @@ Link Discord ada di bio (discord.gg/rSepJu7Wb). Masuk ke voice channel sig-cn-vo
 **X 1/3**
 
 ```text
-SIG CN di FORA. Ngobrol soal cloud native, dari Linux sampai model AI.
+SIG CN di FORA mulai jalan.
+Ngobrol soal cloud native, dari Linux sampai model AI.
+Ngobrolnya lewat suara di voice channel Discord.
+Siapa saja boleh gabung, pemula dan mahasiswa maupun yang sudah kerja di infra, buat dengerin atau belajar sertifikasi bareng.
 ```
 
 **X 2/3**
 
 ```text
-Sekarang yang aktif Dika, Hamzah Chairil Salim, Ammar Alfian dan Mustafa Zaki Assegaf.
-Yang lagi dikerjakan.
+Berikutnya kita belajar bareng soal ini.
 - Persiapan sertifikasi Kubernetes, targetnya Kubestronaut
 - Belajar Linux dan systems engineering
 - Inference engineering bareng Mustafa
+Sesi terdekat soal "Kubernetes untuk Pemula", Sab, 12 Des.
 ```
 
 **X 3/3**
 
 ```text
-Sesi terdekat soal "Kubernetes untuk Pemula", Sab, 12 Des.
+Sekarang yang aktif Dika, Hamzah Chairil Salim, Ammar Alfian dan Mustafa Zaki Assegaf.
 Di voice channel sig-cn-voice Discord FORA. Mau dengerin aja boleh, mau nyalain mic juga boleh.
 https://discord.gg/rSepJu7Wb
 #Kubernetes
@@ -825,22 +827,21 @@ https://discord.gg/rSepJu7Wb
 **LinkedIn**
 
 ```text
-SIG CN di FORA. Ngobrol soal cloud native, dari Linux sampai model AI.
+SIG CN mulai jalan. SIG CN itu grup FORA untuk ngobrol soal cloud native, semua yang digarap CNCF, dari Linux dan Kubernetes sampai menjalankan model AI. Ngobrolnya lewat suara, di voice channel Discord. Siapa saja boleh gabung, pemula dan mahasiswa maupun yang sudah kerja di infra, buat dengerin atau belajar sertifikasi bareng.
 
-Yang aktif sekarang.
+Berikutnya kita belajar bareng soal ini.
+• Persiapan sertifikasi Kubernetes, targetnya Kubestronaut (program CNCF buat yang memegang semua sertifikasi Kubernetes)
+• Belajar Linux dan systems engineering
+• Inference engineering bareng Mustafa
+Sesi terdekat soal "Kubernetes untuk Pemula", Sabtu, 12 Desember 2026, 19.30–21.00 WIB.
+
+Sekarang ada 4 orang yang aktif.
 • Dika (Azzam Muhammadi Rizqun Karima) lagi persiapan sertifikasi Kubernetes, targetnya Kubestronaut.
 • Hamzah Chairil Salim belajar buat sertifikasi Kubernetes juga, sasarannya Kubestronaut.
 • Ammar Alfian ikut persiapan sertifikasi Kubernetes, mengejar Kubestronaut.
 • Mustafa Zaki Assegaf berbagi soal inference engineering, lanjutan dari IDSW.
 
-Yang lagi dikerjakan.
-• Persiapan sertifikasi Kubernetes, targetnya Kubestronaut (program CNCF buat yang memegang semua sertifikasi Kubernetes)
-• Belajar Linux dan systems engineering
-• Inference engineering bareng Mustafa
-
-Sesi terdekat soal "Kubernetes untuk Pemula", Sab, 12 Des, 19.30–21.00 WIB.
-
-Kita ngobrol di voice channel sig-cn-voice Discord FORA. Boleh dengarkan saja, boleh juga ikut bicara. Undangannya di https://discord.gg/rSepJu7Wb.
+Gabung lewat https://discord.gg/rSepJu7Wb, lalu masuk ke voice channel sig-cn-voice. Boleh dengarkan saja, boleh juga ikut bicara.
 
 #Kubernetes #CloudNative #DevOpsIndonesia
 ```
@@ -1246,7 +1247,7 @@ Gabung lewat https://discord.gg/rSepJu7Wb, lalu masuk ke voice channel sig-cn-vo
 
 **Instagram**
 
-<img src="sigcn-gitops-argocd/ig-feed/sig-intro.png" width="270" alt="SIG intro, ig-feed"> <img src="sigcn-gitops-argocd/ig-carousel/sig-intro-01.png" width="270" alt="SIG intro, ig-carousel"> <img src="sigcn-gitops-argocd/ig-carousel/sig-intro-02.png" width="270" alt="SIG intro, ig-carousel"> <img src="sigcn-gitops-argocd/ig-carousel/sig-intro-03.png" width="270" alt="SIG intro, ig-carousel"> <img src="sigcn-gitops-argocd/ig-carousel/sig-intro-04.png" width="270" alt="SIG intro, ig-carousel"> <img src="sigcn-gitops-argocd/ig-carousel/sig-intro-05.png" width="270" alt="SIG intro, ig-carousel"> <img src="sigcn-gitops-argocd/ig-story/sig-intro.png" width="270" alt="SIG intro, ig-story">
+<img src="sigcn-gitops-argocd/ig-feed/sig-intro.png" width="270" alt="SIG intro, ig-feed"> <img src="sigcn-gitops-argocd/ig-carousel/sig-intro-01.png" width="270" alt="SIG intro, ig-carousel"> <img src="sigcn-gitops-argocd/ig-carousel/sig-intro-02.png" width="270" alt="SIG intro, ig-carousel"> <img src="sigcn-gitops-argocd/ig-carousel/sig-intro-03.png" width="270" alt="SIG intro, ig-carousel"> <img src="sigcn-gitops-argocd/ig-carousel/sig-intro-04.png" width="270" alt="SIG intro, ig-carousel"> <img src="sigcn-gitops-argocd/ig-story/sig-intro.png" width="270" alt="SIG intro, ig-story">
 
 **X**
 
@@ -1254,7 +1255,7 @@ Gabung lewat https://discord.gg/rSepJu7Wb, lalu masuk ke voice channel sig-cn-vo
 
 **LinkedIn**
 
-<img src="sigcn-gitops-argocd/li-link/sig-intro.png" width="400" alt="SIG intro, li-link"> <img src="sigcn-gitops-argocd/li-doc/sig-intro-01.png" width="270" alt="SIG intro, li-doc"> <img src="sigcn-gitops-argocd/li-doc/sig-intro-02.png" width="270" alt="SIG intro, li-doc"> <img src="sigcn-gitops-argocd/li-doc/sig-intro-03.png" width="270" alt="SIG intro, li-doc"> <img src="sigcn-gitops-argocd/li-doc/sig-intro-04.png" width="270" alt="SIG intro, li-doc"> <img src="sigcn-gitops-argocd/li-doc/sig-intro-05.png" width="270" alt="SIG intro, li-doc"> [PDF](sigcn-gitops-argocd/li-doc/sig-intro.pdf)
+<img src="sigcn-gitops-argocd/li-link/sig-intro.png" width="400" alt="SIG intro, li-link"> <img src="sigcn-gitops-argocd/li-doc/sig-intro-01.png" width="270" alt="SIG intro, li-doc"> <img src="sigcn-gitops-argocd/li-doc/sig-intro-02.png" width="270" alt="SIG intro, li-doc"> <img src="sigcn-gitops-argocd/li-doc/sig-intro-03.png" width="270" alt="SIG intro, li-doc"> <img src="sigcn-gitops-argocd/li-doc/sig-intro-04.png" width="270" alt="SIG intro, li-doc"> [PDF](sigcn-gitops-argocd/li-doc/sig-intro.pdf)
 
 <details>
 <summary>Captions</summary>
@@ -1262,20 +1263,21 @@ Gabung lewat https://discord.gg/rSepJu7Wb, lalu masuk ke voice channel sig-cn-vo
 **Instagram**
 
 ```text
-SIG CN itu grup FORA untuk ngobrol soal cloud native, pada dasarnya semua yang digarap CNCF. Bahasannya luas, termasuk menjalankan aplikasi di cloud, Linux dan systems engineering, Kubernetes, dan menjalankan model AI (inference). Tiap sesi satu tema, di voice channel Discord. Satu orang cerita, yang lain nimbrung atau nanya.
+SIG CN mulai jalan. SIG CN itu grup FORA untuk ngobrol soal cloud native, semua yang digarap CNCF, dari Linux dan Kubernetes sampai menjalankan model AI. Ngobrolnya lewat suara, di voice channel Discord. Siapa saja boleh gabung, pemula dan mahasiswa maupun yang sudah kerja di infra, buat dengerin atau belajar sertifikasi bareng.
 
-Yang aktif sekarang.
+Berikutnya kita belajar bareng soal ini.
+- Persiapan sertifikasi Kubernetes, targetnya Kubestronaut (program CNCF buat yang memegang semua sertifikasi Kubernetes)
+- Belajar Linux dan systems engineering
+- Inference engineering bareng Mustafa
+Sesi terdekat soal "GitOps dengan Argo CD", Sab, 19 Des jam 19.30 WIB.
+
+Sekarang ada 4 orang yang aktif.
 - Dika (Azzam Muhammadi Rizqun Karima) lagi persiapan sertifikasi Kubernetes, targetnya Kubestronaut.
 - Hamzah Chairil Salim belajar buat sertifikasi Kubernetes juga, sasarannya Kubestronaut.
 - Ammar Alfian ikut persiapan sertifikasi Kubernetes, mengejar Kubestronaut.
 - Mustafa Zaki Assegaf berbagi soal inference engineering, lanjutan dari IDSW.
 
-Yang lagi dikerjakan.
-- Persiapan sertifikasi Kubernetes, targetnya Kubestronaut (program CNCF buat yang memegang semua sertifikasi Kubernetes)
-- Belajar Linux dan systems engineering
-- Inference engineering bareng Mustafa
-
-Yang terdekat "GitOps dengan Argo CD", Sab, 19 Des jam 19.30 WIB. Langsung masuk voice channel sig-cn-voice lewat discord.gg/rSepJu7Wb (ada juga di bio). Dengerin aja boleh, mic juga boleh.
+Link Discord ada di bio (discord.gg/rSepJu7Wb). Masuk ke voice channel sig-cn-voice. Dengerin aja boleh, mic juga boleh.
 
 #FORA #SIGCN #GitOps #ArgoCD
 ```
@@ -1283,23 +1285,26 @@ Yang terdekat "GitOps dengan Argo CD", Sab, 19 Des jam 19.30 WIB. Langsung masuk
 **X 1/3**
 
 ```text
-SIG CN di FORA. Ngobrol soal cloud native, dari Linux sampai model AI.
+SIG CN di FORA mulai jalan.
+Ngobrol soal cloud native, dari Linux sampai model AI.
+Ngobrolnya lewat suara di voice channel Discord.
+Siapa saja boleh gabung, pemula dan mahasiswa maupun yang sudah kerja di infra, buat dengerin atau belajar sertifikasi bareng.
 ```
 
 **X 2/3**
 
 ```text
-Sekarang yang aktif Dika, Hamzah Chairil Salim, Ammar Alfian dan Mustafa Zaki Assegaf.
-Yang lagi dikerjakan.
+Berikutnya kita belajar bareng soal ini.
 - Persiapan sertifikasi Kubernetes, targetnya Kubestronaut
 - Belajar Linux dan systems engineering
 - Inference engineering bareng Mustafa
+Sesi terdekat soal "GitOps dengan Argo CD", Sab, 19 Des.
 ```
 
 **X 3/3**
 
 ```text
-Sesi terdekat soal "GitOps dengan Argo CD", Sab, 19 Des.
+Sekarang yang aktif Dika, Hamzah Chairil Salim, Ammar Alfian dan Mustafa Zaki Assegaf.
 Di voice channel sig-cn-voice Discord FORA. Dengerin aja boleh, mic juga boleh.
 https://discord.gg/rSepJu7Wb
 #GitOps
@@ -1308,22 +1313,21 @@ https://discord.gg/rSepJu7Wb
 **LinkedIn**
 
 ```text
-SIG CN di FORA. Ngobrol soal cloud native, dari Linux sampai model AI.
+SIG CN mulai jalan. SIG CN itu grup FORA untuk ngobrol soal cloud native, semua yang digarap CNCF, dari Linux dan Kubernetes sampai menjalankan model AI. Ngobrolnya lewat suara, di voice channel Discord. Siapa saja boleh gabung, pemula dan mahasiswa maupun yang sudah kerja di infra, buat dengerin atau belajar sertifikasi bareng.
 
-Yang aktif sekarang.
+Berikutnya kita belajar bareng soal ini.
+• Persiapan sertifikasi Kubernetes, targetnya Kubestronaut (program CNCF buat yang memegang semua sertifikasi Kubernetes)
+• Belajar Linux dan systems engineering
+• Inference engineering bareng Mustafa
+Sesi terdekat soal "GitOps dengan Argo CD", Sabtu, 19 Desember 2026, 19.30–21.00 WIB.
+
+Sekarang ada 4 orang yang aktif.
 • Dika (Azzam Muhammadi Rizqun Karima) lagi persiapan sertifikasi Kubernetes, targetnya Kubestronaut.
 • Hamzah Chairil Salim belajar buat sertifikasi Kubernetes juga, sasarannya Kubestronaut.
 • Ammar Alfian ikut persiapan sertifikasi Kubernetes, mengejar Kubestronaut.
 • Mustafa Zaki Assegaf berbagi soal inference engineering, lanjutan dari IDSW.
 
-Yang lagi dikerjakan.
-• Persiapan sertifikasi Kubernetes, targetnya Kubestronaut (program CNCF buat yang memegang semua sertifikasi Kubernetes)
-• Belajar Linux dan systems engineering
-• Inference engineering bareng Mustafa
-
-Sesi terdekat soal "GitOps dengan Argo CD", Sab, 19 Des, 19.30–21.00 WIB.
-
-Kita ngobrol di voice channel sig-cn-voice Discord FORA. Boleh dengarkan saja, boleh juga ikut bicara. Undangannya di https://discord.gg/rSepJu7Wb.
+Gabung lewat https://discord.gg/rSepJu7Wb, lalu masuk ke voice channel sig-cn-voice. Boleh dengarkan saja, boleh juga ikut bicara.
 
 #GitOps #CloudNative #Kubernetes
 ```
@@ -1737,7 +1741,7 @@ Gabung lewat https://discord.gg/rSepJu7Wb, lalu masuk ke voice channel sig-cn-vo
 
 **Instagram**
 
-<img src="sigcn-observability/ig-feed/sig-intro.png" width="270" alt="SIG intro, ig-feed"> <img src="sigcn-observability/ig-carousel/sig-intro-01.png" width="270" alt="SIG intro, ig-carousel"> <img src="sigcn-observability/ig-carousel/sig-intro-02.png" width="270" alt="SIG intro, ig-carousel"> <img src="sigcn-observability/ig-carousel/sig-intro-03.png" width="270" alt="SIG intro, ig-carousel"> <img src="sigcn-observability/ig-carousel/sig-intro-04.png" width="270" alt="SIG intro, ig-carousel"> <img src="sigcn-observability/ig-carousel/sig-intro-05.png" width="270" alt="SIG intro, ig-carousel"> <img src="sigcn-observability/ig-story/sig-intro.png" width="270" alt="SIG intro, ig-story">
+<img src="sigcn-observability/ig-feed/sig-intro.png" width="270" alt="SIG intro, ig-feed"> <img src="sigcn-observability/ig-carousel/sig-intro-01.png" width="270" alt="SIG intro, ig-carousel"> <img src="sigcn-observability/ig-carousel/sig-intro-02.png" width="270" alt="SIG intro, ig-carousel"> <img src="sigcn-observability/ig-carousel/sig-intro-03.png" width="270" alt="SIG intro, ig-carousel"> <img src="sigcn-observability/ig-carousel/sig-intro-04.png" width="270" alt="SIG intro, ig-carousel"> <img src="sigcn-observability/ig-story/sig-intro.png" width="270" alt="SIG intro, ig-story">
 
 **X**
 
@@ -1745,7 +1749,7 @@ Gabung lewat https://discord.gg/rSepJu7Wb, lalu masuk ke voice channel sig-cn-vo
 
 **LinkedIn**
 
-<img src="sigcn-observability/li-link/sig-intro.png" width="400" alt="SIG intro, li-link"> <img src="sigcn-observability/li-doc/sig-intro-01.png" width="270" alt="SIG intro, li-doc"> <img src="sigcn-observability/li-doc/sig-intro-02.png" width="270" alt="SIG intro, li-doc"> <img src="sigcn-observability/li-doc/sig-intro-03.png" width="270" alt="SIG intro, li-doc"> <img src="sigcn-observability/li-doc/sig-intro-04.png" width="270" alt="SIG intro, li-doc"> <img src="sigcn-observability/li-doc/sig-intro-05.png" width="270" alt="SIG intro, li-doc"> [PDF](sigcn-observability/li-doc/sig-intro.pdf)
+<img src="sigcn-observability/li-link/sig-intro.png" width="400" alt="SIG intro, li-link"> <img src="sigcn-observability/li-doc/sig-intro-01.png" width="270" alt="SIG intro, li-doc"> <img src="sigcn-observability/li-doc/sig-intro-02.png" width="270" alt="SIG intro, li-doc"> <img src="sigcn-observability/li-doc/sig-intro-03.png" width="270" alt="SIG intro, li-doc"> <img src="sigcn-observability/li-doc/sig-intro-04.png" width="270" alt="SIG intro, li-doc"> [PDF](sigcn-observability/li-doc/sig-intro.pdf)
 
 <details>
 <summary>Captions</summary>
@@ -1753,20 +1757,21 @@ Gabung lewat https://discord.gg/rSepJu7Wb, lalu masuk ke voice channel sig-cn-vo
 **Instagram**
 
 ```text
-SIG CN itu grup FORA untuk ngobrol soal cloud native, pada dasarnya semua yang digarap CNCF. Bahasannya luas, termasuk menjalankan aplikasi di cloud, Linux dan systems engineering, Kubernetes, dan menjalankan model AI (inference). Tiap sesi satu tema, di voice channel Discord. Satu orang cerita, yang lain nimbrung atau nanya.
+SIG CN mulai jalan. SIG CN itu grup FORA untuk ngobrol soal cloud native, semua yang digarap CNCF, dari Linux dan Kubernetes sampai menjalankan model AI. Ngobrolnya lewat suara, di voice channel Discord. Siapa saja boleh gabung, pemula dan mahasiswa maupun yang sudah kerja di infra, buat dengerin atau belajar sertifikasi bareng.
 
-Yang aktif sekarang.
+Berikutnya kita belajar bareng soal ini.
+- Persiapan sertifikasi Kubernetes, targetnya Kubestronaut (program CNCF buat yang memegang semua sertifikasi Kubernetes)
+- Belajar Linux dan systems engineering
+- Inference engineering bareng Mustafa
+Sesi terdekat soal "Observability: Logs, Metrics, Traces", Kam, 14 Jan jam 20.00 WIB.
+
+Sekarang ada 4 orang yang aktif.
 - Dika (Azzam Muhammadi Rizqun Karima) lagi persiapan sertifikasi Kubernetes, targetnya Kubestronaut.
 - Hamzah Chairil Salim belajar buat sertifikasi Kubernetes juga, sasarannya Kubestronaut.
 - Ammar Alfian ikut persiapan sertifikasi Kubernetes, mengejar Kubestronaut.
 - Mustafa Zaki Assegaf berbagi soal inference engineering, lanjutan dari IDSW.
 
-Yang lagi dikerjakan.
-- Persiapan sertifikasi Kubernetes, targetnya Kubestronaut (program CNCF buat yang memegang semua sertifikasi Kubernetes)
-- Belajar Linux dan systems engineering
-- Inference engineering bareng Mustafa
-
-Yang terdekat "Observability: Logs, Metrics, Traces", Kam, 14 Jan jam 20.00 WIB. Langsung masuk voice channel sig-cn-voice lewat discord.gg/rSepJu7Wb (ada juga di bio). Dengerin aja nggak apa-apa, ngomong juga silakan.
+Link Discord ada di bio (discord.gg/rSepJu7Wb). Masuk ke voice channel sig-cn-voice. Dengerin aja nggak apa-apa, ngomong juga silakan.
 
 #FORA #SIGCN #Observability #OpenTelemetry
 ```
@@ -1774,23 +1779,26 @@ Yang terdekat "Observability: Logs, Metrics, Traces", Kam, 14 Jan jam 20.00 WIB.
 **X 1/3**
 
 ```text
-SIG CN di FORA. Ngobrol soal cloud native, dari Linux sampai model AI.
+SIG CN di FORA mulai jalan.
+Ngobrol soal cloud native, dari Linux sampai model AI.
+Ngobrolnya lewat suara di voice channel Discord.
+Siapa saja boleh gabung, pemula dan mahasiswa maupun yang sudah kerja di infra, buat dengerin atau belajar sertifikasi bareng.
 ```
 
 **X 2/3**
 
 ```text
-Sekarang yang aktif Dika, Hamzah Chairil Salim, Ammar Alfian dan Mustafa Zaki Assegaf.
-Yang lagi dikerjakan.
+Berikutnya kita belajar bareng soal ini.
 - Persiapan sertifikasi Kubernetes, targetnya Kubestronaut
 - Belajar Linux dan systems engineering
 - Inference engineering bareng Mustafa
+Sesi terdekat soal "Observability: Logs, Metrics, Traces", Kam, 14 Jan.
 ```
 
 **X 3/3**
 
 ```text
-Sesi terdekat soal "Observability: Logs, Metrics, Traces", Kam, 14 Jan.
+Sekarang yang aktif Dika, Hamzah Chairil Salim, Ammar Alfian dan Mustafa Zaki Assegaf.
 Di voice channel sig-cn-voice Discord FORA. Dengerin aja boleh, mic juga boleh.
 https://discord.gg/rSepJu7Wb
 #Observability
@@ -1799,20 +1807,19 @@ https://discord.gg/rSepJu7Wb
 **LinkedIn**
 
 ```text
-SIG CN itu grup FORA untuk ngobrol soal cloud native, pada dasarnya semua yang digarap CNCF. Bahasannya luas, termasuk menjalankan aplikasi di cloud, Linux dan systems engineering, Kubernetes, dan menjalankan model AI (inference). Tiap sesi satu tema, di voice channel Discord. Satu orang cerita, yang lain nimbrung atau nanya.
+SIG CN mulai jalan. SIG CN itu grup FORA untuk ngobrol soal cloud native, semua yang digarap CNCF, dari Linux dan Kubernetes sampai menjalankan model AI. Ngobrolnya lewat suara, di voice channel Discord. Siapa saja boleh gabung, pemula dan mahasiswa maupun yang sudah kerja di infra, buat dengerin atau belajar sertifikasi bareng.
 
-Yang aktif sekarang.
+Berikutnya kita belajar bareng soal ini.
+• Persiapan sertifikasi Kubernetes, targetnya Kubestronaut (program CNCF buat yang memegang semua sertifikasi Kubernetes)
+• Belajar Linux dan systems engineering
+• Inference engineering bareng Mustafa
+Sesi terdekat soal "Observability: Logs, Metrics, Traces", Kamis, 14 Januari 2027, 20.00–21.30 WIB.
+
+Sekarang ada 4 orang yang aktif.
 • Dika (Azzam Muhammadi Rizqun Karima) lagi persiapan sertifikasi Kubernetes, targetnya Kubestronaut.
 • Hamzah Chairil Salim belajar buat sertifikasi Kubernetes juga, sasarannya Kubestronaut.
 • Ammar Alfian ikut persiapan sertifikasi Kubernetes, mengejar Kubestronaut.
 • Mustafa Zaki Assegaf berbagi soal inference engineering, lanjutan dari IDSW.
-
-Yang lagi dikerjakan.
-• Persiapan sertifikasi Kubernetes, targetnya Kubestronaut (program CNCF buat yang memegang semua sertifikasi Kubernetes)
-• Belajar Linux dan systems engineering
-• Inference engineering bareng Mustafa
-
-Sesi terdekat soal "Observability: Logs, Metrics, Traces", Kamis, 14 Januari 2027, 20.00–21.30 WIB.
 
 Gabung lewat https://discord.gg/rSepJu7Wb, lalu masuk ke voice channel sig-cn-voice. Dengarkan saja boleh, ikut bicara juga boleh.
 

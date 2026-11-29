@@ -101,6 +101,7 @@ export const SigSchema = z.strictObject({
     error: (i) => `must have at most 5 items, got ${Array.isArray(i.input) ? i.input.length : "?"}`,
   }).optional(),
   people: z.array(PersonSchema).min(1, "must have at least one person").optional(),
+  invite: nonEmpty.optional(),
 });
 
 /** Sig files may omit `id` (it is the file name); if present it must match. */

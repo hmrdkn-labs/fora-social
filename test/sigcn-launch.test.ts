@@ -81,26 +81,31 @@ describe("SIG intro with people and agenda", () => {
     for (const text of [c.instagram, c.linkedin]) {
       for (const p of sig.people ?? []) assert.ok(text.includes(`${p.name} ${p.about}`), `${p.name}`);
       for (const item of sig.agenda ?? []) assert.ok(text.includes(item), item);
-      assert.ok(text.includes(WHEN), "the open day, not a made-up date");
+      assert.ok(text.includes(WHEN.toLowerCase()), "the open day, in lower case inside a sentence");
+      assert.ok(!text.includes(WHEN), "the poster capital stays off the caption");
+      assert.ok(text.startsWith(`${sig.short} mulai jalan. ${sig.description} ${sig.invite}`), "what the SIG is and who may join come first");
     }
   });
 
-  test("X stays within the limit and names the people", () => {
+  test("X: the first post says what the SIG is and who may join, the agenda is the second", () => {
     assert.ok(c.x.length <= 4);
+    assert.ok(c.x[0]?.includes(sig.invite ?? "?"), "the invitation is in post 1");
+    assert.ok(c.x[0]?.includes("mulai jalan"));
+    for (const item of sig.agenda ?? []) assert.ok(c.x[1]?.includes(item.replace(/\s*\(.*\)$/, "")), item);
     const text = c.x.join("\n");
     for (const name of ["Dika", "Hamzah Chairil Salim", "Ammar Alfian", "Mustafa Zaki Assegaf"]) assert.ok(text.includes(name), name);
     assert.ok(!text.includes("Azzam"), "X uses the short name");
   });
 
-  test("the images show every name, and the agenda wherever there is room, in every format", () => {
+  test("every image opens with the SIG, its invitation, and the nearest session; the slides add the people", () => {
     for (const format of FORMATS) {
       const ctx = { session: launch, sig, community, format, asset: (p: string) => `file:///${p}` };
       const html = TEMPLATES["sig-intro"](ctx).join("\n");
-      for (const p of sig.people ?? []) assert.ok(html.includes(p.name.replaceAll("&", "&amp;")), `${format.id} ${p.name}`);
-      if (format.width < format.height) {
-        for (const p of sig.people ?? []) assert.ok(html.includes((p.about ?? "").slice(1)), `${format.id} ${p.name} about`);
-        for (const item of sig.agenda ?? []) assert.ok(html.includes(item), `${format.id} agenda`);
-      }
+      assert.ok(html.includes(sig.invite ?? "?"), `${format.id} invitation`);
+      assert.ok(html.includes("mulai jalan"), `${format.id} title`);
+      for (const item of sig.agenda ?? []) assert.ok(html.includes(item.replace(/\s*\(.*\)$/, "")), `${format.id} agenda`);
+      if (format.multi) for (const p of sig.people ?? []) assert.ok(html.includes(p.name.replaceAll("&", "&amp;")), `${format.id} ${p.name}`);
+      assert.ok(!html.includes("Yang lagi dikerjakan"), `${format.id} no dangling label`);
     }
   });
 

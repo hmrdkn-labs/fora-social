@@ -1,6 +1,6 @@
 // SIG intro: what the SIG is, who it is for, how to join, and the nearest session. White
 // surface with the lockup as the hero.
-import { formatDateShort, formatTime, joinNames } from "../src/format.ts";
+import { formatDateShort, formatTime } from "../src/format.ts";
 import type { Person, Template, TemplateContext } from "../src/types.ts";
 import { emWidth, fitList, REGULAR, textHeight } from "./fit.ts";
 import { escapeHtml as e } from "./html.ts";
@@ -10,6 +10,7 @@ import {
   byline,
   channel,
   deck,
+  dotted,
   FOOT,
   fact,
   factHeight,
@@ -30,7 +31,6 @@ import {
   whenWhere,
   wide,
   wideRoom,
-  withFaces,
 } from "./parts.ts";
 
 const TAG = "Kenalan";
@@ -70,7 +70,7 @@ function nextSession(ctx: TemplateContext, width: number, titleSize: number, wit
   const meta = shared ? 31 : 22 + 2 + textHeight(when, 20, width, 1.3);
   return {
     html: `<div class="next" data-fit>
-  <p class="next__meta"><span class="label">Sesi terdekat</span><span class="next__when">${e(when)}</span></p>
+  <p class="next__meta"><span class="label">Sesi terdekat</span><span class="next__when">${e(dotted(when))}</span></p>
   ${title}
   ${withChannel ? `<p class="next__where">voice channel ${channel(session.voiceChannel)}</p>` : ""}
 </div>`,
@@ -100,11 +100,6 @@ interface CrewScale {
   gap: number;
 }
 
-const CREW_TALL: readonly CrewScale[] = [
-  { avatar: 72, name: 30, about: 26, gap: 18 },
-  { avatar: 64, name: 28, about: 24, gap: 14 },
-  { avatar: 56, name: 26, about: 24, gap: 10 },
-];
 const CREW_SLIDE: readonly CrewScale[] = [
   { avatar: 104, name: 40, about: 30, gap: 26 },
   { avatar: 88, name: 36, about: 28, gap: 22 },
@@ -149,9 +144,6 @@ function agenda(items: readonly string[], width: number, room: number, sizes: re
   return { html: `<ol class="list" style="font-size:${size}px">${rows.join("")}</ol>`, height: height(size), fits: count === items.length };
 }
 
-/** "Dika, Hamzah dan Ammar": the people of the SIG on one line, for wide posts. */
-const crewNames = (people: readonly Person[]): string => joinNames(people.map((p) => p.name));
-
 function who(): Block {
   return {
     html: `<div class="facts facts--text">${fact("Untuk siapa", WHO)}${fact("Format", HOW)}</div>`,
@@ -159,111 +151,44 @@ function who(): Block {
   };
 }
 
-function tall(ctx: TemplateContext): string {
-  const { sig } = ctx;
+function tallPlain(ctx: TemplateContext): string {
   const bar = joinBar(ctx);
   const next = nextSession(ctx, TALL_WIDTH - 64, 32);
   const facts = who();
+  const room = tallRoom(ctx, "paper", bar.height, true) - next.height - 2 * GAP - 8;
+  const tagline = heading(ctx.sig.tagline, TALL_WIDTH, TALL_SIZES, room * 0.3);
+  // "Who it is for" gives way when the description needs its room.
   const sizes = [34, 30, 28, 26, 24];
-  const people = sig.people ?? [];
-  const items = sig.agenda ?? [];
-  const minimum = heading(sig.tagline, TALL_WIDTH, [TALL_SIZES[TALL_SIZES.length - 1] ?? 36], Infinity).height;
-  // What is left under the tagline, once the strip with the nearest session and `pieces` more
-  // blocks (each followed by a gap) are placed.
-  const spare = (pieces: number) => tallRoom(ctx, "paper", bar.height, true) - next.height - pieces * GAP - 8;
-
-  // Who is active and what they work on come first, as large as both fit with the tagline; the
-  // description and "who it is for" take what is left, and give way, the description last.
-  const crewSteps = people.length > 0 ? CREW_TALL : [undefined];
-  const agendaSteps = items.length > 0 ? [30, 28, 26, 24] : [undefined];
-  let crewBlock: Block | undefined;
-  let agendaBlock: Block | undefined;
-  let left = 0;
-  search: for (const scale of crewSteps) {
-    for (const size of agendaSteps) {
-      crewBlock = scale ? crew(ctx, people, TALL_WIDTH, scale) : undefined;
-      agendaBlock = size ? agenda(items, TALL_WIDTH, Infinity, [size]) : undefined;
-      const used = (crewBlock?.height ?? 0) + (agendaBlock?.height ?? 0);
-      left = spare(1 + (crewBlock ? 1 : 0) + (agendaBlock ? 1 : 0)) - used - minimum;
-      if (left >= 0) break search;
-    }
-  }
-
-  let about: (Block & { fits: boolean }) | undefined;
-  let withFacts = false;
-  for (const text of [sig.description, sentences(sig.description, 2)]) {
-    for (const keepFacts of [true, false]) {
-      const extra = GAP + (keepFacts ? facts.height + GAP : 0);
-      const candidate = description(ctx, TALL_WIDTH, left - extra, sizes, text);
-      if (candidate.fits && left - extra > 0) {
-        about = candidate;
-        withFacts = keepFacts;
-        break;
-      }
-    }
-    if (about) break;
-  }
-  const spent = (about ? about.height + GAP : 0) + (withFacts ? facts.height + GAP : 0);
-  const tagline = heading(sig.tagline, TALL_WIDTH, TALL_SIZES, Math.max(minimum, Math.min(minimum + left - spent, tallRoom(ctx, "paper", bar.height, true) * 0.3)));
+  const withFacts = description(ctx, TALL_WIDTH, room - tagline.height - facts.height - GAP, sizes);
+  const about = withFacts.fits ? withFacts : description(ctx, TALL_WIDTH, room - tagline.height, sizes);
   return post(
     ctx,
     "paper",
     `${header(ctx, "paper", TAG, "head--hero")}
 <main class="main" data-fit>
   ${tagline.html}
-  ${about?.html ?? ""}
-  ${crewBlock?.html ?? ""}
-  ${agendaBlock?.html ?? ""}
-  ${withFacts ? facts.html : ""}
+  ${about.html}
+  ${withFacts.fits ? facts.html : ""}
   ${next.html}
 </main>
 ${bar.html}`,
   );
 }
 
-function landscape(ctx: TemplateContext): string {
-  const { sig } = ctx;
+function landscapePlain(ctx: TemplateContext): string {
   const room = wideRoom(ctx, "paper") - WIDE_GAP;
-  const tagline = heading(sig.tagline, MAIN_WIDTH, WIDE_SIZES, room * 0.5);
-  // Names and faces only: the wide image has no room for what each person is doing.
-  const people = sig.people ?? [];
-  const names = people.length > 0 ? withFaces(ctx, people, crewNames(people), MAIN_WIDTH, 24) : undefined;
-  const namesRoom = names ? names.height + WIDE_GAP : 0;
-  const about = description(ctx, MAIN_WIDTH, room - tagline.height - namesRoom - WIDE_GAP, [34, 30, 28, 26, 24], example(sig.description));
-  // With no people to show the description keeps the room it always had; with them it is dropped when it does not fit.
-  const showAbout = names === undefined || about.fits;
+  const tagline = heading(ctx.sig.tagline, MAIN_WIDTH, WIDE_SIZES, room * 0.5);
   return wide(
     ctx,
     "paper",
     `${header(ctx, "paper", TAG)}
 ${tagline.html}
-${names?.html ?? ""}
-${showAbout ? about.html : ""}`,
+${description(ctx, MAIN_WIDTH, room - tagline.height, [34, 30, 28, 26, 24], example(ctx.sig.description)).html}`,
     [{ ...nextSession(ctx, 260, 24, true, false, true), fallback: nextSession(ctx, 260, 24, false, false, true) }],
   );
 }
 
-/** The slide about who is active now and what they work on, when the SIG has either. */
-function crewMain(ctx: TemplateContext): string | undefined {
-  const { sig } = ctx;
-  const people = sig.people ?? [];
-  const items = sig.agenda ?? [];
-  if (people.length === 0 && items.length === 0) return undefined;
-  const room = tallRoom(ctx, "paper", FOOT) - 2 * GAP;
-  const label = 50;
-  const labelled = (people.length > 0 ? label + 20 : 0) + (items.length > 0 ? label + 20 : 0) + (people.length > 0 && items.length > 0 ? GAP : 0);
-  const agendaBlock = items.length > 0 ? agenda(items, TALL_WIDTH, room - labelled - (people.length > 0 ? 300 : 0), [36, 32, 30, 28, 26, 24]) : undefined;
-  const crewBlock = people.length > 0 ? fitCrew(ctx, people, TALL_WIDTH, room - labelled - (agendaBlock?.height ?? 0), CREW_SLIDE) : undefined;
-  const sections = [
-    crewBlock ? `<div class="lede"><p class="kicker">Yang aktif sekarang</p>${crewBlock.html}</div>` : "",
-    agendaBlock ? `<div class="lede"><p class="kicker">Yang lagi dikerjakan</p>${agendaBlock.html}</div>` : "",
-  ];
-  return `<main class="main" data-fit>
-  ${sections.filter(Boolean).join("\n  ")}
-</main>`;
-}
-
-function slides(ctx: TemplateContext): string[] {
+function slidesPlain(ctx: TemplateContext): string[] {
   const { sig, session } = ctx;
   const room = tallRoom(ctx, "paper", FOOT);
   const facts = who();
@@ -272,7 +197,6 @@ function slides(ctx: TemplateContext): string[] {
   const nextRoom = room - 50 - by.height - 20 - where.height - 2 * GAP - 8;
   const upNext = nextSession(ctx, TALL_WIDTH - 64, 32, true, true);
   const nextTitle = heading(session.title, TALL_WIDTH, NEXT_SIZES, nextRoom * 0.45);
-  const crewSlide = crewMain(ctx);
   return deck(
     ctx,
     "paper",
@@ -294,7 +218,6 @@ function slides(ctx: TemplateContext): string[] {
   </div>
   ${facts.html}
 </main>`,
-      ...(crewSlide ? [crewSlide] : []),
       `<main class="main" data-fit>
   <div class="lede">
     <p class="kicker">Sesi terdekat</p>
@@ -308,9 +231,177 @@ function slides(ctx: TemplateContext): string[] {
   );
 }
 
+// ── Launch layout: a SIG with an agenda or people. The first frame says what the SIG is, what is
+// next and who may join; people and the nearest session's details come after it. ──
+
+const LAUNCH_SIZES = [150, 128, 108, 92, 80, 72, 64, 56, 48];
+const LAUNCH_TALL = [96, 84, 72, 64, 56, 48, 40];
+const SLIDE_SIZES = [44, 40, 38, 36, 34, 32, 30, 28];
+const NEXT_HEADING = "Berikutnya kita belajar bareng.";
+const PEOPLE_HEADING = "Yang aktif sekarang.";
+const WELCOME_PAD = 32;
+
+const launchTitle = (ctx: TemplateContext): string => `${ctx.sig.short} mulai jalan.`;
+
+/** An agenda item without its explanation in parentheses: the single images have no room for it. */
+const brief = (item: string): string => item.replace(/\s*\(.*\)$/, "");
+
+/** The invitation, set off by a bar in the SIG's colour; empty when the SIG has none. */
+function welcome(ctx: TemplateContext, width: number, size: number): Block {
+  const text = ctx.sig.invite;
+  if (!text) return { html: "", height: 0 };
+  return {
+    html: `<p class="welcome" style="font-size:${size}px">${e(text)}</p>`,
+    height: textHeight(text, size, width - WELCOME_PAD, 1.3),
+  };
+}
+
+function tallLaunch(ctx: TemplateContext): string {
+  const { sig } = ctx;
+  const items = (sig.agenda ?? []).map(brief);
+  const bar = joinBar(ctx);
+  const next = nextSession(ctx, TALL_WIDTH - 64, 32);
+  const title = launchTitle(ctx);
+  const room = tallRoom(ctx, "paper", bar.height, true);
+  const pieces = 2 + (items.length > 0 ? 1 : 0) + (sig.invite ? 1 : 0);
+  const minimum = heading(title, TALL_WIDTH, [LAUNCH_TALL[LAUNCH_TALL.length - 1] ?? 40], Infinity).height;
+  // The text takes the largest step at which the title still fits at its smallest size.
+  const steps = [[40, 38, 36], [36, 34, 34], [32, 30, 32], [30, 28, 30], [28, 26, 28], [26, 24, 26], [24, 22, 24]] as const;
+  let what!: Block;
+  let list: Block | undefined;
+  let invite!: Block;
+  let left = 0;
+  for (const [w, a, i] of steps) {
+    what = description(ctx, TALL_WIDTH, Infinity, [w]);
+    list = items.length > 0 ? agenda(items, TALL_WIDTH, Infinity, [a]) : undefined;
+    invite = welcome(ctx, TALL_WIDTH, i);
+    left = room - next.height - pieces * GAP - 8 - what.height - (list?.height ?? 0) - invite.height - minimum;
+    if (left >= 0) break;
+  }
+  const head = heading(title, TALL_WIDTH, LAUNCH_TALL, Math.max(minimum, Math.min(minimum + left, room * 0.22)));
+  return post(
+    ctx,
+    "paper",
+    `${header(ctx, "paper", TAG, "head--hero")}
+<main class="main" data-fit>
+  ${head.html}
+  ${what.html}
+  ${list?.html ?? ""}
+  ${invite.html}
+  ${next.html}
+</main>
+${bar.html}`,
+  );
+}
+
+function landscapeLaunch(ctx: TemplateContext): string {
+  const { sig } = ctx;
+  const items = (sig.agenda ?? []).map(brief);
+  const title = launchTitle(ctx);
+  const room = wideRoom(ctx, "paper") - WIDE_GAP;
+  const pieces = 2 + (items.length > 0 ? 1 : 0) + (sig.invite ? 1 : 0);
+  const avail = room - (pieces - 1) * WIDE_GAP;
+  const minimum = heading(title, MAIN_WIDTH, [WIDE_SIZES[WIDE_SIZES.length - 1] ?? 28], Infinity).height;
+  // Both sentences when they fit with the rest at a readable size, otherwise the first one.
+  const sizes = [26, 24, 22, 21, 20] as const;
+  let what!: Block;
+  let list: Block | undefined;
+  let invite!: Block;
+  let left = -1;
+  search: for (const text of [sig.description, sentences(sig.description, 1)]) {
+    for (const size of sizes) {
+      what = description(ctx, MAIN_WIDTH, Infinity, [size], text);
+      list = items.length > 0 ? agenda(items, MAIN_WIDTH, Infinity, [size]) : undefined;
+      invite = welcome(ctx, MAIN_WIDTH, size);
+      left = avail - what.height - (list?.height ?? 0) - invite.height - minimum;
+      if (left >= 0) break search;
+    }
+  }
+  const head = heading(title, MAIN_WIDTH, WIDE_SIZES, Math.max(minimum, minimum + left));
+  return wide(
+    ctx,
+    "paper",
+    `${header(ctx, "paper", TAG)}
+${head.html}
+${what.html}
+${list?.html ?? ""}
+${invite.html}`,
+    [{ ...nextSession(ctx, 260, 24, true, false, true), fallback: nextSession(ctx, 260, 24, false, false, true) }],
+  );
+}
+
+/** Slide 01: what the SIG is, and who may join. */
+function launchFirst(ctx: TemplateContext): string {
+  const { sig } = ctx;
+  const room = tallRoom(ctx, "paper", FOOT);
+  const title = launchTitle(ctx);
+  const minimum = heading(title, TALL_WIDTH, [LAUNCH_SIZES[LAUNCH_SIZES.length - 1] ?? 48], Infinity).height;
+  let what!: Block;
+  let invite!: Block;
+  let left = 0;
+  for (const size of SLIDE_SIZES) {
+    what = description(ctx, TALL_WIDTH, Infinity, [size]);
+    invite = welcome(ctx, TALL_WIDTH, size);
+    left = room - 50 - 2 * 20 - (sig.invite ? GAP : 0) - 8 - what.height - invite.height - minimum;
+    if (left >= 0) break;
+  }
+  return `<main class="main" data-fit>
+  <div class="lede">
+    <p class="kicker">Kenalan dengan ${e(sig.short)}</p>
+    ${heading(title, TALL_WIDTH, LAUNCH_SIZES, minimum + left).html}
+    ${what.html}
+  </div>
+  ${invite.html}
+</main>`;
+}
+
+/** Slide 02: the agenda and the nearest session. */
+function launchAgenda(ctx: TemplateContext): string | undefined {
+  const items = ctx.sig.agenda ?? [];
+  if (items.length === 0) return undefined;
+  const room = tallRoom(ctx, "paper", FOOT);
+  const next = nextSession(ctx, TALL_WIDTH - 64, 32, true, true);
+  const headHeight = textHeight(NEXT_HEADING, 72, TALL_WIDTH, 1.04);
+  const list = agenda(items, TALL_WIDTH, room - 50 - 2 * 20 - headHeight - 2 * GAP - 8 - next.height, [40, 36, 34, 32, 30, 28, 26, 24]);
+  return `<main class="main" data-fit>
+  <div class="lede">
+    <p class="kicker">Agenda ${e(ctx.sig.short)}</p>
+    <h2 class="h2">${e(NEXT_HEADING)}</h2>
+  </div>
+  ${list.html}
+  ${next.html}
+</main>`;
+}
+
+/** Slide 03: who is active now. */
+function launchPeople(ctx: TemplateContext): string | undefined {
+  const people = ctx.sig.people ?? [];
+  if (people.length === 0) return undefined;
+  const room = tallRoom(ctx, "paper", FOOT);
+  const headHeight = textHeight(PEOPLE_HEADING, 72, TALL_WIDTH, 1.04);
+  const block = fitCrew(ctx, people, TALL_WIDTH, room - 50 - 2 * 20 - headHeight - GAP - 8, CREW_SLIDE);
+  return `<main class="main" data-fit>
+  <div class="lede">
+    <p class="kicker">Orang-orangnya</p>
+    <h2 class="h2">${e(PEOPLE_HEADING)}</h2>
+  </div>
+  ${block.html}
+</main>`;
+}
+
+function slidesLaunch(ctx: TemplateContext): string[] {
+  const mains = [launchFirst(ctx), launchAgenda(ctx), launchPeople(ctx)].filter((main): main is string => main !== undefined);
+  return deck(ctx, "paper", TAG, mains, joinMain(ctx, "paper"));
+}
+
+/** A SIG with an agenda or people gets the launch layout; the others keep the plain one. */
+const isLaunch = (ctx: TemplateContext): boolean => (ctx.sig.agenda?.length ?? 0) > 0 || (ctx.sig.people?.length ?? 0) > 0;
+
 const sigIntro: Template = (ctx) => {
-  if (ctx.format.multi) return slides(ctx);
-  return [layoutOf(ctx.format) === "wide" ? landscape(ctx) : tall(ctx)];
+  const launch = isLaunch(ctx);
+  if (ctx.format.multi) return launch ? slidesLaunch(ctx) : slidesPlain(ctx);
+  if (layoutOf(ctx.format) === "wide") return [launch ? landscapeLaunch(ctx) : landscapePlain(ctx)];
+  return [launch ? tallLaunch(ctx) : tallPlain(ctx)];
 };
 
 export default sigIntro;

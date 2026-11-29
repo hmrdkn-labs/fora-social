@@ -115,6 +115,14 @@ export function channel(name: string): string {
 }
 
 /**
+ * "Day · time" with the dots tied to the word before them and "WIB" to its time, so a line
+ * breaks after a dot and never starts with one or splits "19.30 WIB".
+ */
+export function dotted(text: string): string {
+  return text.replaceAll(" · ", "\u00a0· ").replaceAll(" WIB", "\u00a0WIB");
+}
+
+/**
  * Keeps short tokens with their neighbour, so a balanced title never breaks around them:
  * "Argo CD:" stays together, and "di" or "ke" stays with the word it introduces.
  */
@@ -483,7 +491,7 @@ export function whenWhere(ctx: TemplateContext): Block {
   const { session } = ctx;
   const when = `${formatDateShort(session)} · ${formatTimeRange(session)} · voice channel`;
   return {
-    html: `<p class="byline">${e(when)} ${channel(session.voiceChannel)}</p>`,
+    html: `<p class="byline">${e(dotted(when))} ${channel(session.voiceChannel)}</p>`,
     height: textHeight(`${when} ${session.voiceChannel}`, 28, TALL_WIDTH, 1.35),
   };
 }

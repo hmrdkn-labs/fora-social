@@ -160,6 +160,12 @@ export interface Sig {
    * they're doing ("lagi persiapan sertifikasi Kubernetes"). Shown on sig-intro.
    */
   people?: Person[];
+  /**
+   * Optional, one plain sentence saying who may join, for the launch-style sig-intro (the
+   * first frame of every image and the opening of every caption). Without it that post just
+   * leaves the invitation out.
+   */
+  invite?: string;
 }
 
 /** From community.yaml. */
