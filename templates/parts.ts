@@ -109,9 +109,18 @@ export function header(ctx: TemplateContext, theme: Theme, tag = "", modifier = 
   return `<header class="${["head", modifier].filter(Boolean).join(" ")}">${brand}${tagHtml}</header>`;
 }
 
-/** The voice channel's name in bold; a short name never breaks at its hyphens. */
+/** Crisp Discord-style speaker icon for voice channels, matching the surrounding text colour. */
+export const SPEAKER_ICON =
+  '<svg class="vc-icon" viewBox="0 0 24 24" width="0.95em" height="0.95em" fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:-0.14em;margin-right:0.18em"><path d="M11.383 3.079a1 1 0 0 1 1.617.785v16.272a1 1 0 0 1-1.617.785L6.57 17H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h3.57l4.813-3.921ZM16.36 7.757a1 1 0 0 1 1.414 0 6 6 0 0 1 0 8.486 1 1 0 1 1-1.414-1.415 4 4 0 0 0 0-5.656 1 1 0 0 1 0-1.415Zm2.828-2.828a1 1 0 0 1 1.414 0 10 10 0 0 1 0 14.142 1 1 0 1 1-1.414-1.414 8 8 0 0 0 0-11.314 1 1 0 0 1 0-1.414Z"/></svg>';
+
+/** Replace a speaker emoji in escaped text with the inline vector speaker icon. */
+export function renderSpeaker(escaped: string): string {
+  return escaped.replaceAll("🔊 ", SPEAKER_ICON).replaceAll("🔊", SPEAKER_ICON);
+}
+
+/** The voice channel's name in bold with a speaker icon; a short name never breaks at its hyphens. */
 export function channel(name: string): string {
-  return `<b${name.length <= 24 ? ' class="nowrap"' : ""}>${e(name)}</b>`;
+  return `<b${name.length <= 24 ? ' class="nowrap"' : ""}>${SPEAKER_ICON}${e(name)}</b>`;
 }
 
 /**
@@ -273,7 +282,8 @@ function join(ctx: TemplateContext, variant: "bar" | "stack", mode: JoinMode): B
   // A long invite URL gets its own row and breaks where it must; a normal one stays on one line.
   const long = emWidth(url) * min > room;
   const size = long ? min : fitLine(url, room, max, min);
-  const line = `${JOIN_LEAD[mode]} ${session.voiceChannel}. Dengerin aja boleh, mic juga boleh.`;
+  const note = session.joinNote ?? "Join, dengarkan, dan nyalakan mic-mu!";
+  const line = `${JOIN_LEAD[mode]} 🔊 ${session.voiceChannel}. ${note}`;
   const chipWidth = emWidth(url) * size * 1.03 + (bar ? 56 : 36);
   const chipHeight = (long ? textHeight(url, size, (bar ? 864 : SIDE_WIDTH) - 56, 1.2) : size * 1.2) + (bar ? 32 : 20);
   const lineWidth = bar ? (long ? 864 : 864 - 32 - chipWidth) : SIDE_WIDTH;
@@ -283,7 +293,7 @@ function join(ctx: TemplateContext, variant: "bar" | "stack", mode: JoinMode): B
     : 22 + 26 + 8 + lineHeight + 16 + chipHeight + 6;
   const html = `<aside class="join join--${variant}${long ? " join--long" : ""}" data-fit>
   <p class="join__label">${JOIN_ICON}Voice channel · Discord</p>
-  <p class="join__line">${JOIN_LEAD[mode]} ${channel(session.voiceChannel)}. Dengerin aja boleh, mic juga boleh.</p>
+  <p class="join__line">${JOIN_LEAD[mode]} ${channel(session.voiceChannel)}. ${e(note)}</p>
   <p class="join__url" style="font-size:${size}px">${e(url)}</p>
 </aside>`;
   return { html, height };
@@ -302,7 +312,7 @@ export function whenBar(ctx: TemplateContext): Block {
   const { session } = ctx;
   const when = `${formatDateShort(session)} · ${formatTimeRange(session)}`;
   const name = session.voiceChannel;
-  const room = 864 - 32 - (emWidth(name) * 28 * 1.03 + 56);
+  const room = 864 - 32 - ((emWidth(name) + 1.3) * 28 * 1.03 + 56);
   // A long channel name gets its own row and breaks where it must, like a long invite URL.
   const long = emWidth(when) * 28 * 1.05 > room;
   const size = fitLine(when, long ? 864 : room, 40, 28);
@@ -311,7 +321,7 @@ export function whenBar(ctx: TemplateContext): Block {
   const html = `<aside class="join join--bar${long ? " join--long" : ""}" data-fit>
   <p class="join__label">${JOIN_ICON}Voice channel · Discord</p>
   <p class="join__when" style="font-size:${size}px">${e(dotted(when))}</p>
-  <p class="join__channel">${e(name)}</p>
+  <p class="join__channel">${SPEAKER_ICON}${e(name)}</p>
 </aside>`;
   return { html, height };
 }
@@ -456,7 +466,7 @@ export function joinMain(ctx: TemplateContext, theme: Theme, mode: JoinMode = "s
   const steps = [
     `Buka server Discord ${community.name} lewat link di bawah.`,
     `Masuk ke voice channel ${session.voiceChannel} ${when}.`,
-    "Dengerin aja boleh, mau langsung nyalain mic juga boleh.",
+    session.joinNote ?? "Join, dengarkan, dan nyalakan mic-mu!",
   ];
   const inviteHeight = 72 + 29 + 14 + textHeight(url, urlSize, TALL_WIDTH - 80, 1.15);
   const stepsRoom = tallRoom(ctx, theme, FOOT) - 50 - 150 - inviteHeight - 2 * GAP;

@@ -11,7 +11,7 @@ const longDate = new Intl.DateTimeFormat("id-ID", {
 });
 const shortDate = new Intl.DateTimeFormat("id-ID", {
   timeZone: TZ,
-  weekday: "short",
+  weekday: "long",
   day: "numeric",
   month: "short",
 });
@@ -41,7 +41,7 @@ export function formatDate(s: Session): string {
   return s.date === undefined ? (s.when ?? "") : longDate.format(startsAt(s));
 }
 
-/** "Sab, 6 Des", or `when` without a date. */
+/** "Sabtu, 6 Des", or `when` without a date. */
 export function formatDateShort(s: Session): string {
   return s.date === undefined ? (s.when ?? "") : shortDate.format(startsAt(s));
 }

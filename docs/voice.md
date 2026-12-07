@@ -13,7 +13,7 @@ Readers on IG spot generated text in two seconds, and after a few posts of the s
 1. **Say the thing, not what it is not.** No "bukan X, tapi Y", "bukan sekadar", "tidak hanya… tetapi juga", and no ", bukan webinar" tacked on. Nobody thought it was a webinar.
 2. **No triads, no false ranges.** "Masuk, dengarkan, ikut ngobrol" and "dari yang baru mulai sampai yang sudah di production" say nothing. Name one real thing.
 3. **Specifics beat adjectives.** A tool, a number, a failure, a question someone asked last time. "Pernah `kubectl apply` langsung ke prod jam 11 malam?" is a hook. "Sesi seru dan bermanfaat" is not.
-4. **Say how to join once.** Channel name, invite, "dengerin aja boleh, mic juga boleh". Then stop. No second reassurance ("tidak perlu daftar", "tidak ada pertanyaan yang terlalu dasar").
+4. **Say how to join once.** Channel name (`🔊 general`), invite, "Join, dengarkan, dan nyalakan mic-mu!". Encourage people to turn on their mic and discuss, not just passively listen. Then stop. No second reassurance ("tidak perlu daftar", "tidak ada pertanyaan yang terlalu dasar").
 5. **Each post type has its own job.** The host `note` is used once, in the announcement. Cover is the series and theme, reminder is one practical detail, live is "come in now", speakers is why these people (their `about` line), recap is what was said plus one question to answer. Replaying the same hook in every post is the loudest tell in a feed.
 6. **Vary the shape.** Some posts are two lines. Not every post needs a topic list, steps, an emoji or a closing call to action. The caption builders already pick between 2 or 3 shapes per post type from the session id.
 7. **Write like the organiser.** "Kita", "aja", "nggak", "bareng", "mampir". Not "Anda". LinkedIn is the same person, a bit tidier ("tidak" is fine), still "kita".
@@ -37,7 +37,7 @@ If a hit is legitimate, add the exact text to `ALLOW` in `style.ts` with the rea
 ## Use these
 
 - **A host note.** `note:` in the session file is one or two sentences in your voice: why this topic, what went wrong for you once, what you want to hear from others. Every caption leads with it, unchanged.
-- "Dengerin aja boleh, mau nyalain mic juga boleh." One sentence, as a fact.
+- "Ayo ngobrol bareng di 🔊 general. Join, dengarkan, dan nyalakan mic-mu!" One direct, welcoming line that encourages discussion.
 - "link Discord di bio", "mampir", "nimbrung", "langsung masuk voice".
 - Questions from last time, real error messages, commands in backticks.
 

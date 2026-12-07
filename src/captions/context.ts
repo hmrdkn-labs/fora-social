@@ -111,12 +111,21 @@ function hash(text: string): number {
 }
 
 const OPEN = [
-  ["Dengerin aja boleh, mic juga boleh.", "Mau dengerin aja boleh, mau nyalain mic juga boleh.", "Dengerin aja nggak apa-apa, ngomong juga silakan."],
-  ["Boleh dengarkan saja, boleh juga ikut bicara.", "Dengarkan saja boleh, ikut bicara juga boleh.", "Mau dengarkan saja atau ikut bicara, dua-duanya boleh."],
+  [
+    "Join, dengarkan, dan nyalakan mic-mu!",
+    "Ayo ngobrol bareng: join, dengarkan, dan nyalakan mic-mu!",
+    "Join, dengarkan, dan langsung nyalakan mic-mu!",
+  ],
+  [
+    "Join, dengarkan, dan nyalakan mic-mu!",
+    "Silakan join, dengarkan, dan nyalakan mic untuk ikut diskusi.",
+    "Join, dengarkan, dan nyalakan mic-mu untuk ikut ngobrol.",
+  ],
 ] as const;
 
 /** That anyone can listen or talk, in one of three wordings picked like `shape`. `formal` is the LinkedIn register. */
 export function openDoor(c: Ctx, scope: string, formal = false): string {
+  if (c.s.joinNote) return c.s.joinNote;
   return OPEN[formal ? 1 : 0][shape(c, `open|${scope}`, 3)];
 }
 

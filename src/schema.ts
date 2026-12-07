@@ -62,6 +62,7 @@ const SessionShape = z.strictObject({
   subtitle: z.string().optional(),
   problem: z.string().optional(),
   format: nonEmpty.optional(),
+  joinNote: nonEmpty.optional(),
   image: z.strictObject({ src: nonEmpty, alt: nonEmpty }).optional(),
   date: z.string().refine(isRealDate, { error: (i) => `must be a real date as YYYY-MM-DD, got ${String(i.input)}` }).optional(),
   when: nonEmpty.optional(),

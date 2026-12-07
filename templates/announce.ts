@@ -28,6 +28,7 @@ import {
   person,
   personHeight,
   post,
+  renderSpeaker,
   TALL_WIDTH,
   tallRoom,
   WAVE_MIN,
@@ -76,7 +77,7 @@ function people(ctx: TemplateContext): Block {
     return {
       html:
         fact("", `<div class="hosts">${hosts.map((p) => person(ctx, p)).join("")}</div>`, true) +
-        fact("Format", e(format), true),
+        fact("Format", renderSpeaker(e(format)), true),
       height: factHeight(grid, false) + 28 + factHeight(textHeight(format, 34, full, 1.18)),
     };
   }
@@ -85,7 +86,7 @@ function people(ctx: TemplateContext): Block {
   if (speakers.length === 0) {
     const format = ctx.session.format ?? "Diskusi terbuka, tanpa tamu";
     return {
-      html: fact("", person(ctx, host)) + fact("Format", format),
+      html: fact("", person(ctx, host)) + fact("Format", renderSpeaker(e(format))),
       height: Math.max(factHeight(personHeight(host, LEFT), false), factHeight(textHeight(format, 34, RIGHT, 1.18))),
     };
   }

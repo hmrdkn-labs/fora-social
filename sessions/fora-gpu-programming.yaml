@@ -1,0 +1,24 @@
+sig: fora
+theme: GPU Programming
+title: Ngoding GPU dari Nol
+subtitle: Dari mental model thread sampai tiled matrix multiplication pakai shared memory
+problem: Cara kerja GPU beda jauh dari CPU, dan efek optimasi baru kerasa waktu kernel dijalankan sendiri.
+date: "2026-12-06"
+time: "20:00"
+durationMinutes: 90
+voiceChannel: general
+host:
+  name: Depha
+  about: Berbagi catatan belajar GPU programming dan CUDA dari nol.
+speakers: []
+format: Depha cerita & live coding di general
+description: "Depha cerita dan live coding kernel GPU pertamanya, dari cara mikir grid/block/thread sampai ngukur langsung bedanya naive dan tiled matrix multiplication pakai shared memory."
+topics:
+  - "Kenapa GPU ada: satu operasi sederhana untuk jutaan data paralel"
+  - "Host vs device, grid/block/thread, dan rumus blockIdx.x * blockDim.x + threadIdx.x"
+  - "Live coding kernel pertama: Hello World dan vector addition"
+  - "Image processing di GPU dan kenapa transfer data sering jadi bottleneck"
+  - "Naive vs tiled matrix multiplication: shared memory dan speedup yang keukur langsung"
+hashtags:
+  - GPUProgramming
+  - CUDA

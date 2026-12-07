@@ -1,0 +1,27 @@
+sig: fora
+theme: Formal Verification
+title: What Does It Mean to Be Correct?
+subtitle: Nemu banyak bug di Quorum lewat formal verification
+problem: Unit test hijau semua, tapi sistem tetap jebol pas kejadiannya datang di urutan yang nggak kepikiran.
+date: "2026-12-11"
+time: "19:00"
+durationMinutes: 90
+voiceChannel: general
+format: Diskusi terbuka bareng Dicha di 🔊 general
+host:
+  name: Dicha (elianiva)
+  short: Dicha
+  photo: sessions/assets/elianiva.png
+  about: Engineer di balik Quorum (game simulasi system design). Baru beberapa minggu masuk rabbit hole formal verification, ngajak diskusi bareng dan siap dibantah.
+speakers: []
+note: "Aku baru beberapa minggu masuk rabbit hole formal verification gara-gara banyak invariant jebol di Quorum. Ini sesi diskusi bareng, jadi nyalain mic, tanya, atau bantah aja langsung."
+description: "Waktu bikin Quorum, banyak bug baru ketahuan pas urutan event-nya aneh. Dicha ngajak bedah formal verification lewat bug nyata di game-nya: dari nulis spec yang dicek mesin, jaga proof tetap cocok sama kode runtime, sampai batasannya di dunia nyata."
+topics:
+  - "Kenapa test case sering kecolongan: bug di urutan event yang belum ketebak"
+  - "Formal verification: nulis spec jadi kode yang dicek mesin, pakai kasus bug Quorum"
+  - "Dari checking ke proving: state space, induction, SMT, fairness, dan batas skala kecil"
+  - "Jaga model cocok sama runtime: replay eksekusi asli dan bug model yang wajib gagal"
+  - "Batasnya di mana: bug yang tetap lolos, ongkosnya, dan mentoknya di proyek nyata"
+hashtags:
+  - FormalVerification
+  - SystemDesign

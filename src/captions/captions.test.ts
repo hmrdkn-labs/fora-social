@@ -88,7 +88,7 @@ test("xLength: URLs weigh 23, emoji 2, en dash 1", () => {
 test("date and time formatting in WIB", () => {
   const s = { ...base, date: "2026-12-12", time: "19:30" };
   assert.equal(formatDate(s), "Sabtu, 12 Desember 2026");
-  assert.equal(formatDateShort(s), "Sab, 12 Des");
+  assert.equal(formatDateShort(s), "Sabtu, 12 Des");
   assert.equal(formatTime(s), "19.30 WIB");
   assert.equal(formatTimeRange(s), "19.30–21.00 WIB");
   assert.equal(formatTime({ ...s, time: "07:05" }), "07.05 WIB");

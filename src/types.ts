@@ -133,6 +133,11 @@ export interface Session {
    */
   format?: string;
   /**
+   * Optional, overrides the default "Join, dengarkan, dan nyalakan mic-mu!" line on posters and
+   * captions when a session wants a different invitation.
+   */
+  joinNote?: string;
+  /**
    * Optional logo or artwork of the thing the session is about (a project, a book, a tool),
    * never a person. Repo-relative path to a PNG or SVG with a transparent background, plus alt
    * text. Posters show it as a supporting mark next to the theme; dark line art is inverted to
