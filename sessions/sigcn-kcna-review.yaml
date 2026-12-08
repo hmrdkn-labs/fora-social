@@ -1,0 +1,31 @@
+sig: sig-cn
+theme: Kubernetes Certification
+title: Review KCNA & Sertifikasi Kubernetes
+subtitle: Proof of competence, review ujian, dan cara nutup bagian yang kurang
+problem: Banyak yang ragu sertifikasi Kubernetes itu beneran berguna atau cuma pajangan CV.
+date: "2026-12-13"
+time: "20:00"
+durationMinutes: 90
+voiceChannel: general
+format: Sharing & diskusi di 🔊 general
+host:
+  name: Dika
+  cat: calico-1
+  about: Baru selesai ambil KCNA dan lanjut persiapan sertifikasi Kubernetes berikutnya di SIG CN.
+coHosts:
+  - name: Hamzah Chairil Salim
+    short: Hamzah
+    cat: gray-tabby-1
+    about: Bareng Dika berbagi pengalaman ujian KCNA dan persiapan jalur Kubestronaut.
+speakers: []
+description: "Dika dan Hamzah berbagi review jujur habis ambil KCNA. Kita bahas kenapa sertifikasi Kubernetes penting sebagai proof of competence, bagian materi yang masih sering bolong, dan rekomendasi sumber belajar untuk menutupinya."
+topics:
+  - "Kenapa ambil sertifikasi Kubernetes: proof of competence yang terukur buat cek pemahaman sendiri"
+  - "Review jujur habis ujian KCNA: bentuk soalnya dan bagian mana yang paling terasa menantang"
+  - "Cek gap sendiri: topik cloud native dan Kubernetes yang ternyata masih sering bolong"
+  - "Belajarnya di mana: sumber bacaan, lab latihan, dan cara nutup bagian yang masih kurang"
+  - "Lanjut ke mana habis KCNA: ngobrolin peta jalur Kubestronaut dan sesi belajar berikutnya"
+hashtags:
+  - Kubernetes
+  - KCNA
+  - Kubestronaut

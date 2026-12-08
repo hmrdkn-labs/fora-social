@@ -6,7 +6,7 @@ Unit test hijau semua, tapi sistem tetap jebol pas kejadiannya datang di urutan 
 
 What Does It Mean to Be Correct?
 
-Tema Formal Verification bareng FORA. Jumat, 11 Desember 2026, 19.00–20.30 WIB.
+Tema Formal Verification bareng FORA. Sabtu, 19 Desember 2026, 19.00–20.30 WIB.
 
 Mampir ke voice channel general di Discord FORA, link di bio atau discord.gg/rSepJu7Wb. Join, dengarkan, dan nyalakan mic-mu!
 
@@ -16,7 +16,7 @@ Mampir ke voice channel general di Discord FORA, link di bio atau discord.gg/rSe
 
 What Does It Mean to Be Correct?
 Unit test hijau semua, tapi sistem tetap jebol pas kejadiannya datang di urutan yang nggak kepikiran.
-Jumat, 11 Des, 19.00–20.30 WIB
+Sabtu, 19 Des, 19.00–20.30 WIB
 
 ## X 2/2
 
@@ -28,7 +28,7 @@ https://discord.gg/rSepJu7Wb
 
 Unit test hijau semua, tapi sistem tetap jebol pas kejadiannya datang di urutan yang nggak kepikiran.
 
-Tema Formal Verification bareng FORA. Sesinya "What Does It Mean to Be Correct?", Jumat, 11 Des, 19.00–20.30 WIB.
+Tema Formal Verification bareng FORA. Sesinya "What Does It Mean to Be Correct?", Sabtu, 19 Des, 19.00–20.30 WIB.
 
 Gabung lewat https://discord.gg/rSepJu7Wb, lalu masuk ke voice channel general. Silakan join, dengarkan, dan nyalakan mic untuk ikut diskusi.
 

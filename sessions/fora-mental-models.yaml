@@ -1,0 +1,27 @@
+sig: fora
+theme: Mental Models
+title: Why Mental Models Matter
+subtitle: Refleksi belajar dari bawah, pakai AI, dan menjaga fundamental tetap hidup
+problem: AI bikin kode dan infra cepat kelihatan jalan, tapi pas ada yang rusak kita malah buntu karena nggak ngerti sistem di bawahnya.
+date: "2026-12-11"
+time: "19:00"
+durationMinutes: 90
+voiceChannel: general
+format: Diskusi interaktif di 🔊 general
+host:
+  name: Dika
+  role: Pemantik diskusi · FORA
+  cat: calico-1
+  about: Ngajak ngobrol soal cara membangun mental model dan menjaga fundamental engineering di era AI.
+speakers: []
+note: "Belakangan aku mikir banyak soal kenapa mental model makin kerasa penting, apalagi habis sadar tahu tooling DevOps belum tentu bikin kita ngerti sistem di bawahnya. Yuk diskusi bareng soal gimana caramu jaga fundamental di tengah AI."
+description: "Dika ngajak ngobrol soal kenapa mental model makin penting di era AI. Dari cerita sadar gap habis belajar DevOps, jebakan \"kinda solved\" pas pakai Terraform dan Kubernetes, sampai diskusi gimana kita tetap cepat tanpa kehilangan fundamental."
+topics:
+  - "Kenapa konsep di engineering baru terasa \"klik\" kalau dasarnya memang sudah terbangun"
+  - "Habis belajar DevOps, tapi masih bingung waktu obrolan masuk ke kernel dan virtualization"
+  - "Kenapa AI bikin yang sudah punya peta makin cepat, dan gampang bikin tersesat tanpa dasar"
+  - "Terraform atau Kubernetes yang \"kayaknya udah jalan\", lalu buntu pas ada yang rusak"
+  - "Role engineering makin melebar: diskusi gimana caramu tetap cepat pakai AI sambil menjaga fundamental"
+hashtags:
+  - MentalModels
+  - Engineering
