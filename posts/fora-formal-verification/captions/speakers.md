@@ -6,7 +6,7 @@ Dicha (elianiva). Engineer di balik Quorum (game simulasi system design). Baru b
 
 Tanpa pembicara tamu, jadi yang cerita kita semua.
 
-Sesinya "What Does It Mean to Be Correct?", Sabtu, 19 Desember 2026, 19.00–20.30 WIB.
+Sesinya "What Does It Mean to Be Correct?", Jumat, 18 Desember 2026, 19.00–20.30 WIB.
 
 Langsung masuk voice channel general lewat discord.gg/rSepJu7Wb (ada juga di bio). Join, dengarkan, dan nyalakan mic-mu!
 
@@ -31,7 +31,7 @@ Dicha (elianiva). Engineer di balik Quorum (game simulasi system design). Baru b
 
 Tanpa pembicara tamu, jadi yang cerita kita semua.
 
-Sabtu, 19 Desember 2026, 19.00–20.30 WIB.
+Jumat, 18 Desember 2026, 19.00–20.30 WIB.
 
 Kita ngobrol di voice channel general Discord FORA. Silakan join, dengarkan, dan nyalakan mic untuk ikut diskusi. Undangannya di https://discord.gg/rSepJu7Wb.
 

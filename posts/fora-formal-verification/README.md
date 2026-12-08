@@ -1,6 +1,6 @@
 # What Does It Mean to Be Correct? · posts
 
-Sabtu, 19 Desember 2026, 19.00–20.30 WIB · voice channel `general` · with Dicha (elianiva).
+Jumat, 18 Desember 2026, 19.00–20.30 WIB · voice channel `general` · with Dicha (elianiva).
 Rendered from [`sessions/fora-formal-verification.yaml`](../../sessions/fora-formal-verification.yaml) with `pnpm render`. Copy the caption, attach the images.
 
 Jump to: [Instagram](#instagram) · [X](#x) · [LinkedIn](#linkedin)
@@ -27,7 +27,7 @@ Jump to: [Instagram](#instagram) · [X](#x) · [LinkedIn](#linkedin)
 Aku baru beberapa minggu masuk rabbit hole formal verification gara-gara banyak invariant jebol di Quorum. Ini sesi diskusi bareng, jadi nyalain mic, tanya, atau bantah aja langsung.
 
 What Does It Mean to Be Correct?
-Sabtu, 19 Desember 2026, 19.00–20.30 WIB. Ngobrol bareng Dicha.
+Jumat, 18 Desember 2026, 19.00–20.30 WIB. Ngobrol bareng Dicha.
 
 Link Discord ada di bio (discord.gg/rSepJu7Wb). Masuk ke voice channel general. Join, dengarkan, dan nyalakan mic-mu!
 
@@ -36,7 +36,7 @@ Link Discord ada di bio (discord.gg/rSepJu7Wb). Masuk ke voice channel general. 
 
 </details>
 
-### Reminder (Sabtu siang)
+### Reminder (Jumat siang)
 
 **Feed**
 
@@ -66,7 +66,7 @@ Link Discord ada di bio (discord.gg/rSepJu7Wb). Masuk ke voice channel general. 
 
 </details>
 
-### Live (Sabtu 19.00)
+### Live (Jumat 19.00)
 
 **Feed**
 
@@ -115,7 +115,7 @@ Unit test hijau semua, tapi sistem tetap jebol pas kejadiannya datang di urutan 
 
 What Does It Mean to Be Correct?
 
-Tema Formal Verification bareng FORA. Sabtu, 19 Desember 2026, 19.00–20.30 WIB.
+Tema Formal Verification bareng FORA. Jumat, 18 Desember 2026, 19.00–20.30 WIB.
 
 Mampir ke voice channel general di Discord FORA, link di bio atau discord.gg/rSepJu7Wb. Join, dengarkan, dan nyalakan mic-mu!
 
@@ -145,7 +145,7 @@ Dicha (elianiva). Engineer di balik Quorum (game simulasi system design). Baru b
 
 Tanpa pembicara tamu, jadi yang cerita kita semua.
 
-Sesinya "What Does It Mean to Be Correct?", Sabtu, 19 Desember 2026, 19.00–20.30 WIB.
+Sesinya "What Does It Mean to Be Correct?", Jumat, 18 Desember 2026, 19.00–20.30 WIB.
 
 Langsung masuk voice channel general lewat discord.gg/rSepJu7Wb (ada juga di bio). Join, dengarkan, dan nyalakan mic-mu!
 
@@ -173,7 +173,7 @@ Langsung masuk voice channel general lewat discord.gg/rSepJu7Wb (ada juga di bio
 ```text
 FORA (Forum Rangkai) itu komunitas tech kecil berbahasa Indonesia di Discord. Contohnya sesi karier, tempat orang cerita soal lamaran dan kerjaan lewat suara, satu topik per sesi. Ada juga SIG (special interest group) yang pegang satu bidang, misalnya SIG CN untuk cloud native.
 
-Yang terdekat "What Does It Mean to Be Correct?", Sabtu, 19 Des jam 19.00 WIB. Langsung masuk voice channel general lewat discord.gg/rSepJu7Wb (ada juga di bio). Join, dengarkan, dan nyalakan mic-mu!
+Yang terdekat "What Does It Mean to Be Correct?", Jumat, 18 Des jam 19.00 WIB. Langsung masuk voice channel general lewat discord.gg/rSepJu7Wb (ada juga di bio). Join, dengarkan, dan nyalakan mic-mu!
 
 #FORA #FormalVerification #SystemDesign #KomunitasTech
 ```
@@ -196,7 +196,7 @@ Yang terdekat "What Does It Mean to Be Correct?", Sabtu, 19 Des jam 19.00 WIB. L
 
 ```text
 What Does It Mean to Be Correct?
-Sabtu, 19 Des jam 19.00 WIB.
+Jumat, 18 Des jam 19.00 WIB.
 Masuk aja ke voice channel general di Discord FORA. Join, dengarkan, dan langsung nyalakan mic-mu!
 https://discord.gg/rSepJu7Wb
 #FORA
@@ -204,7 +204,7 @@ https://discord.gg/rSepJu7Wb
 
 </details>
 
-### Reminder (Sabtu siang)
+### Reminder (Jumat siang)
 
 **Image**
 
@@ -222,7 +222,7 @@ https://discord.gg/rSepJu7Wb
 
 </details>
 
-### Live (Sabtu 19.00)
+### Live (Jumat 19.00)
 
 **Image**
 
@@ -252,7 +252,7 @@ https://discord.gg/rSepJu7Wb
 ```text
 What Does It Mean to Be Correct?
 Unit test hijau semua, tapi sistem tetap jebol pas kejadiannya datang di urutan yang nggak kepikiran.
-Sabtu, 19 Des, 19.00–20.30 WIB
+Jumat, 18 Des, 19.00–20.30 WIB
 ```
 
 **2/2**
@@ -300,7 +300,7 @@ https://discord.gg/rSepJu7Wb
 
 ```text
 FORA. Komunitas tech kecil yang ngobrol lewat suara di Discord.
-Sesi terdekat soal "What Does It Mean to Be Correct?", Sabtu, 19 Des.
+Sesi terdekat soal "What Does It Mean to Be Correct?", Jumat, 18 Des.
 Di voice channel general Discord FORA. Join, dengarkan, dan langsung nyalakan mic-mu!
 https://discord.gg/rSepJu7Wb
 #FORA
@@ -329,7 +329,7 @@ https://discord.gg/rSepJu7Wb
 ```text
 Aku baru beberapa minggu masuk rabbit hole formal verification gara-gara banyak invariant jebol di Quorum. Ini sesi diskusi bareng, jadi nyalain mic, tanya, atau bantah aja langsung.
 
-What Does It Mean to Be Correct?. Sabtu, 19 Desember 2026, 19.00–20.30 WIB. Ngobrol bareng Dicha.
+What Does It Mean to Be Correct?. Jumat, 18 Desember 2026, 19.00–20.30 WIB. Ngobrol bareng Dicha.
 
 Gabung lewat https://discord.gg/rSepJu7Wb, lalu masuk ke voice channel general. Silakan join, dengarkan, dan nyalakan mic untuk ikut diskusi.
 
@@ -338,7 +338,7 @@ Gabung lewat https://discord.gg/rSepJu7Wb, lalu masuk ke voice channel general. 
 
 </details>
 
-### Reminder (Sabtu siang)
+### Reminder (Jumat siang)
 
 **Image**
 
@@ -366,7 +366,7 @@ Kita ngobrol di voice channel general Discord FORA. Silakan join, dengarkan, dan
 
 </details>
 
-### Live (Sabtu 19.00)
+### Live (Jumat 19.00)
 
 **Image**
 
@@ -407,7 +407,7 @@ Kita ada di voice channel general, undangannya https://discord.gg/rSepJu7Wb. Joi
 ```text
 Unit test hijau semua, tapi sistem tetap jebol pas kejadiannya datang di urutan yang nggak kepikiran.
 
-Tema Formal Verification bareng FORA. Sesinya "What Does It Mean to Be Correct?", Sabtu, 19 Des, 19.00–20.30 WIB.
+Tema Formal Verification bareng FORA. Sesinya "What Does It Mean to Be Correct?", Jumat, 18 Des, 19.00–20.30 WIB.
 
 Gabung lewat https://discord.gg/rSepJu7Wb, lalu masuk ke voice channel general. Silakan join, dengarkan, dan nyalakan mic untuk ikut diskusi.
 
@@ -435,7 +435,7 @@ Dicha (elianiva). Engineer di balik Quorum (game simulasi system design). Baru b
 
 Tanpa pembicara tamu, jadi yang cerita kita semua.
 
-Sabtu, 19 Desember 2026, 19.00–20.30 WIB.
+Jumat, 18 Desember 2026, 19.00–20.30 WIB.
 
 Kita ngobrol di voice channel general Discord FORA. Silakan join, dengarkan, dan nyalakan mic untuk ikut diskusi. Undangannya di https://discord.gg/rSepJu7Wb.
 
@@ -459,7 +459,7 @@ Kita ngobrol di voice channel general Discord FORA. Silakan join, dengarkan, dan
 ```text
 FORA (Forum Rangkai) itu komunitas tech kecil berbahasa Indonesia di Discord. Contohnya sesi karier, tempat orang cerita soal lamaran dan kerjaan lewat suara, satu topik per sesi. Ada juga SIG (special interest group) yang pegang satu bidang, misalnya SIG CN untuk cloud native.
 
-Sesi terdekat soal "What Does It Mean to Be Correct?", Sabtu, 19 Desember 2026, 19.00–20.30 WIB.
+Sesi terdekat soal "What Does It Mean to Be Correct?", Jumat, 18 Desember 2026, 19.00–20.30 WIB.
 
 Gabung lewat https://discord.gg/rSepJu7Wb, lalu masuk ke voice channel general. Silakan join, dengarkan, dan nyalakan mic untuk ikut diskusi.
 

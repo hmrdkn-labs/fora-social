@@ -3,7 +3,7 @@ theme: Formal Verification
 title: What Does It Mean to Be Correct?
 subtitle: Nemu banyak bug di Quorum lewat formal verification
 problem: Unit test hijau semua, tapi sistem tetap jebol pas kejadiannya datang di urutan yang nggak kepikiran.
-date: "2026-12-19"
+date: "2026-12-18"
 time: "19:00"
 durationMinutes: 90
 voiceChannel: general
